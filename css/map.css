@@ -1,0 +1,592 @@
+/*
+  Lag Phase: the outbreak map (site/js/map.js).
+  Scoped under .lp-map. Colours come from the shared palette in css/site.css,
+  with fallbacks: --bg, --lift (land), --line (state lines), --white (the one
+  off-white: key numbers, and in the two-records view what came after the
+  record ends), --ink, --dim and --quiet (text; marks once reported), --red-hot
+  (one meaning only: not, or not yet, in the government's record).
+
+  Direction: a case file on a night desk. Dark paper, pale ink, one red stamp.
+  The map is the only rich thing on screen; everything around it stays quiet.
+*/
+
+/* The condensed capitals the other pages use for numbers (Fira Sans Compressed ExtraBold, SIL OFL, fonts/Fira-OFL.txt). */
+@font-face {
+  font-family: 'Fira Sans Extra Condensed';
+  src: url('../fonts/FiraSansCompressed-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+/* The pairing the other pages use: Anton for the big numbers (one weight, 400), Instrument Serif
+   italic for the sentences that are headlines. Both SIL OFL (fonts/Anton-OFL.txt, fonts/InstrumentSerif-OFL.txt). */
+@font-face { font-family: 'Anton'; src: url('../fonts/Anton-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url('../fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url('../fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: swap; }
+
+.lp-map {
+  --lp-display: 'Anton', 'Fira Sans Extra Condensed', Impact, 'Arial Narrow', sans-serif;
+  --lp-serif: 'Instrument Serif', Baskerville, Georgia, serif;
+  --lp-cond: var(--cond, 'Fira Sans Extra Condensed', 'Fira Sans Condensed', 'Arial Narrow', sans-serif);
+  --lp-white: var(--white, #ece6dc);
+  --lp-text: var(--ink, #a8a29e);
+  --lp-muted: var(--quiet, #857d78);
+  --lp-hair: rgba(236, 230, 220, 0.1);
+  --lp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --lp-mono: var(--mono, 'Fira Mono', ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace);
+  --lp-sans: var(--sans, 'Fira Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  overflow: hidden;
+  background: var(--bg, #0a0808);
+  color: var(--lp-text);
+  font-family: var(--lp-sans);
+  color-scheme: dark;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lp-map [hidden] { display: none !important; }
+
+.lp-stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.lp-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* The one entrance: the map fades in once its data has arrived. */
+.lp-outline { opacity: 0; transition: opacity 500ms var(--lp-ease); }
+.lp-ready .lp-outline { opacity: 1; }
+
+/* ---- the count: date, number, four words */
+
+.lp-hud {
+  position: absolute;
+  top: 32px;
+  left: 50%;
+  z-index: 1;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Wide screens: the count stands at the left of the map, a little above the middle. */
+.lp-side .lp-hud {
+  top: 44%;
+  left: clamp(24px, 5vw, 80px);
+  width: min(18rem, 28%);   /* fixed, so the map does not shift when the text changes */
+  max-width: none;
+  transform: translateY(-50%);
+  text-align: left;
+}
+
+.lp-date {
+  font-family: var(--lp-mono);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--lp-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.lp-count-num {
+  margin-top: 8px;
+  font-family: var(--lp-display);
+  font-weight: 400;
+  font-size: clamp(64px, 8vw, 120px);
+  line-height: 0.92;
+  letter-spacing: 0;
+  color: var(--lp-white);
+  font-variant-numeric: tabular-nums;
+}
+
+.lp-count-label {
+  margin-top: 12px;
+  text-wrap: balance;
+  font-size: 12px;
+  line-height: 17px;
+  letter-spacing: 0.08em;
+  color: var(--lp-muted);
+}
+
+/* ---- after the public record ends: the estimate in place of the count */
+
+.lp-dark { display: none; margin-top: 16px; pointer-events: auto; }
+.lp-in-dark .lp-count-num, .lp-in-dark .lp-count-label { display: none; }
+.lp-in-dark .lp-dark { display: block; }
+/* The lines arrive one after another, once: a rare moment, read slowly. */
+.lp-in-dark .lp-dark > * { animation: lp-dark-in 700ms var(--lp-ease) both; }
+.lp-in-dark .lp-dark > :nth-child(3) { animation-delay: 900ms; }
+.lp-in-dark .lp-dark > :nth-child(4) { animation-delay: 1800ms; }
+.lp-in-dark .lp-dark > :nth-child(5) { animation-delay: 2600ms; }
+.lp-in-dark .lp-dark > :nth-child(6) { animation-delay: 3200ms; }
+/* Two-records view: the record's last day first, then its sentences. */
+.lp-two.lp-in-dark .lp-dark > :nth-child(2) { animation-delay: 700ms; }
+.lp-two.lp-in-dark .lp-dark > :nth-child(3) { animation-delay: 1500ms; }
+.lp-two.lp-in-dark .lp-dark > :nth-child(6) { animation-delay: 2400ms; }
+.lp-film .lp-stage { cursor: none; }
+/* No dots are drawn after the record ends, so their legend steps aside. */
+.lp-legend { transition: opacity 600ms var(--lp-ease); }
+.lp-in-dark .lp-legend { opacity: 0; }
+@keyframes lp-dark-in { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
+
+.lp-dark p { margin: 0; }
+.lp-dark-line { font-family: var(--lp-serif); font-style: italic; font-weight: 400; font-size: 23px; line-height: 27px; letter-spacing: -0.012em; color: var(--lp-white); text-wrap: balance; }
+.lp-dark .lp-dark-line + .lp-dark-line { margin-top: 8px; }
+.lp-dark .lp-dark-range { margin-top: 8px; font-size: 15px; line-height: 20px; color: var(--lp-text); }
+.lp-dark .lp-dark-tint { margin-top: 16px; font-size: 12px; line-height: 16px; color: var(--lp-muted); }
+.lp-dark-link {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--lp-text);
+  text-decoration: underline;
+  text-decoration-color: var(--line, #241c1c);
+  text-underline-offset: 4px;
+}
+@media (hover: hover) and (pointer: fine) { .lp-dark-link:hover { color: var(--lp-white); text-decoration-color: var(--lp-white); } }
+.lp-compact .lp-dark-line { font-size: 16px; line-height: 20px; }
+.lp-compact .lp-dark-range, .lp-compact .lp-dark-tint { font-size: 12px; }
+
+/* ---- drag to compare: what was happening | what the public record showed */
+
+.lp-split {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: 2;
+  width: 24px;
+  margin-left: -12px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.lp-split::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 11.5px;
+  width: 1px;
+  background: rgba(236, 230, 220, 0.6);
+}
+.lp-split-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  padding: 0;
+  border: 1px solid rgba(236, 230, 220, 0.6);
+  border-radius: 50%;
+  background: var(--bg, #0a0808);
+  cursor: ew-resize;
+}
+.lp-split-handle::before, .lp-split-handle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 0;
+  height: 0;
+  margin-top: -4px;
+  border: 4px solid transparent;
+}
+.lp-split-handle::before { left: 6px; border-right-color: var(--lp-white); }
+.lp-split-handle::after { right: 6px; border-left-color: var(--lp-white); }
+.lp-split-tag {
+  position: absolute;
+  top: 24px;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--lp-white);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.lp-split-left { right: 24px; }
+.lp-split-right { left: 24px; color: var(--lp-text); }
+
+/* ---- what if: every report within N days */
+
+.lp-field-whatif { align-items: center; gap: 8px; flex: 0 1 300px; min-width: 220px; }
+.lp-whatif-pre { font-size: 13px; color: var(--lp-muted); white-space: nowrap; }
+.lp-whatif { flex: 1 1 auto; min-width: 80px; }
+.lp-whatif-out { min-width: 8.5em; font-size: 13px; color: var(--lp-white); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.lp-whatif-note { margin-top: 8px; font-size: 13px; line-height: 18px; color: var(--lp-muted); text-wrap: balance; }
+
+/* ---- Beat the record: the round, its score and its card */
+
+.lp-game-hud { display: none; margin-top: 8px; }
+.lp-gaming .lp-game-hud { display: block; }
+.lp-gaming .lp-hud > .lp-count-num,
+.lp-gaming .lp-hud > .lp-count-label,
+.lp-gaming .lp-hud > .lp-whatif-note,
+.lp-gaming .lp-dark,
+.lp-gaming .lp-controls,
+.lp-gaming .lp-split { display: none !important; }
+.lp-gaming .lp-stage { cursor: crosshair; }
+
+.lp-game {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 5;
+  width: min(360px, calc(100% - 32px));
+  padding: 24px;
+  transform: translate(-50%, -50%);
+  background: var(--lift, #120d0d);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--lp-hair), 0 16px 48px rgba(0, 0, 0, 0.55);
+}
+.lp-game-pre { margin: 12px 0 -8px; font-size: 13px; line-height: 16px; color: var(--lp-muted); }
+.lp-game-hud .lp-game-pre { margin: 0 0 4px; }
+.lp-game-title { margin: 0; font-family: var(--lp-serif); font-style: italic; font-size: 30px; line-height: 34px; font-weight: 400; letter-spacing: -0.012em; color: var(--lp-white); }
+.lp-game-big {
+  margin: 12px 0 0;
+  font-family: var(--lp-display);
+  font-weight: 400;
+  font-size: 64px;
+  line-height: 0.92;
+  letter-spacing: 0;
+  color: var(--lp-white);
+  font-variant-numeric: tabular-nums;
+}
+.lp-game-text { margin: 12px 0 0; font-size: 15px; line-height: 22px; color: var(--lp-text); text-wrap: pretty; }
+.lp-game-muted { margin-top: 8px; font-size: 13px; line-height: 18px; color: var(--lp-muted); }
+.lp-game-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.lp-btn.lp-btn-primary { color: var(--bg, #0a0808); background: var(--lp-white); border-color: transparent; }
+.lp-btn.lp-btn-game { color: var(--lp-white); border-color: rgba(236, 230, 220, 0.24); }
+@media (hover: hover) and (pointer: fine) { .lp-btn.lp-btn-primary:hover { color: var(--bg, #0a0808); background: #f6f1e9; } }
+
+.lp-toast {
+  position: absolute;
+  z-index: 4;
+  transform: translate(-50%, -150%);
+  font-family: var(--lp-mono);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--lp-white);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: lp-toast 900ms var(--lp-ease) both;
+}
+.lp-toast-quiet { color: var(--lp-muted); font-family: var(--lp-sans); font-size: 13px; }
+@keyframes lp-toast {
+  0% { opacity: 0; translate: 0 4px; }
+  20% { opacity: 1; translate: 0 0; }
+  100% { opacity: 0; translate: 0 -12px; }
+}
+
+/* ---- legend */
+
+.lp-legend {
+  position: absolute;
+  left: clamp(24px, 5vw, 80px);
+  bottom: 24px;
+  z-index: 1;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--lp-muted);
+  pointer-events: none;
+}
+
+.lp-legend-row { display: flex; align-items: center; gap: 8px; }
+.lp-legend-row + .lp-legend-row { margin-top: 8px; }
+
+.lp-swatch {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+.lp-swatch-dark { background: var(--red-hot, #c1272d); opacity: 0.88; }
+.lp-swatch-ontime { background: var(--dim, #6b6460); }
+.lp-swatch-late { border: 1.5px solid var(--dim, #6b6460); }
+.lp-swatch-blind { background: var(--red, #8f1d1d); opacity: 0.4; }
+
+/* ---- hover text: a case-file card */
+
+.lp-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  display: none;
+  max-width: min(320px, calc(100% - 16px));
+  padding: 12px 16px;
+  font-family: var(--lp-mono);
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--lp-text);
+  background: var(--bg, #000);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+.lp-tip-on { display: block; }
+.lp-tip-text { white-space: pre-line; }
+.lp-tip-text::first-line { color: var(--lp-white); }
+
+.lp-tip-pinned { pointer-events: auto; }
+
+.lp-tip-link {
+  display: block;
+  margin-top: 8px;
+  color: var(--lp-white);
+  text-decoration: underline;
+  text-decoration-color: var(--red-hot, #c1272d);
+  text-underline-offset: 4px;
+}
+.lp-tip-hint { margin-top: 4px; color: var(--lp-muted); }
+
+/* ---- the focused district's name, beside its ring */
+
+.lp-focus {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  font-family: var(--lp-mono);
+  font-size: 12px;
+  color: var(--lp-white);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ---- loading and error message */
+
+.lp-msg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  text-align: center;
+  font-family: var(--lp-mono);
+  font-size: 13px;
+  color: var(--lp-muted);
+}
+.lp-msg-error { color: var(--lp-text); }
+
+/* ---- controls: one quiet line along the bottom, out of the way while the map plays */
+
+.lp-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 24px clamp(24px, 5vw, 80px) 16px;
+  background: linear-gradient(to top, var(--bg, #0a0808) 50%, transparent);
+  font-size: 13px;
+  transition: opacity 200ms var(--lp-ease), transform 200ms var(--lp-ease);
+}
+
+.lp-idle .lp-controls {
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition-duration: 400ms;
+}
+.lp-idle .lp-stage { cursor: none; }
+
+.lp-field { display: flex; min-width: 0; }
+.lp-field-scrub { flex: 1 1 200px; min-width: 120px; }
+
+.lp-btn {
+  flex: none;
+  height: 40px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--lp-text);
+  background: transparent;
+  border: 1px solid var(--lp-hair);
+  border-radius: var(--r-control, 4px);
+  cursor: pointer;
+  transition: color 150ms var(--lp-ease), border-color 150ms var(--lp-ease), background-color 150ms var(--lp-ease), transform 150ms var(--lp-ease);
+}
+.lp-btn:first-child { min-width: 72px; color: var(--bg, #0a0808); background: var(--lp-white); border-color: transparent; }
+.lp-btn:active { transform: scale(0.96); }
+.lp-btn[aria-pressed="true"] { color: var(--lp-white); border-color: var(--red, #8f1d1d); }
+
+.lp-select {
+  height: 40px;
+  max-width: 10rem;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--lp-text);
+  background: transparent;
+  border: 1px solid var(--lp-hair);
+  border-radius: var(--r-control, 4px);
+  cursor: pointer;
+  transition: color 150ms var(--lp-ease), border-color 150ms var(--lp-ease);
+}
+.lp-select option { color: var(--lp-text); background: var(--bg, #0a0808); }
+
+@media (hover: hover) and (pointer: fine) {
+  .lp-tip-link:hover { text-decoration-color: var(--lp-white); }
+  .lp-btn:hover { color: var(--lp-white); border-color: rgba(236, 230, 220, 0.24); }
+  .lp-btn:first-child:hover { color: var(--bg, #0a0808); background: #f6f1e9; }
+  .lp-select:hover { color: var(--lp-white); border-color: rgba(236, 230, 220, 0.24); }
+}
+
+.lp-scrub {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.lp-scrub::-webkit-slider-runnable-track { height: 2px; border-radius: 2px; background: var(--lp-hair); }
+.lp-scrub::-moz-range-track { height: 2px; border-radius: 2px; background: var(--lp-hair); }
+.lp-scrub::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -5px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lp-white);
+}
+.lp-scrub::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lp-white);
+}
+
+.lp-map :focus { outline: none; }
+.lp-map :focus-visible { outline: 2px solid var(--lp-white); outline-offset: 2px; }
+
+.lp-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (pointer: coarse) {
+  .lp-btn, .lp-select { height: 44px; }
+  .lp-scrub { height: 40px; }
+  .lp-scrub::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -9px; }
+  .lp-scrub::-moz-range-thumb { width: 20px; height: 20px; }
+}
+
+/* Phones: the years get their own line on top; the rest wraps below. */
+@media (max-width: 640px) {
+  .lp-hud { top: 24px; }
+  .lp-controls { gap: 8px; padding: 24px 16px 12px; }
+  .lp-field-scrub { order: -1; flex-basis: 100%; }
+  .lp-controls .lp-field:not(.lp-field-scrub) { flex: 1 1 28%; }
+  .lp-controls .lp-select { width: 100%; max-width: none; }
+  .lp-legend { left: 16px; }
+}
+
+/* ---- compact embed: a small count at the top left, no legend, no controls */
+
+.lp-compact { min-height: 200px; }
+.lp-compact .lp-hud { top: 12px; left: 12px; transform: none; text-align: left; }
+.lp-compact .lp-date { font-size: 12px; line-height: 16px; }
+.lp-compact .lp-count-num { margin-top: 4px; font-size: 44px; }
+.lp-compact .lp-count-label { margin-top: 4px; font-size: 12px; line-height: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-in-dark .lp-dark > * { animation: none; }
+  .lp-toast { animation: lp-toast-fade 900ms linear both; }
+  .lp-controls, .lp-idle .lp-controls { transform: none; }
+  .lp-btn:active { transform: none; }
+}
+
+@keyframes lp-toast-fade { 0% { opacity: 0; } 15% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ---- Two records, 2026 (map.html?view=two-records): the government's dots and the press record's rings */
+
+.lp-two-title { margin-bottom: 4px; font-size: 12px; line-height: 17px; letter-spacing: 0.08em; color: var(--lp-muted); }
+.lp-two .lp-count-num, .lp-two .lp-count-label { display: none; }
+.lp-two-counts { display: grid; gap: 12px; margin-top: 20px; text-align: left; }
+.lp-two-row { display: flex; align-items: baseline; gap: 12px; }
+.lp-two-row .lp-ring { align-self: center; }
+.lp-two-num {
+  min-width: 1.4em;
+  font-family: var(--lp-display);
+  font-weight: 400;
+  font-size: clamp(32px, 3vw, 46px);
+  line-height: 0.92;
+  letter-spacing: 0;
+  color: var(--lp-white);
+  font-variant-numeric: tabular-nums;
+}
+.lp-two-row:nth-child(2) .lp-two-num { color: var(--red-hot, #c1272d); }   /* not in the government record */
+.lp-two-label { font-size: 12px; line-height: 16px; letter-spacing: 0.08em; color: var(--lp-muted); }
+.lp-side.lp-two .lp-hud { width: min(22rem, 30%); }
+/* When the public record ends: its last day, large, in Anton capitals, the sentences under it. */
+.lp-dark .lp-dark-big {
+  margin-bottom: 14px;
+  font-family: var(--lp-display);
+  font-weight: 400;
+  font-size: clamp(40px, 3.6vw, 60px);
+  line-height: 0.92;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--lp-white);
+  text-wrap: balance;
+}
+
+/* The ring keys match the marks on the map. */
+.lp-ring { position: relative; flex: none; display: inline-block; width: 12px; height: 12px; box-sizing: border-box; border: 1.5px solid; border-radius: 50%; }
+.lp-ring-0 { border-width: 1px; border-color: rgba(168, 162, 158, 0.6); }
+.lp-ring-0::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: var(--dim, #6b6460); }
+.lp-ring-1 { border-width: 2px; border-color: var(--red-hot, #c1272d); }
+.lp-ring-2 { border-color: var(--lp-white); }
+.lp-ring-3 { border-width: 1px; border-color: rgba(168, 162, 158, 0.4); }
+
+/* The closing lines keep their space from the start, so the counts above never jump when they arrive. */
+.lp-two .lp-dark { display: block; visibility: hidden; }
+.lp-two.lp-in-dark .lp-dark { visibility: visible; }
+/* The rings still need their key after the record ends. */
+.lp-two.lp-in-dark .lp-legend { opacity: 1; }
+
+/* Phones: the three counts side by side, so the map keeps its height. */
+@media (max-width: 640px) {
+  .lp-two .lp-hud { width: calc(100% - 32px); }
+  .lp-two-counts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; text-align: center; }
+  .lp-two-row { flex-direction: column; align-items: center; gap: 6px; }
+  .lp-two-num { min-width: 0; }
+  .lp-two-label { letter-spacing: 0.04em; }
+  .lp-dark .lp-dark-big { margin-bottom: 8px; font-size: 30px; }
+  .lp-two .lp-dark-line { font-size: 17px; line-height: 20px; }
+  .lp-two .lp-dark-link { margin-top: 8px; font-size: 12px; }
+  /* No empty space held for the closing lines: the whole map fits under the counts; when the lines
+     arrive the legend steps aside for them and the map is fitted again (map.js). */
+  .lp-two .lp-dark { display: none; }
+  .lp-two.lp-in-dark .lp-dark { display: block; }
+  .lp-two.lp-in-dark .lp-legend { display: none; }
+  .lp-two .lp-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; right: 16px; }
+  .lp-two .lp-legend-row + .lp-legend-row { margin-top: 0; }
+}

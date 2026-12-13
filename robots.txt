@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /reel.html
+
+Sitemap: https://lag-phase.onrender.com/sitemap.xml

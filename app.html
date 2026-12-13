@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The tool | Lag Phase</title>
+<meta name="description" content="India's outbreaks of 2026 in two records: the government's weekly reports and the news.">
+<link rel="canonical" href="https://lag-phase.onrender.com/app.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lag Phase">
+<meta property="og:title" content="The tool | Lag Phase">
+<meta property="og:description" content="India's outbreaks of 2026 in two records: the government's weekly reports and the news.">
+<meta property="og:url" content="https://lag-phase.onrender.com/app.html">
+<meta property="og:image" content="https://lag-phase.onrender.com/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0808">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0808'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23c1272d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css?v=200000">
+<link rel="stylesheet" href="css/map.css?v=152000">
+<link rel="stylesheet" href="css/app.css?v=152000">
+<script src="js/site.js?v=152000" defer></script>
+<script src="js/map.js?v=152000" defer></script>
+<script src="js/app.js?v=152000" defer></script>
+</head>
+<body class="lp-black">
+
+<header class="site-head">
+  <a class="brand" href="index.html">Lag Phase</a>
+  <nav aria-label="Pages">
+    <a class="nav-play" href="check.html">Play: check a story</a>
+    <a href="two-records.html">Two records</a>
+    <a href="fix.html">What to fix</a>
+    <a href="ask.html">Ask</a>
+    <a href="index.html">The story</a>
+    <a href="map.html">The map</a>
+    <a href="table.html">The table</a>
+    <a href="method.html">How we read it</a>
+    <a href="data/lag-phase-outbreaks.csv" download>Download the data</a>
+  </nav>
+</header>
+
+<main class="page app" id="app" data-default-state="Odisha">
+
+  <section class="lookup" aria-labelledby="lookup-title">
+    <p class="lp-label"><span class="ic" data-ic="search-magnifier" aria-hidden="true"></span>The tool</p>
+    <h1 class="lp-claim" id="lookup-title">Look up a district</h1>
+    <p class="lede">Every outbreak on record for one district, and how long each took to be reported.</p>
+
+    <label class="vh" id="q-label" for="q">Type your district</label>
+    <div class="combo">
+      <input type="text" id="q" class="combo-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-list" aria-describedby="q-hint" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="District name">
+      <ul id="q-list" class="combo-list" role="listbox" aria-labelledby="q-label" hidden></ul>
+      <p id="q-none" class="combo-none" hidden>No district on record matches that name.</p>
+    </div>
+    <p class="lookup-hint" id="q-hint">Arrow keys move through the suggestions, Enter picks one, Escape closes the list.</p>
+    <p class="vh" id="q-status" role="status" data-count="Suggestions: {n}." data-showing="Showing {place}."></p>
+    <p class="lookup-hint" id="hash-miss" hidden>No district on record matches that link, so the first district is shown.</p>
+  </section>
+
+  <section class="card" id="card" aria-labelledby="card-title">
+    <div class="card-top">
+      <div>
+        <p class="kicker">District scorecard</p>
+        <h2 id="card-title"><span data-d="name" data-type="text">…</span> <span class="card-state" data-d="state" data-type="text"></span></h2>
+        <p class="card-note" id="default-note" hidden><span id="default-why" hidden>Shown first: <span id="default-why-text">…</span>.</span><span id="default-most">Shown first: the district in <span data-default-state></span> with the most outbreaks on record.</span></p>
+      </div>
+      <div class="share">
+        <button type="button" class="btn" id="copy-link">Copy link</button>
+        <a class="share-url" id="map-link" href="map.html">See it on the map</a>
+        <span class="share-said" id="copied" role="status" data-done="Link copied" data-fail="Copy did not work. Use this link:"></span>
+        <a class="share-url" id="share-link" href="app.html" hidden>Link to this district</a>
+      </div>
+    </div>
+
+    <div class="card-body">
+    <dl class="stats stats-main" data-from="summary">
+      <div class="stat stat-lead">
+        <dt>Typical delay when late</dt>
+        <dd>
+          <span class="v is-none" data-d="late_median_at_least_days" data-type="days">…</span>
+          <span class="vs">All India <span data-all="late_median_at_least_days" data-type="days">…</span></span>
+        </dd>
+      </div>
+      <div class="stat stat-score">
+        <dt>Blind-spot score</dt>
+        <dd>
+          <span class="v" data-b="times_country">…</span> <span class="v-what">times the country's share</span>
+          <span class="vs" data-b-when="ranked" hidden>Rank <span data-b="rank">…</span> of <span data-b="ranked_total">…</span> districts, highest score first. <a href="#blind-spot">What the score is</a></span>
+          <span class="vs" data-b-when="unranked" hidden>Not ranked: fewer than <span data-n="district_rank_min">…</span> outbreaks on record. <a href="#blind-spot">What the score is</a></span>
+          <span class="vs" data-b-when="none" hidden>No score for this district.</span>
+        </dd>
+      </div>
+    </dl>
+
+    <dl class="stats stats-row">
+      <div class="stat">
+        <dt>Outbreaks on record</dt>
+        <dd><span class="v" data-d="outbreaks" data-type="int">…</span></dd>
+      </div>
+      <div class="stat">
+        <dt>Listed as reported late</dt>
+        <dd>
+          <span class="v" data-d="late_share_pct" data-type="pct">…</span>
+          <span class="vs">All India <span data-all="late_share_pct" data-type="pct">…</span></span>
+        </dd>
+      </div>
+      <div class="stat">
+        <dt>Typical delay when on time</dt>
+        <dd>
+          <span class="v" data-d="on_time_median_days" data-type="days">…</span>
+          <span class="vs">All India <span data-all="on_time_median_days" data-type="days">…</span></span>
+        </dd>
+      </div>
+      <div class="stat">
+        <dt>Deaths</dt>
+        <dd><span class="v" data-d="deaths" data-type="int">…</span></dd>
+      </div>
+      <div class="stat">
+        <dt>Years on record</dt>
+        <dd><span class="v"><span data-d="first_year" data-type="raw">…</span><span id="year-range"><span class="to"> to </span><span data-d="last_year" data-type="raw">…</span></span></span></dd>
+      </div>
+    </dl>
+
+    <p class="card-dark" id="card-dark" hidden>About <span class="n" data-dark="estimate">…</span> outbreaks have probably begun in <span data-dark="state">…</span> that are not in the public record yet. <a href="method.html#dark-count">How it is made and tested</a></p>
+
+    <div class="card-map" id="card-map"><div id="card-map-el"></div></div>
+    </div>
+
+    <p class="note card-read" data-slot="main:scorecard-note" data-from="blindspot">Read the score as a ranking, not a forecast. “N times the country's share” means that, going by this district's past reports and its state's, an outbreak here has been that many times as likely as the all-India figure to take more than <span data-n="mark_days" data-unit="day">…</span> to be reported. It describes reporting, not disease.</p>
+
+    <div class="casefiles">
+      <div class="casefiles-top">
+        <h3 id="files-title">Case files</h3>
+        <p class="sub"><span id="files-n">…</span> <span id="files-one" hidden>outbreak</span><span id="files-many">outbreaks</span>, longest delay first. Each reference opens the page of the government report it was read from.</p>
+      </div>
+      <p class="key">
+        <span><span class="dot"></span>Reported on time: delay measured</span>
+        <span><span class="dot late"></span>Listed as reported late: delay is at least this long</span>
+      </p>
+      <p class="sub" id="files-wait" hidden>Opening the case files…</p>
+      <div class="scroll files-box" id="files-box" role="region" aria-labelledby="files-title" tabindex="0">
+        <table class="data cases" id="files-table">
+          <thead>
+            <tr>
+              <th scope="col">Reference</th>
+              <th scope="col">Disease</th>
+              <th scope="col">Began</th>
+              <th scope="col" class="num">Delay</th>
+              <th scope="col" class="num">Cases</th>
+              <th scope="col" class="num">Deaths</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="more-row"><button type="button" class="btn" id="files-all" hidden>Show all <span id="files-total"></span></button></p>
+      <p class="note">Figures marked “at least” come from outbreaks listed as reported late. Their reports print no reporting date, so the real delay is that long or longer. <a href="method.html">How we read it</a>.</p>
+    </div>
+  </section>
+
+  <section class="receipts" id="receipts" aria-labelledby="receipts-title" data-from="summary">
+    <h2 class="kicker" id="receipts-title">Receipts</h2>
+    <dl class="receipt-list">
+      <div>
+        <dt>Reports read</dt>
+        <dd><span data-n="reports_read">…</span> of <span data-n="reports_listed">…</span> listed</dd>
+      </div>
+      <div>
+        <dt>Rows read</dt>
+        <dd><span data-n="rows_read">…</span></dd>
+      </div>
+      <div>
+        <dt>Rows used</dt>
+        <dd><span data-n="rows_used">…</span></dd>
+      </div>
+      <div>
+        <dt>Tests passing</dt>
+        <dd><span data-calc="tests-passing">…</span> of <span data-n="receipts.tests.run">…</span></dd>
+      </div>
+      <div>
+        <dt>Rows checked against the original page</dt>
+        <dd>
+          <span data-when="check-none">check under way</span>
+          <span data-when="check-done" hidden><span data-n="receipts.check_against_original_pages.checked">…</span> checked, <span data-n="receipts.check_against_original_pages.rows_all_ok">…</span> matched</span>
+        </dd>
+      </div>
+      <div class="receipt-wide">
+        <dt>Our count beside a published study's</dt>
+        <dd>
+          our count <span data-n="receipts.outside_count.our_count">…</span>
+          <span class="sep" aria-hidden="true">/</span> the study's count <span data-n="receipts.outside_count.their_count">…</span>
+          <span class="sep" aria-hidden="true">/</span> difference <span data-n="receipts.outside_count.difference_pct">…</span>%
+          <span class="receipt-what"><span data-n="receipts.outside_count.what">…</span>. Source: <a id="outside-source" target="_blank" rel="noopener"><span data-n="receipts.outside_count.source">…</span></a></span>
+        </dd>
+      </div>
+    </dl>
+    <p class="receipt-more"><a href="method.html">How each number was read</a></p>
+  </section>
+
+  <section class="blind" id="blind-spot" aria-labelledby="blind-title" data-from="blindspot">
+    <div class="blind-text">
+      <h2 id="blind-title">Can the past tell us where reporting will be slow next?</h2>
+      <p>We scored every district using reports up to <span class="n" data-n="test.trained_through" data-f="raw">…</span>, then checked the score against <span class="n" data-n="test.tested_on.0" data-f="raw">…</span> to <span class="n" data-n="test.tested_on.1" data-f="raw">…</span>, years it had never seen. In the fifth of districts with the highest scores, <span class="n"><span data-band="highest">…</span>%</span> of outbreaks went on to take more than <span class="n" data-n="mark_days" data-unit="day">…</span>; in the fifth with the lowest scores, <span class="n"><span data-band="lowest">…</span>%</span>.</p>
+      <p id="blind-limits" hidden>Two limits, stated plainly. Most of the ranking comes from the kind of disease, not the place: allowing for disease, the gap is <span class="n" data-n="test.top_band_vs_bottom_band_allowing_for_disease">…</span> times, not <span class="n" data-n="test.top_band_vs_bottom_band">…</span>. And the gap is widest in the first unseen year.</p>
+      <div class="scroll blind-years-box" id="blind-years-box" hidden>
+        <table class="blind-years">
+          <thead><tr><th scope="col">Year</th><th scope="col" class="num">Outbreaks</th><th scope="col" class="num">Highest fifth</th><th scope="col" class="num">Lowest fifth</th><th scope="col" class="num">Highest vs lowest</th></tr></thead>
+          <tbody id="blind-years"></tbody>
+        </table>
+      </div>
+      <template id="blind-year-row"><tr><th scope="row"><span data-k="year" data-type="raw"></span></th><td class="num"><span data-k="outbreaks"></span></td><td class="num"><span data-k="highest_fifth_slow_pct" data-suffix="%"></span></td><td class="num"><span data-k="lowest_fifth_slow_pct" data-suffix="%"></span></td><td class="num"><span data-k="highest_vs_lowest" data-suffix=" times"></span></td></tr></template>
+      <p>The score's percentages run high because the whole country reported faster after <span class="n" data-n="test.trained_through" data-f="raw">…</span>, so we show it as times the country's share. It predicts slow reporting, not disease.</p>
+    </div>
+
+    <figure class="bands" aria-labelledby="bands-cap">
+      <figcaption id="bands-cap">Outbreaks that took more than <span data-n="mark_days" data-unit="day">…</span>, <span data-n="test.tested_on.0" data-f="raw">…</span> to <span data-n="test.tested_on.1" data-f="raw">…</span>, by fifth of districts: years the score had never seen</figcaption>
+      <ol class="band-list" id="bands"></ol>
+      <template id="band-item">
+        <li class="band">
+          <span class="band-v"><span data-k="slow_pct"></span>%</span>
+          <span class="band-plot" aria-hidden="true"><span class="band-bar"></span></span>
+          <span class="band-name">Fifth <span data-k="band"></span></span>
+          <span class="band-end" data-end="lowest" hidden>Lowest scores</span>
+          <span class="band-end" data-end="highest" hidden>Highest scores</span>
+          <span class="band-n"><span data-k="outbreaks"></span> outbreaks</span>
+        </li>
+      </template>
+    </figure>
+  </section>
+
+  <section class="waited" id="waited" aria-labelledby="waited-title" data-from="summary" hidden>
+    <h2 id="waited-title">The longer it waited</h2>
+    <figure class="steps" id="waited-chart" data-n-word="n =" data-suffix="%" aria-labelledby="waited-title"></figure>
+    <div class="waited-text">
+      <p>Of the outbreaks reported within a day, <span class="n" data-n="deaths_by_delay.all.0.with_a_death_pct">…</span>% had at least one death. Of those that took one to two weeks to reach the record, <span class="n" data-n="deaths_by_delay.all.3.with_a_death_pct">…</span>%. After that the share stays about level.</p>
+      <p class="slot-small">It holds when only outbreaks with both dates printed are counted (<span class="n" data-n="deaths_by_delay.only_outbreaks_with_both_dates_printed.0.with_a_death_pct">…</span>% within a day, <span class="n" data-n="deaths_by_delay.only_outbreaks_with_both_dates_printed.3.with_a_death_pct">…</span>% at 8 to 14 days), and inside single diseases.</p>
+      <p class="slot-small">The last bar stands higher mostly because of encephalitis outbreaks, which nearly always record a death. Without them it is <span class="n" data-n="deaths_by_delay.all_without_encephalitis.6.with_a_death_pct">…</span>%.</p>
+      <p class="slot-small">This shows what goes together, not what caused what. Deaths are counted up to the day an outbreak is written down, so a later report has had more days to record one, and a place far from a hospital is also far from a reporting desk. Late-listed outbreaks are placed by their floor, so some belong further right.</p>
+    </div>
+  </section>
+
+  <section class="slot" data-slot="main:publication" data-from="summary" hidden>
+    <p>The reports themselves arrive late. Half were created at least <span class="n" data-n="publication.median_days_at_least" data-unit="day">…</span> after the week they cover had ended, going by the creation date stored inside each file (<span class="n" data-n="publication.reports_with_a_usable_date">…</span> reports carry one).</p>
+    <p id="pub-newest" hidden>In <span class="n" data-n="publication.newest_year.year" data-f="raw">…</span> so far: at least <span class="n" data-n="publication.newest_year.weeks_1_to_26.median_days_at_least" data-unit="day">…</span> for the first half of the year, at least <span class="n" data-n="publication.newest_year.weeks_27_on.median_days_at_least" data-unit="day">…</span> for the weeks after.</p>
+  </section>
+  <section class="slot" data-slot="main:same-day" hidden>
+    <p>Some zero-day outbreaks are believable: food poisoning shows itself within hours. Measles, dengue and malaria do not. Yet for diseases that take days to show, the share of on-time outbreaks with start and report on the same date has climbed:</p>
+    <table class="same-rows"><tbody id="same-rows"></tbody></table>
+    <template id="same-row">
+      <tr><th scope="row"><span data-k="years"></span>:</th><td data-k="slow_onset_diseases.same_day_pct" data-type="pct"></td></tr>
+    </template>
+    <figure class="stepline" id="same-quarters" hidden>
+      <figcaption>On-time outbreaks of every disease with start and report on the same date, %, by quarter</figcaption>
+      <div class="stepline-plot"></div>
+    </figure>
+    <p>The change came within a few months of 2023, in every kind of disease at once, together with a change in how the weekly lists were put together. That points to how start dates are now written down more than to outbreaks being caught on day one. If so, on-time delays since mid-2023 understate how long outbreaks ran before anyone noticed.</p>
+    <p class="slot-small">Diseases counted as taking days to show: <span data-list="same_day.slow_onset_diseases">…</span>.</p>
+  </section>
+
+  <nav class="onward" aria-labelledby="onward-title">
+    <h2 class="kicker" id="onward-title">More</h2>
+    <ul>
+      <li><a href="map.html">The map</a></li>
+      <li><a href="map.html?game=1">Play: beat the record</a></li>
+      <li><a href="table.html">The league table</a></li>
+      <li><a href="method.html">How we read it</a></li>
+      <li><a href="index.html">The story</a></li>
+      <li><a href="data/lag-phase-outbreaks.csv" download>Download the data</a></li>
+    </ul>
+  </nav>
+</main>
+
+<footer class="site-foot">
+  <nav aria-label="Site">
+    <a class="nav-play" href="check.html">Play: check a story</a>
+    <a href="two-records.html">Two records</a>
+    <a href="fix.html">What to fix</a>
+    <a href="ask.html">Ask</a>
+    <a href="index.html">The story</a>
+    <a href="map.html">The map</a>
+    <a href="table.html">The table</a>
+    <a href="method.html">How we read it</a>
+    <a href="data/lag-phase-outbreaks.csv" download>Download the data</a>
+    <a href="https://idsp.mohfw.gov.in/index4.php?lang=1&amp;level=0&amp;linkid=406&amp;lid=3689">Source: IDSP weekly outbreak reports, Government of India</a>
+    <a href="https://github.com/Aksharaditya/lag-phase">Code and data</a>
+    <a href="https://www.streamlinehq.com">Icons: Freehand by Streamline, CC BY 4.0</a>
+  </nav>
+</footer>
+
+<p class="load-error" id="load-error" hidden>The numbers did not load. This page reads them from <code>data/</code>, so open it through a web server, not as a file.</p>
+
+</body>
+</html>

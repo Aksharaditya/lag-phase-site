@@ -1,0 +1,278 @@
+{
+ "about": "Photographs shown on the site, each with its source, licence and a caption that says what it really shows. The modern ones (era \"modern\") are from Wikimedia Commons under the licence named, shown in black and white by the page's styles. They show the everyday ground of the outbreaks in this record: drinking water, hand pumps, mosquito control, a school kitchen, village health centres. None is a picture of an outbreak of 2026, and none is of a place named in the record. The archive ones are from the Wellcome Collection under the Public Domain Mark (outbreak work in India in the 1890s and 1910s).",
+ "photos": [
+  {
+   "file": "img/photos/gujarat-women-fetching-drinking-water-2013.jpg",
+   "era": "modern",
+   "author": "Ranbir S Phogat",
+   "date": "2013-04-10",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Women_at_Poshina_fetching_potable_water_for_home_use.jpg",
+   "original_width": 7360,
+   "original_height": 4912,
+   "commons_title": "File:Women at Poshina fetching potable water for home use.jpg",
+   "title_as_given_by_the_photographer": "Poshina is a small town inhabited by 4000 should in northeast Gujarat. It is a rocky region interspersed by agricultural fields and populated by Adivasis that settled in villages. Rainy stream flow an",
+   "title": "A woman carrying drinking water home at Poshina, north-east Gujarat, 2013."
+  },
+  {
+   "file": "img/photos/howrah-mosquito-fogging-2016.jpg",
+   "era": "modern",
+   "author": "Biswarup Ganguly",
+   "date": "2016-12-04",
+   "licence": "CC BY 3.0",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Adulticide_Spray_-_Howrah_2016-12-04_2019.JPG",
+   "original_width": 4000,
+   "original_height": 6016,
+   "commons_title": "File:Adulticide Spray - Howrah 2016-12-04 2019.JPG",
+   "title_as_given_by_the_photographer": "Adulticide is being used in fogging and spraying to control adult mosquitoes by the Howrah Municipal Corporation. Photographed in Howrah.",
+   "title": "Fogging against adult mosquitoes in a lane in Howrah, West Bengal, by the municipal corporation, December 2016."
+  },
+  {
+   "file": "img/photos/rajasthan-village-hand-pump.jpg",
+   "era": "modern",
+   "author": "Deccantrap",
+   "date": "14 Februar",
+   "licence": "CC BY-SA 3.0",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Hand_pump_in_Rajasthan,_India.jpg",
+   "original_width": 3200,
+   "original_height": 2400,
+   "commons_title": "File:Hand pump in Rajasthan, India.jpg",
+   "title_as_given_by_the_photographer": "An 'India Mark II' hand pump in Jhanjar village, Kotra tehsil, Udaipur district",
+   "title": "An India Mark II hand pump in Jhanjar village, Kotra tehsil, Udaipur district, Rajasthan."
+  },
+  {
+   "file": "img/photos/odisha-women-fetching-water-2022.jpg",
+   "era": "modern",
+   "author": "Amitt M Patell",
+   "date": "2022-11-02",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:DONGARIA_KONDH_TRIBE_LADIES_FETCHING_WATER_FROM_WELL.jpg",
+   "original_width": 8256,
+   "original_height": 5504,
+   "commons_title": "File:DONGARIA KONDH TRIBE LADIES FETCHING WATER FROM WELL.jpg",
+   "title_as_given_by_the_photographer": " This media has been taken in the country: India ",
+   "title": "Women of the Dongria Kondh community fetching water, Odisha, 2022."
+  },
+  {
+   "file": "img/photos/midday-meal-being-cooked-2014.jpg",
+   "era": "modern",
+   "author": "Biswarup Ganguly",
+   "date": "2014-11-11",
+   "licence": "CC BY 3.0",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Bulk_Meal_Preparation_-_Ramakrishna_Mission_Ashrama_-_Sargachi_-_Murshidabad_2014-11-11_8338.JPG",
+   "original_width": 4288,
+   "original_height": 2848,
+   "commons_title": "File:Bulk Meal Preparation - Ramakrishna Mission Ashrama - Sargachi - Murshidabad 2014-11-11 8338.JPG",
+   "title_as_given_by_the_photographer": "The mid-day meal is being prepared for nine hundred school students at Ramakrishna Mission Ashrama, Sargachi, Murshidabad.",
+   "title": "The mid-day meal being cooked for nine hundred school students at Ramakrishna Mission Ashrama, Sargachi, West Bengal, 2014."
+  },
+  {
+   "file": "img/photos/dhenkanal-primary-health-centre-2018.jpg",
+   "era": "modern",
+   "author": "Biswarup Ganguly",
+   "date": "2018-01-25",
+   "licence": "CC BY 3.0",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Primary_Health_Centre_-_Bata_Gaon_-_Dhenkanal_2018-01-25_9846.JPG",
+   "original_width": 5907,
+   "original_height": 3927,
+   "commons_title": "File:Primary Health Centre - Bata Gaon - Dhenkanal 2018-01-25 9846.JPG",
+   "title_as_given_by_the_photographer": "Photographed in Odisha.",
+   "title": "A primary health centre at Bata Gaon, Dhenkanal district, Odisha, 2018."
+  },
+  {
+   "file": "img/photos/school-hand-pump-2015.jpg",
+   "era": "modern",
+   "author": "SuSanA Secretariat",
+   "date": "2015-11-20",
+   "licence": "CC BY-SA 2.0",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Hand_pump_-_WASH_in_schools_-_India_(38435071821).jpg",
+   "original_width": 2592,
+   "original_height": 1936,
+   "commons_title": "File:Hand pump - WASH in schools - India (38435071821).jpg",
+   "title_as_given_by_the_photographer": "Photos taken for this report: <a href=\" http://www.wateraid.org/what-we-do/our-approach/research-and-pub ..\" rel=\"nofollow\">www.wateraid.org/what-we-do/our-approach/research-and-pub..</a>. See also he",
+   "title": "A hand pump at a school in India, photographed for a WaterAid report on water and sanitation in schools, 2015."
+  },
+  {
+   "file": "img/photos/sasapasi-primary-health-centre-2018.jpg",
+   "era": "modern",
+   "author": "Biswarup Ganguly",
+   "date": "2018-01-25",
+   "licence": "CC BY 3.0",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Primary_Health_Centre_-_Sasapasi_-_Dhenkanal_2018-01-25_9705.JPG",
+   "original_width": 6016,
+   "original_height": 4000,
+   "commons_title": "File:Primary Health Centre - Sasapasi - Dhenkanal 2018-01-25 9705.JPG",
+   "title_as_given_by_the_photographer": "Photographed in Odisha.",
+   "title": "A primary health centre at Sasapasi, Dhenkanal district, Odisha, 2018."
+  },
+  {
+   "file": "img/photos/howrah-mosquito-spray-2016.jpg",
+   "era": "modern",
+   "author": "Biswarup Ganguly",
+   "date": "2016-12-04",
+   "licence": "CC BY 3.0",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Adulticide_Spray_-_Howrah_2016-12-04_2029.JPG",
+   "original_width": 4000,
+   "original_height": 6016,
+   "commons_title": "File:Adulticide Spray - Howrah 2016-12-04 2029.JPG",
+   "title_as_given_by_the_photographer": "Adulticide is being used in fogging and spraying to control adult mosquitoes by the Howrah Municipal Corporation. Photographed in Howrah.",
+   "title": "Mosquito-control spraying in Howrah, West Bengal, by the municipal corporation, December 2016."
+  },
+  {
+   "file": "img/photos/bombay-plague-inoculation.jpg",
+   "title": "Bombay plague epidemic, 1896-1897: inoculation against plague. Photograph attributed to Clifton & Co.",
+   "source": "Wellcome Collection",
+   "licence": "Public Domain Mark",
+   "page": "https://wellcomecollection.org/works/w8qna525",
+   "original_width": 2239,
+   "original_height": 1756,
+   "iiif": "https://iiif.wellcomecollection.org/image/V0030463",
+   "era": "archive",
+   "author": ""
+  },
+  {
+   "file": "img/photos/karachi-man-injected-by-doctor.jpg",
+   "title": "Man being injected by doctor, during the outbreak of bubonic plague in Karachi, India. Photograph, 1897.",
+   "source": "Wellcome Collection",
+   "licence": "Public Domain Mark",
+   "page": "https://wellcomecollection.org/works/fer536p9",
+   "original_width": 3306,
+   "original_height": 2180,
+   "iiif": "https://iiif.wellcomecollection.org/image/V0029287",
+   "era": "archive",
+   "author": ""
+  },
+  {
+   "file": "img/photos/bombay-plague-hospital-interior.jpg",
+   "title": "Bombay plague epidemic, 1896-1897: interior of a plague hospital. Photograph attributed to Clifton & Co.",
+   "source": "Wellcome Collection",
+   "licence": "Public Domain Mark",
+   "page": "https://wellcomecollection.org/works/qh3s5xg6",
+   "original_width": 3100,
+   "original_height": 2351,
+   "iiif": "https://iiif.wellcomecollection.org/image/V0030464",
+   "era": "archive",
+   "author": ""
+  },
+  {
+   "file": "img/photos/bombay-plague-hospital-stretcher-carriers.jpg",
+   "title": "Bombay plague epidemic, 1896-1897: plague hospital, with stretcher carriers and staff standing outside the buildings. Photograph by Clifton & Co.",
+   "source": "Wellcome Collection",
+   "licence": "Public Domain Mark",
+   "page": "https://wellcomecollection.org/works/hh7wy3sw",
+   "original_width": 3104,
+   "original_height": 2424,
+   "iiif": "https://iiif.wellcomecollection.org/image/V0030461",
+   "era": "archive",
+   "author": ""
+  },
+  {
+   "file": "img/photos/karachi-plague-house-marked.jpg",
+   "title": "Plague house being marked with paint, during an outbreak of bubonic plague in Karachi, India. Photograph, 1897.",
+   "source": "Wellcome Collection",
+   "licence": "Public Domain Mark",
+   "page": "https://wellcomecollection.org/works/fk83d8qq",
+   "original_width": 3252,
+   "original_height": 2623,
+   "iiif": "https://iiif.wellcomecollection.org/image/V0029299",
+   "era": "archive",
+   "author": ""
+  },
+  {
+   "file": "img/photos/karachi-staff-disinfecting-patients.jpg",
+   "title": "Hospital staff disinfecting patients during the outbreak of bubonic plague in Karachi, India. Photograph, 1897.",
+   "source": "Wellcome Collection",
+   "licence": "Public Domain Mark",
+   "page": "https://wellcomecollection.org/works/vhsmutfu",
+   "original_width": 3071,
+   "original_height": 2361,
+   "iiif": "https://iiif.wellcomecollection.org/image/V0029290",
+   "era": "archive",
+   "author": ""
+  },
+  {
+   "file": "img/photos/kasauli-patients-awaiting-treatment.jpg",
+   "title": "The Pasteur Institute Hospital, Kasauli, India: Indian patients awaiting treatment (with the rabies vaccine?). Photograph, ca. 1910.",
+   "source": "Wellcome Collection",
+   "licence": "Public Domain Mark",
+   "page": "https://wellcomecollection.org/works/m5gkfc6t",
+   "original_width": 3081,
+   "original_height": 2266,
+   "iiif": "https://iiif.wellcomecollection.org/image/V0030175",
+   "era": "archive",
+   "author": ""
+  },
+  {
+   "file": "img/photos/karachi-examining-post.jpg",
+   "title": "An examining post set up by the Karachi Plague Committee, India. Photograph, 1897.",
+   "source": "Wellcome Collection",
+   "licence": "Public Domain Mark",
+   "page": "https://wellcomecollection.org/works/jmy483bk",
+   "original_width": 3069,
+   "original_height": 2430,
+   "iiif": "https://iiif.wellcomecollection.org/image/V0029249",
+   "era": "archive",
+   "author": ""
+  },
+  {
+   "file": "img/photos/karachi-patients-about-to-be-discharged.jpg",
+   "title": "Patients who are about to be discharged from hospital, during bubonic plague outbreak, Karachi, India. Photograph, 1897.",
+   "source": "Wellcome Collection",
+   "licence": "Public Domain Mark",
+   "page": "https://wellcomecollection.org/works/zqbuywvd",
+   "original_width": 3071,
+   "original_height": 2421,
+   "iiif": "https://iiif.wellcomecollection.org/image/V0029281",
+   "era": "archive",
+   "author": ""
+  }
+ ],
+ "hero": "img/photos/gujarat-women-fetching-drinking-water-2013.jpg",
+ "set_aside": [
+  {
+   "file": "img/photos/bihar-vaccination-cards-2021.jpg",
+   "why": "about COVID-19, which this record is not about"
+  },
+  {
+   "file": "img/photos/bihar-vaccine-vial-2021.jpg",
+   "why": "about COVID-19, which this record is not about"
+  },
+  {
+   "file": "img/photos/nagpur-vaccination-queue-2021.jpg",
+   "why": "about COVID-19, which this record is not about"
+  },
+  {
+   "file": "img/photos/nagpur-testing-centre-queue.jpg",
+   "why": "about COVID-19, which this record is not about"
+  },
+  {
+   "file": "img/photos/ernakulam-rt-pcr-lab-2020.jpg",
+   "why": "about COVID-19, which this record is not about"
+  },
+  {
+   "file": "img/photos/kerala-testing-kiosk-2020.jpg",
+   "why": "about COVID-19, which this record is not about"
+  },
+  {
+   "file": "img/photos/kolkata-rg-kar-hospital-2020.jpg",
+   "why": "about COVID-19, which this record is not about"
+  },
+  {
+   "file": "img/photos/waiting-for-second-dose-2021.jpg",
+   "why": "about COVID-19, which this record is not about"
+  },
+  {
+   "file": "img/photos/warora-antigen-testing-centre-2020.jpg",
+   "why": "about COVID-19, which this record is not about"
+  }
+ ]
+}

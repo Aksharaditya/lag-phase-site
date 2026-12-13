@@ -1,0 +1,70 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Lag Phase: the tour</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  body.go { cursor: none; }
+  iframe { position: fixed; inset: 0; width: 100vw; height: 100vh; border: 0; background: #000; opacity: 0; transition: opacity .45s ease; }
+  iframe.on { opacity: 1; }
+  #hint { position: fixed; inset: 0; display: grid; place-content: center; gap: 14px; text-align: center; color: #8a837d; font: 400 18px/1.5 system-ui, sans-serif; }
+  #hint b { color: #ece6dc; font-weight: 600; }
+  body.go #hint { display: none; }
+</style>
+<div id="hint"><div><b>Lag Phase, the tour.</b> About 100 seconds.</div><div>1. Press <b>F11</b> for full screen. 2. Start your screen recorder. 3. Press <b>Space</b>.</div><div>It ends on a black screen. Press <b>R</b> to run it again.</div></div>
+<iframe id="f"></iframe>
+<script>
+const f = document.getElementById('f');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function glide(w, to, ms) {
+  return new Promise(done => {
+    const from = w.scrollY, t0 = performance.now();
+    (function step(now) {
+      const k = Math.min(1, (now - t0) / ms);
+      w.scrollTo(0, from + (to - from) * ease(k));
+      k < 1 ? requestAnimationFrame(step) : done();
+    })(t0);
+  });
+}
+const to = (w, sel, ms, off) => { const e = w.document.querySelector(sel); return e ? glide(w, e.getBoundingClientRect().top + w.scrollY - (off || 0), ms) : sleep(ms); };
+const by = (w, px, ms) => glide(w, w.scrollY + px * (innerHeight / 768), ms);
+const press = (w, sel) => { const e = w.document.querySelector(sel); if (e) e.click(); return !!e; };
+function open(url) {
+  return new Promise(res => {
+    f.classList.remove('on');
+    setTimeout(() => { f.onload = () => { f.classList.add('on'); res(f.contentWindow); }; f.src = url; }, 450);
+  });
+}
+// The order follows the short script. Times are in milliseconds.
+const steps = [
+  // 1. "Every outbreak map shows where the disease is..."            2. "There is one public record... nobody checks it."
+  ['index.html', async w => { await sleep(11500); await to(w, '.case-pair', 2600, 90); await sleep(7000); }],
+  // 3. "So we built an auditor. 904 reports. Six AI readers... village by village."   4. "Of 124... 35 are not... 44 days ahead."
+  ['two-records.html', async w => { await sleep(6500); await by(w, 640, 2800); await sleep(6000); await by(w, 600, 2800); await sleep(7500); }],
+  // the tool: one clipping dealt, one guess, the stamp
+  ['check.html#deal=MP/IND/2026/01/16', async w => {
+    await sleep(9500); press(w, '[data-guess="in"]'); await sleep(9500);          // Indore: the row beside the clipping, and the deaths line
+    for (let i = 0; i < 6; i++) { w.LPCheck ? w.LPCheck.deal() : press(w, '#deal'); await sleep(1200); press(w, i % 3 === 0 ? '[data-guess="out"]' : '[data-guess="in"]'); await sleep(1500); }
+    await sleep(10500);                                                           // the ending rises two seconds after the seventh guess
+  }],
+  // 5. "The districts mostly knew. What comes late is the public record."
+  ['map.html?view=two-records&clean=1', async w => { await sleep(14000); }],
+  // 6. "So every State gets a to-do list: 88 items in 22 States. Odisha's has 12."
+  ['fix.html#Odisha', async w => { await sleep(3600); await to(w, '#fx-pick', 2400, 110); await sleep(3200); await by(w, 380, 2600); await sleep(3600); }],
+  // 7. "We do not stop outbreaks. We fix the record of them."
+  ['index.html', async w => { await sleep(1800); await to(w, '#frames', 1, 150); await sleep(8500); }],
+];
+let running = false;
+async function run() {
+  if (running) return; running = true; document.body.classList.add('go');
+  await sleep(1500);
+  for (const [url, play] of steps) {
+    if (url.startsWith('check.html') && !(await fetch('check.html', { method: 'HEAD' }).then(r => r.ok).catch(() => false))) continue;
+    const w = await open(url); try { await play(w); } catch (e) { await sleep(3000); }
+  }
+  f.classList.remove('on'); running = false;
+}
+addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); run(); } if (e.key === 'r' || e.key === 'R') location.reload(); });
+if (new URLSearchParams(location.search).has('auto')) run();
+</script>

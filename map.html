@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>The map · Lag Phase</title>
+<meta name="description" content="India's outbreaks of 2026 in two records: the government's weekly reports and the news.">
+<link rel="canonical" href="https://lag-phase.onrender.com/map.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lag Phase">
+<meta property="og:title" content="The map · Lag Phase">
+<meta property="og:description" content="India's outbreaks of 2026 in two records: the government's weekly reports and the news.">
+<meta property="og:url" content="https://lag-phase.onrender.com/map.html">
+<meta property="og:image" content="https://lag-phase.onrender.com/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0808'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23c1272d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css?v=200000">
+<link rel="stylesheet" href="css/map.css?v=131436">
+<style>
+  /* The look of the other pages: true black, a tiny menu in the corner, no rules or boxes. */
+  html:has(body.map-page), body.map-page { background: #000; }
+  .map-page { --bg: #000; }
+  .map-page .site-head { padding: 16px var(--edge); border-bottom: 0; font-size: 12px; letter-spacing: .04em; }
+  .map-page .site-head nav { gap: 4px 16px; }
+  .map-page .site-head nav a[aria-current="page"] { border-bottom-color: transparent; }
+  .map-page .site-foot { border-top: 0; margin-top: 0; font-size: 12px; letter-spacing: .04em; }
+  /* The map fills the window under the shared header; the footer sits just below the fold.
+     With ?clean=1 there is no header or footer and the map fills the whole window, for recording. */
+  .map-page #map { position: relative; height: calc(100svh - var(--head-h, 64px)); min-height: 420px; }
+  .map-clean, .map-clean body { height: 100%; overflow: hidden; }
+  .map-clean .site-head, .map-clean .site-foot { display: none; }
+  .map-clean #map { position: fixed; inset: 0; height: auto; min-height: 0; }
+</style>
+<script>
+  // Decide before anything is drawn, so a recording never flashes the header.
+  (function () { var q0 = new URLSearchParams(location.search); if (q0.get('clean') === '1' || q0.get('film') === '1') document.documentElement.classList.add('map-clean'); })();
+</script>
+</head>
+<body class="map-page">
+<header class="site-head">
+  <a class="brand" href="index.html">Lag Phase</a>
+  <nav aria-label="Pages">
+    <a class="nav-play" href="check.html">Play: check a story</a>
+    <a href="two-records.html">Two records</a>
+    <a href="fix.html">What to fix</a>
+    <a href="index.html">The story</a>
+    <a href="map.html" aria-current="page">The map</a>
+    <a href="table.html">The table</a>
+    <a href="method.html">How we read it</a>
+    <a href="data/lag-phase-outbreaks.csv" download>Download the data</a>
+  </nav>
+</header>
+
+<main id="map" aria-label="The map"></main>
+
+<footer class="site-foot">
+  <nav aria-label="Site">
+    <a class="nav-play" href="check.html">Play: check a story</a>
+    <a href="two-records.html">Two records</a>
+    <a href="fix.html">What to fix</a>
+    <a href="index.html">The story</a>
+    <a href="map.html">The map</a>
+    <a href="table.html">The table</a>
+    <a href="method.html">How we read it</a>
+    <a href="data/lag-phase-outbreaks.csv" download>Download the data</a>
+    <a href="https://idsp.mohfw.gov.in/index4.php?lang=1&amp;level=0&amp;linkid=406&amp;lid=3689">Source: IDSP weekly outbreak reports, Government of India</a>
+    <a href="https://github.com/Aksharaditya/lag-phase">Code and data</a>
+  </nav>
+</footer>
+
+<script src="js/map.js?v=150857"></script>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var clean = q.get('clean') === '1' || q.get('film') === '1';
+
+    // The map takes the window's height less the header's.
+    var head = document.querySelector('.site-head');
+    function fit() { document.documentElement.style.setProperty('--head-h', (clean ? 0 : head.offsetHeight) + 'px'); }
+    fit();
+    window.addEventListener('resize', fit);
+
+    var view = q.get('view');
+    var opts = { autoplay: clean || q.get('autoplay') === '1' || view === 'two-records', globalKeys: true };
+    if (view) opts.view = view;
+    if (clean) opts.controls = false;
+    if (q.get('d')) opts.focus = q.get('d');
+    else if (q.get('place')) opts.focus = q.get('place');
+    if (q.get('blind') === '1') opts.blindspot = true;
+    if (q.get('compact') === '1') opts.compact = true;
+    if (q.get('quality')) opts.quality = q.get('quality');
+    if (q.get('game') === '1') opts.game = true;
+    if (q.get('film') === '1') opts.film = true;
+    var speed = parseFloat(q.get('speed'));
+    if (speed > 0) opts.speed = speed;
+    var start = q.get('start');
+    if (start && /^\d{4}-\d{2}-\d{2}$/.test(start)) opts.start = start;
+    if (q.get('loop') === '1') opts.loop = true;
+    if (q.get('hud') === '0') opts.hud = false;
+    window.lagMap = mountMap(document.getElementById('map'), opts);
+
+    // Press S to save a still of the map at full drawing resolution (for slides).
+    document.addEventListener('keydown', function (e) {
+      if ((e.key !== 's' && e.key !== 'S') || e.ctrlKey || e.metaKey || e.altKey) return;
+      var tag = e.target && e.target.tagName;
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+      window.lagMap.snapshot().then(function (blob) {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'lag-phase-map-' + window.lagMap.getState().date + '.png';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      });
+    });
+  })();
+</script>
+</body>
+</html>

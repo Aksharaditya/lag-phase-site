@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How we read it | Lag Phase</title>
+<meta name="description" content="India's outbreaks of 2026 in two records: the government's weekly reports and the news.">
+<link rel="canonical" href="https://lag-phase.onrender.com/method.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lag Phase">
+<meta property="og:title" content="How we read it | Lag Phase">
+<meta property="og:description" content="India's outbreaks of 2026 in two records: the government's weekly reports and the news.">
+<meta property="og:url" content="https://lag-phase.onrender.com/method.html">
+<meta property="og:image" content="https://lag-phase.onrender.com/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/site.css?v=200000">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0808'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23c1272d'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/InstrumentSerif-Italic.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+/* The same language as the front page and the Two records page: true black, no boxes, a tiny label,
+   condensed capitals for what matters. The text is long on purpose; the look only makes it easier to walk through. */
+@font-face { font-family: 'Anton'; src: url('fonts/Anton-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }   /* SIL OFL, fonts/Anton-OFL.txt */
+@font-face { font-family: 'Instrument Serif'; src: url('fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }   /* SIL OFL, fonts/InstrumentSerif-OFL.txt */
+@font-face { font-family: 'Instrument Serif'; src: url('fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face {
+  font-family: 'Fira Sans Extra Condensed';
+  src: url('fonts/FiraSansCompressed-ExtraBold.woff2') format('woff2');   /* SIL OFL, fonts/Fira-OFL.txt */
+  font-weight: 800; font-style: normal; font-display: swap;
+}
+html:has(body.method-page), body.method-page { background: #000; }
+.method-page { --display: 'Anton', 'Fira Sans Extra Condensed', Impact, 'Arial Narrow', sans-serif; --serif-display: 'Instrument Serif', Baskerville, 'Libre Baskerville', Georgia, serif; --quiet: #8a837d; }
+.method-page .site-head { border-bottom: 0; background: none; padding-top: 16px; padding-bottom: 16px; font-size: 12px; letter-spacing: .04em; }
+.method-page .site-head nav { gap: 4px 16px; }
+.method-page main.method { max-width: 46rem; padding-top: clamp(56px, 12vh, 128px); }
+.method-page .m-label { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 20px; font: 400 12px/1.4 var(--sans); letter-spacing: .08em; color: var(--quiet); }
+.method-page .ic { flex: none; width: 28px; height: 28px; background: var(--red-hot); -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
+.method-page .method h1 { margin: 0 0 24px; font: italic 400 clamp(3.6rem, 1.6rem + 7.6vw, 8rem)/.95 var(--serif-display); letter-spacing: -.012em; color: var(--white); }
+.method-page .method .lede { margin-bottom: 32px; font-size: clamp(1.0625rem, 1rem + .3vw, 1.1875rem); color: var(--white); }
+.method-page .m-toc { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 72px; padding: 0; list-style: none; font: 400 12px/1.5 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
+.method-page .m-toc a { display: inline-block; padding: 8px 0; color: var(--quiet); text-decoration: none; }
+.method-page .m-toc a:focus-visible { color: var(--white); }
+@media (hover: hover) { .method-page .m-toc a:hover { color: var(--white); } }
+.method-page .method h2 { margin: 96px 0 16px; padding-top: 20px; border-top: 1px solid #1c1717; font: 400 clamp(2.1rem, 1.4rem + 2.4vw, 3.4rem)/1 var(--serif-display); letter-spacing: -.008em; color: var(--white); text-wrap: balance; scroll-margin-top: 24px; }
+.method-page .method .n { color: var(--white); }
+.method-page .method span.n { white-space: normal; }  /* some of these hold a long list, which must wrap */
+.method-page .method th, .method-page .method td { border-color: #1c1717; }
+.method-page .method .note { color: var(--quiet); font-size: .875rem; }
+</style>
+</head>
+<body class="method-page">
+
+<header class="site-head">
+  <a class="brand" href="index.html">Lag Phase</a>
+  <nav aria-label="Pages">
+    <a class="nav-play" href="check.html">Play: check a story</a>
+    <a href="two-records.html">Two records</a>
+    <a href="fix.html">What to fix</a>
+    <a href="ask.html">Ask</a>
+    <a href="index.html">The story</a>
+    <a href="map.html">The map</a>
+    <a href="table.html">The table</a>
+    <a href="method.html" aria-current="page">How we read it</a>
+    <a href="data/lag-phase-outbreaks.csv" download>Download the data</a>
+  </nav>
+</header>
+<main class="method">
+
+<p class="m-label"><span class="ic" style="--ic:url('icons/search-magnifier.svg')" aria-hidden="true"></span>The method, the checks and the limits</p>
+<h1>How we read it</h1>
+<p class="lede">Every number on this site comes from one of two places: the government's own weekly outbreak reports, or a press record of 2026 with a link to each news page. This page says exactly how each was read, what was left out, and what the numbers cannot tell you.</p>
+<ul class="m-toc" aria-label="On this page">
+  <li><a href="#two-records">Two records</a></li>
+  <li><a href="#how-we-checked-the-reading">How it was checked</a></li>
+  <li><a href="#we-tried-to-break-our-own-findings">Breaking our findings</a></li>
+  <li><a href="#what-these-numbers-cannot-tell-you">What it cannot tell you</a></li>
+  <li><a href="#the-source">The source</a></li>
+  <li><a href="#two-kinds-of-row-never-mixed">Two kinds of row</a></li>
+  <li><a href="#reading-seventeen-years-of-layouts">Reading the layouts</a></li>
+  <li><a href="#what-was-left-out-and-why">Left out</a></li>
+  <li><a href="#placing-outbreaks-on-the-map">The map</a></li>
+  <li><a href="#diseases">Diseases</a></li>
+  <li><a href="#the-third-clock-when-the-report-itself-w">The third clock</a></li>
+  <li><a href="#silence">Who reported</a></li>
+  <li><a href="#notes">The notes</a></li>
+  <li><a href="#reported-the-day-it-began">Same-day rows</a></li>
+  <li><a href="#the-blind-spot-score-and-the-test-it-had">Blind-spot score</a></li>
+  <li><a href="#dark-count">Dark count</a></li>
+  <li><a href="#press">Press against record</a></li>
+  <li><a href="#check-it-yourself">Check it yourself</a></li>
+</ul>
+
+<h2 id="the-source">The source</h2>
+<p>India's Integrated Disease Surveillance Programme (IDSP) publishes a report of disease outbreaks for every week since 2009. The programme's site lists <span class="n" data-n="reports_listed">…</span> weekly reports. We read <span class="n" data-n="reports_read">…</span> of them, from <span class="n" data-n="first_week">…</span> to <span class="n" data-n="last_week">…</span>. <span class="n" data-n="reports_with_no_outbreak_rows">…</span> of those hold no outbreak table. <span class="n" id="archived-n">…</span> of the links on the government listing no longer return a file; we read those reports from the copy saved by the Internet Archive's Wayback Machine (<span class="n" id="archived">…</span>). Reports we could not get from either place: <span class="n" id="missing">…</span>.</p>
+<p>One problem on the government list itself: <span class="n" id="wrong-link">…</span>. The file behind such a link is not that week's report, so its rows are left out of every sum.</p>
+
+<h2 id="two-kinds-of-row-never-mixed">Two kinds of row, never mixed</h2>
+<p>Each report lists outbreaks in two places.</p>
+<div class="scroll"><table>
+<tr><th>Where it is listed</th><th>What is printed</th><th>What we work out</th></tr>
+<tr><td>Outbreaks reported in that week</td><td>date of start, date of reporting</td><td>the delay: reporting date minus start date</td></tr>
+<tr><td>"Disease outbreaks of previous weeks reported late"</td><td>date of start only</td><td>a floor: the Monday of the report's week minus the start date. The real delay is that long <em>or longer</em>.</td></tr>
+</table></div>
+<p>The late list prints no reporting date at all. That is why earlier work could not calculate the delay for those outbreaks. We do not guess it. We give the earliest moment the national record could have had the outbreak, and every such figure on this site says "at least".</p>
+<p>Of <span class="n" data-n="all.outbreaks">…</span> outbreaks used, <span class="n" data-n="all.on_time">…</span> have both dates and <span class="n" data-n="all.late">…</span> are on the late list.</p>
+
+<h2 id="reading-seventeen-years-of-layouts">Reading seventeen years of layouts</h2>
+<p>The report changed shape several times. The reader handles each case and writes a flag on every row it had to repair, so any repair can be checked against the page it came from.</p>
+<ul>
+<li>Dates written as <code>21.03.10</code>, <code>21/03/10</code>, <code>21-03-2010</code>, and dates split across two lines.</li>
+<li>In some 2026 reports the dates are stored as spreadsheet serial numbers with day and month swapped (2 October saved as 10 February). When both readings are real dates, we keep the one nearer the week of the report.</li>
+<li>Cases and deaths printed together as <code>26 / 0</code> in early years, in separate columns later.</li>
+<li>State and district cells merged across several outbreaks.</li>
+<li>Disease names that wrap onto two or three lines.</li>
+<li>A start given only as a month ("January 2011"). These rows are kept and counted, but no delay is worked out for them.</li>
+<li>In many reports from 2019 on, the table finder returns a tall merged cell twice: the cell, and a smaller box inside it. Left alone, the second copy of the start date is taken for the reporting date and the outbreak looks as if it was reported the day it began. The reader drops the inner copy. We found this fault by checking rows against their pages, fixed it, and read all the reports again.</li>
+<li>The same outbreak is sometimes printed again in a later report, often with a new case count, or first in the weekly list and later on the late list. Same state, district, disease and start date in a later report is counted once, as first listed.</li>
+<li>Some rows are a whole state's running total for a season ("All districts"). They have no single start, so no delay is worked out and their cases and deaths are not added to any sum.</li>
+<li>From 2016 on each outbreak carries a code such as <code>JH/ESI/2020/01/0015</code>: state, district, year, week, number. The same code in a later report is the same outbreak and is counted once. When the code's week is earlier than the week of the report that lists the outbreak as late, the floor is counted to the earlier week, which can only make it shorter.</li>
+<li>The week number on the government list is not always the calendar week a report covers. Every 2010 report is numbered one week ahead: the report listed as week 37 is headed "37th week (ending 12th September) 2010", which is calendar week 36. So the week is taken from the line printed at the top of each report (<span class="n" id="weeks-moved">…</span> reports moved by a week). This matters for late outbreaks, whose floor is counted to the report week.</li>
+<li>A gap of more than a year between start and report (or, for a late outbreak, between start and listing) is nearly always the right day and month with the wrong year typed. Those rows are left out.</li>
+</ul>
+
+<h2 id="what-was-left-out-and-why">What was left out, and why</h2>
+<p>We read <span class="n" data-n="rows_read">…</span> outbreak rows and used <span class="n" data-n="rows_used">…</span>. The rest are still in the public data file, each with its reason. Nothing is silently dropped.</p>
+<div class="scroll"><table id="left-out"><tr><th>Reason</th><th>Rows</th></tr></table></div>
+
+<h2 id="placing-outbreaks-on-the-map">Placing outbreaks on the map</h2>
+<p>District names in the reports are matched to 2021 district boundaries. Spellings changed over the years (Burdwan and Barddhaman, Trivandrum and Thiruvananthapuram), so each name goes through a list of known old spellings, then a close-spelling match inside its own state.</p>
+<div class="scroll"><table id="placing"><tr><th>How the district was placed</th><th>Outbreaks</th></tr></table></div>
+<p class="note">Outbreaks whose district could not be placed are drawn at the centre of their state and marked as such.</p>
+
+<h2 id="diseases">Diseases</h2>
+<p>The reports spell diseases many ways ("Acute Diarrhoeal Disease", "Acute Diarrheal Disease", "ADD", "Acute Gastroenteritis"). We group them under one name each; the original wording is kept in the data file. A question mark or the word "suspected" in the report is kept as a separate marker.</p>
+
+<h2 id="the-third-clock-when-the-report-itself-w">The third clock: when the report itself was made</h2>
+<p>Start to reporting is one delay. There is another: how long after a week ends does the country's report for that week exist at all? Each report is a PDF, and a PDF stores the date it was created. For <span class="n" data-n="publication.reports_with_a_usable_date">…</span> reports that date is usable. Half of them were created at least <span class="n" data-n="publication.median_days_at_least">…</span> days after the week they describe had ended. A report cannot be on the website before it is created, so this is a floor on publication.</p>
+<div class="scroll"><table id="publication"><tr><th>Year of the report</th><th>Reports with a usable date</th><th>Half were created at least this many days after the week ended</th></tr></table></div>
+<p>The newest year is not complete, and its later weeks came out slower: for <span class="n" data-n="publication.newest_year.year" data-f="raw">…</span>, at least <span class="n" data-n="publication.newest_year.weeks_1_to_26.median_days_at_least">…</span> days for weeks 1 to 26 and at least <span class="n" data-n="publication.newest_year.weeks_27_on.median_days_at_least">…</span> days for the weeks after.</p>
+<p class="note">The newest report on the government list when this site was last built (<span class="n" data-n="made_on" data-f="raw">…</span>) covers <span class="n" data-n="last_week">…</span>. This is why the site is a record of how fast reporting has been, and not a warning of what is happening now.</p>
+
+<h2 id="silence">Who reported at all</h2>
+<p>The first page of every weekly report prints how many States and Union Territories sent in an outbreak report that week, and how many of those sent a "NIL" report, meaning nothing to report. Read from all the reports (<span class="n" data-n="reporting_status.reports_with_the_figure">…</span> print the figure as text), year by year:</p>
+<div class="scroll"><table id="status-years"><tr><th>Year</th><th>Reported in, typical week</th><th>of which said "NIL"</th><th>With an outbreak to report</th><th>Fewest in any week</th></tr></table></div>
+<p>The number of States with an outbreak to report has stayed in the same range. What changed is the "NIL" reports: they were about a dozen a week until 2021 and have almost stopped since. India has 36 States and Union Territories. When about thirty answered each week, a State missing from the list had said so. Now about half answer, and the record cannot tell a State where nothing happened from a State that did not report.</p>
+<p class="note">The reports do not say why. The move to a digital reporting system in 2021 may have ended the "NIL" return, so this may be a change in what is counted, not in what States do. Either way the printed record lost the ability to show silence.</p>
+
+<h2 id="notes">What the notes say</h2>
+<p>Each outbreak is printed with a short note from the investigators. In the reports of 2016 onward the table finder splits that column into one cell for each printed line, and the reader had kept only the first line or two. Every outbreak in those years has a printed code, so the full note was recovered from the words on the page: everything inside the row's own box in the last column, running on to the top of the next page when a row is split. A recovered note is used only if it begins with the words the reader already had for that row, so a row cannot be given another row's note. <span class="n" data-n="notes.notes_recovered_in_full_from_the_page">…</span> notes were recovered this way; <span class="n" data-n="notes.notes_ending_in_a_full_stop_pct">…</span>% of all notes now end in a full stop, and the typical note is <span class="n" data-n="notes.median_length_in_characters">…</span> characters long.</p>
+<p>Three facts are then read from each note by fixed rules, with no guessing: where the outbreak happened, when the note names a school or hostel, a wedding, feast or other gathering, or a jail or similar institution; what the investigators named as the source (food, water or mosquitoes); and what the laboratory had found when the outbreak was listed. All three are columns in the data file.</p>
+<div class="scroll"><table id="notes-table"><tr><th>From the note</th><th>Outbreaks</th><th>Cases</th><th>Deaths</th><th>Listed as reported late</th></tr></table></div>
+<p class="note">These counts are floors. A note that names nothing is counted as "not named", and the rules look for a fixed set of words, so anything said another way is missed. The rules do not judge whether the investigators were right. "Positive result" means the note says a sample tested positive for something, not that the outbreak's cause was proved.</p>
+
+<h2 id="reported-the-day-it-began">Reported the day it began</h2>
+<p>An outbreak "reported on the day it started" is easy to believe for food poisoning: people fall ill within hours of one meal. It is harder to believe for measles, dengue, chickenpox or hepatitis, where cases build up over days before anyone can call it an outbreak. So we split the same-day share by kind of disease and by period.</p>
+<div class="scroll"><table id="same-day"><tr><th>Reports of</th><th>Food poisoning: same-day share</th><th>Slow-building diseases: same-day share</th><th>All outbreaks with both dates</th></tr></table></div>
+<p>The rise did not come gradually. Quarter by quarter, for all outbreaks with both dates:</p>
+<div class="scroll"><table id="same-day-quarters"><tr><th>Quarter</th><th>Outbreaks with both dates</th><th>Same-day share</th></tr></table></div>
+<p>The change came within a few months of 2023, in every kind of disease at once (food poisoning as much as measles), together with a change in how the weekly lists were put together: far more outbreaks on the on-time list and a much shorter late list. That points to a change in how start dates are written down more than to outbreaks being caught on day one. The reports alone cannot prove it. If it is so, the on-time delays printed since mid-2023 understate how long outbreaks ran before anyone noticed, and the improvement is smaller than it looks.</p>
+<p class="note">Slow-building diseases here: <span id="slow-list">…</span>.</p>
+
+<h2 id="the-blind-spot-score-and-the-test-it-had">The blind-spot score, and the test it had to pass</h2>
+<p>The score answers one question: in which districts is the next outbreak most likely to take more than <span class="n bs" data-b="mark_days">…</span> days from start to report? It is a district's past share of such outbreaks, pulled towards its state's share when the district has few outbreaks on record, with older years counting less. The disease is then taken into account, because some diseases are slow to be noticed everywhere. Late-list outbreaks whose floor is <span class="n bs" data-b="mark_days">…</span> days or less cannot be judged either way and are left out; <span class="n bs" data-b="outbreaks_judged">…</span> outbreaks are judged.</p>
+<p>A score like this is easy to make and easy to fool yourself with, so it was tested on years it had not seen. The settings were chosen on 2017 to 2019 using only reports up to 2016. The score was then built from reports up to <span class="n bs" data-b="test.trained_through">…</span> and checked once against <span class="n bs" data-b="test.tested_on.0">…</span> to <span class="n bs" data-b="test.tested_on.1">…</span>: <span class="n bs" data-b="test.test_outbreaks">…</span> outbreaks, of which <span class="n bs" data-b="test.test_slow_pct">…</span>% took more than <span class="n bs" data-b="mark_days">…</span> days.</p>
+<div class="scroll"><table id="bands"><tr><th>Districts, by score from reports up to the cut-off</th><th>Districts</th><th>Their outbreaks in the unseen years</th><th>Share that took more than 7 days</th></tr></table></div>
+<p>Result: an outbreak that turned out slow had a higher score than one that did not <span class="n bs" data-b="test.auc" data-f="pct">…</span>% of the time (a coin toss gives 50%; knowing only the state gives <span class="n bs" data-b="test.auc_using_the_state_alone" data-f="pct">…</span>%). That is a real signal and a modest one. The score also predicted that <span class="n bs" data-b="test.predicted_slow_pct">…</span>% of those outbreaks would be slow, and <span class="n bs" data-b="test.test_slow_pct">…</span>% were: the whole country reported faster after <span class="n bs" data-b="test.trained_through">…</span>. So the score is good for ranking places and poor as a percentage, and the site shows it as "times the country's share". The same test from two earlier cut-offs:</p>
+<div class="scroll"><table id="cutoffs"><tr><th>Built from reports up to</th><th>Tested on</th><th>Outbreaks</th><th>Highest fifth against lowest fifth</th><th>Ranked right, % of the time</th></tr></table></div>
+<p>Two limits, stated plainly. First, most of the ranking comes from the kind of disease, not the place: the disease alone ranks a slow outbreak above a fast one <span class="n bs" data-b="test.auc_using_the_disease_alone" data-f="pct">…</span>% of the time, and among outbreaks of the same disease the district score manages <span class="n bs" data-b="test.auc_of_the_district_among_outbreaks_of_the_same_disease" data-f="pct">…</span>%. Allowing for which diseases each fifth of districts had, the highest fifth was slow <span class="n bs" data-b="test.top_band_vs_bottom_band_allowing_for_disease">…</span> times as often as the lowest, not <span class="n bs" data-b="test.top_band_vs_bottom_band">…</span> times. Second, the gap is widest in the first unseen year:</p>
+<div class="scroll"><table id="by-test-year"><tr><th>Unseen year</th><th>Outbreaks</th><th>Highest fifth of districts: share slow</th><th>Lowest fifth: share slow</th><th>Times</th></tr></table></div>
+<p class="note">It predicts slow reporting. It does not predict disease, and it is not an early warning of an outbreak.</p>
+
+<h2 id="dark-count">The dark count: what the record does not show yet</h2>
+<p>The public record always ends some weeks ago. The newest report covers the week ending <span class="n nc" data-c="record_ends" data-f="date">…</span>. Outbreaks have gone on beginning since then, and a few that began in the weeks the record does cover will only be listed in later reports. The dark count is an estimate of how many outbreaks have begun and are not in the public weekly record yet: about <span class="n nc" data-c="estimate">…</span> on <span class="n nc" data-c="made_on" data-f="date">…</span> (likely between <span class="n nc" data-c="likely_range.0">…</span> and <span class="n nc" data-c="likely_range.1">…</span>).</p>
+<p>How it is made. For each week, take the number of outbreaks that began in the same calendar week of earlier years. Scale it by how this year has been running against those years, judged from weeks old enough to be mostly listed. Then multiply by the share of that week's outbreaks that would not be in the record yet, which comes from how quickly outbreaks were listed in the past (<span class="n" id="nc-curve">…</span>). For weeks after the record ends that share is all of them. Add the weeks up.</p>
+<p>The test. For every week since 2015 the record was cut off at that week, the estimate was made from what was left, and it was compared with what later reports went on to reveal. Two settings (how many earlier years make up "usual", and which weeks show how the year is running) were chosen on cut-offs before <span class="n nc" data-c="test.headline_from">…</span> only. On the <span class="n nc" data-c="test.headline.estimates_tested">…</span> cut-offs from <span class="n nc" data-c="test.headline_from">…</span> on, the estimate was off by <span class="n nc" data-c="test.headline.median_error_pct">…</span>% in the middle case, and within 50% of the truth <span class="n nc" data-c="test.headline.within_50_pct_share">…</span>% of the time. Eight times in ten, what was revealed was between <span class="n nc" data-c="test.headline.revealed_over_estimated_p10">…</span> and <span class="n nc" data-c="test.headline.revealed_over_estimated_p90">…</span> times the estimate; that is where the likely range comes from.</p>
+<div class="scroll"><table id="nc-years"><tr><th>Record cut off in</th><th>Estimates tested</th><th>Off by (middle case)</th><th>Within 50% of the truth</th></tr></table></div>
+<p class="note">It is a rough estimate and the table shows it: it failed in 2020, when the pandemic emptied the reports. It counts outbreaks the way the reports do, so an outbreak that is never reported is not in it. Outbreaks missing from the public weekly record may be known locally, to the state, or in the government's own live system; the claim is only about the public record. It does not say where an outbreak is and it is not an early warning.</p>
+
+<h2 id="press">Press against record: did it reach the record at all?</h2>
+<p>Delay is one question. A second is whether an outbreak reached the national weekly record at all, and as what. To test it, an AI model (Claude Sonnet) searched the web for outbreaks that newspapers, journals or officials reported with at least three deaths between 2015 and 2026. It was told not to open the weekly reports, so the list could not be shaped by them, and every entry carries the page it came from. Plain code then looked each outbreak up in the record: the same district, beginning from 60 days before the first press report (or 30 days before the date the press says it began) to 45 days after it.</p>
+<p>Of <span class="n pc" data-p="outbreaks_checked">…</span> outbreaks checked, <span class="n pc" data-p="found_same_kind">…</span> are in the record as the same kind of disease. <span class="n pc" data-p="under_another_name">…</span> are there under another name: the record has an outbreak of a related kind that began in that district in the same weeks. <span class="n pc" data-p="not_found">…</span> are not there. For each of those, the text of every report in the span was searched for every spelling of the district's name, and the pages that name the district were read by eye: none lists the outbreak.</p>
+<div class="scroll"><table id="press-table"><tr><th>Outbreak</th><th>Reported</th><th>In the national weekly record</th></tr></table></div>
+<p>Deaths. The reports and statements behind this list count <span class="n pc" data-p="deaths_reported_in_all">…</span> deaths in these outbreaks; the weekly record holds <span class="n pc" data-p="deaths_on_record_in_all">…</span> for them. Of the <span class="n pc" data-p="found_same_kind">…</span> that are in the record, <span class="n pc" data-p="found_with_under_half_the_reported_deaths">…</span> show fewer than half the deaths reported and <span class="n pc" data-p="found_with_no_deaths_on_record">…</span> show none. One reason is built into the record: a row is written when an outbreak is first reported and is seldom updated, so deaths that come later are not added. That explains part of the gap. It is also a fact about the record worth knowing.</p>
+<p class="note">What this is and is not. It is a chosen list of well-documented outbreaks, not a random sample, so the shares describe this list and not all outbreaks. A press count can be wrong, and several here were disputed by officials; where an official count was reported, it is shown. An outbreak missing from the public weekly record may be in a state's own files, or in the national programme for that disease (malaria and encephalitis have their own). The claim is only that the public weekly outbreak record does not show it. <span id="press-left-out"></span></p>
+
+<h2 id="two-records">Two records: a press record of 2026, built by AI</h2>
+<p>The list above was chosen by hand-sized steps: one model, well-documented outbreaks, deaths only. The next step was to build a second record of a whole year and hold it against the government's. On 13 December 2026 six AI models (Claude Sonnet) each took one part of the country (Odisha; the east and north-east; the north; the centre and west; the south; and, for all India, the weeks after the public record ends) and searched the news of 2026 for local outbreaks with at least ten people ill or one death, in English and in the languages of the region. They were told not to open the weekly reports or this project's data, so the list could not be shaped by the record. Every entry had to carry the State, the district, the place, the dates, the counts as reported, the count officials gave where the report had one, and the page it came from. An entry with no dated source page was dropped, and an outbreak found by two readers was kept once. Two of the readers wrote to the same working file and overwrote each other's lists, so every entry was recovered from the readers' own logs and the copies saved while they ran; where a reader had replaced a draft, its last version stands. The press record holds <span class="n tr" data-t="press_record_outbreaks">…</span> outbreaks, <span class="n tr" data-t="from_sources_not_in_english">…</span> of them from news not in English. <a href="two-records.html">See both records side by side.</a></p>
+<p>Plain code then holds each one against the government record. A government row is the same outbreak if it is in the same State and district, is the same kind of disease, and its note says the cases were reported from a place the press also named. Spellings differ between the two (the press writes Poonia Devli, the report Puniya Devari), so place names are compared by sound and near matches count. Only the sentence of the note that says where is read, because later sentences name laboratories in other towns. Where no row names the place, the one row of the same kind that began nearest counts, if it began within a few days of the dates the press gave: from 7 days before to 5 days after for outbreaks that break in a day (food poisoning, diarrhoea), from 30 days before to 14 days after for slow ones (jaundice, measles). "Food poisoning" in the press and "acute gastroenteritis" in the record are one kind. A disease both records name (Chandipura, Nipah, measles) is one kind whatever group it was sorted into.</p>
+<p>Of <span class="n tr" data-t="could_be_judged">…</span> press outbreaks from weeks the record already covers, <span class="n tr" data-t="in_the_record">…</span> are in it: <span class="n tr" data-t="matched_by_the_place_named">…</span> by the place named and <span class="n tr" data-t="matched_by_district_kind_and_dates_only">…</span> by district, kind and dates alone. <span class="n tr" data-t="not_in_the_record">…</span> are not. <span class="n tr" data-t="too_recent_to_judge">…</span> more were reported in the last eight weeks before the record ends, when a late listing could still come, and are not judged. <span class="n tr" data-t="after_the_record_ends">…</span> were first reported after the record ends on <span class="tr-date" data-t="record_ends">…</span> and cannot be in it yet.</p>
+<p>Who had it first. For the outbreaks matched by place, the weekly report that lists the outbreak was made a median of <span class="n tr" data-t="who_had_it_first.press_ahead_of_the_report_days_median">…</span> days after the first news report. That is the delay of publication. Detection is a different matter: where the row prints the day the district reported the outbreak (<span class="n tr" data-t="who_had_it_first.with_a_reporting_date">…</span> outbreaks), the district had told the programme before the first news report in <span class="n tr" data-t="who_had_it_first.reported_to_the_programme_before_the_press">…</span>, on the same day in <span class="n tr" data-t="who_had_it_first.same_day">…</span>, and after it in <span class="n tr" data-t="who_had_it_first.press_before_the_reporting_date">…</span>. On this evidence the system usually knew as soon as the press did. What comes late is the public record.</p>
+<p>Deaths. In <span class="n tr" data-t="deaths.outbreaks_with_press_deaths">…</span> outbreaks matched by place the news reported <span class="n tr" data-t="deaths.press">…</span> deaths, or <span class="n tr" data-t="deaths.press_counting_only_what_officials_confirmed">…</span> counting only what officials confirmed where the press gave an official count. The government's rows for the same outbreaks show <span class="n tr" data-t="deaths.record">…</span>. As above, a row is written when an outbreak is first reported and is seldom updated. An outside study found the same habit: in the reports of 2018 to 2023, no follow-up report was available for <span class="n" id="out-followup">…</span>% of the <span class="n" id="out-zoo">…</span> outbreaks it studied (<a href="https://doi.org/10.1016/j.lansea.2025.100601">Kaviprawin and others, The Lancet Regional Health - Southeast Asia, 2025</a>; the figure is theirs, for outbreaks that pass from animals to people).</p>
+<p>Checks. Every press outbreak the code did not find was checked a second way: every page of the year's weekly reports was searched for one that names both the district and the village, block or ward the press named, whatever row it sits in. <span id="tr-checked"></span> <span id="tr-links"></span> <span id="tr-sources"></span> <span id="tr-eye"></span> The news pages behind the three cases this site leads with (Indore, Salumbar, Palwal) were opened and read again by hand; what they say is shown beside each entry on the Two records page. For Indore the later sources go further than the entry: the State government put an audit of 23 deaths before the High Court in January, and a judicial commission was reported in August to have counted 24.</p>
+<p class="note">What this is and is not. The press record is what six models found in one afternoon, not every story printed; a second run would find a somewhat different list, so the shares describe this list. It can show that the public weekly record lacks an outbreak. It cannot show that the press caught everything: the government record holds many hundreds of outbreaks in the same months that no reader found in the news. A press count can be wrong, and a model can misread a story, which is why every entry links to its source. A match can fail when the two records name the place differently, which would wrongly put an outbreak under "not in the record"; that is why the worst cases were searched for by hand. "Not in the record" always means the public weekly outbreak record: a State's own files, or the national programme for that disease, may hold it.</p>
+
+<h2 id="we-tried-to-break-our-own-findings">We tried to break our own findings</h2>
+<p>Before the findings went on this site, each one was handed to two independent reviewers (AI models, labelled as such) with one instruction: refute it from the data, or find the caveat it needs. One looked for unfair comparisons, the other for faults in how the reports were read and cleaned. A third weighed the two and ruled. All eight findings survived with the same numbers, and every one had its wording changed. What the attack found:</p>
+<ul>
+<li><strong>Deaths on the late list.</strong> The share is right, but part of the gap is that late listing was commoner in earlier years and for deadlier diseases. So the site also gives the like-with-like figure: against on-time outbreaks of the same year and disease, late-listed outbreaks recorded <span class="n" data-n="late_deaths_like_with_like.times">…</span> times the deaths (<span class="n" data-n="late_deaths_like_with_like.late_deaths">…</span> against <span class="n" data-n="late_deaths_like_with_like.expected_at_the_on_time_rate_of_the_same_year_and_disease">…</span> expected).</li>
+<li><strong>Deaths and delay.</strong> We had written that the share of outbreaks with a death rises "step by step" with the delay. It does not: it rises up to one to two weeks and then stays level, and the high figure past 60 days comes mostly from encephalitis outbreaks. The sentence and the chart were changed.</li>
+<li><strong>Same-day reporting.</strong> We had given "faster detection" and "start dates set to the day of reporting" equal weight. The reviewers showed that the jump came within months, in every disease at once, with a change in the lists themselves. The text now says which reading the evidence favours.</li>
+<li><strong>The third clock.</strong> No sign of reports being remade in bulk. But the reviewers found that the 2010 reports are numbered a week ahead of the calendar, which made 2010 look faster than it was and added a week to the floor of every late outbreak in those reports. The week of every report is now taken from the line printed at its top.</li>
+<li><strong>The blind-spot score.</strong> No leak from the unseen years was found. But most of its ranking comes from the disease, and the gap between districts fades after the first unseen year. Both are now shown in the section above.</li>
+<li><strong>The late list shrinking, and the state ranking.</strong> The numbers hold. The words changed: the fall shows a change in how outbreaks were listed, not proof that they were found faster; and a state has "the highest share", not "is the slowest", because the order depends on the years counted.</li>
+</ul>
+<p class="note">The reviewers' full reports are kept with the project. An AI reviewer can be wrong too, which is why each one had to show the numbers it computed.</p>
+
+<div id="keeps-section" hidden><h2 id="it-keeps-reading">It keeps reading</h2>
+<p id="keeps">One command (<code>tools/update.py</code>) looks at the government list for reports it has not read, reads them with the same reader, runs the tests and works out every number again. It is run by hand for now; it is written to run every week, and that schedule is not switched on yet. A second check rebuilds all the numbers from the raw rows and fails if any number in the repository is not exactly what the code produces. <span id="status"></span></p>
+</div>
+
+<h2 id="how-we-checked-the-reading">How we checked the reading</h2>
+<p>The reader's work was checked against the original pages by a second reader that did not see what the reader had got. Rows were drawn at random, the same number from every year so that every layout of the report is tested. For each row the second reader was given only the report, the page, the district and the disease, and had to find the row in a picture of the page and write down the state, both dates, the cases and the deaths as printed. A picture of the page is a different route from the reader's table finder, so the two do not share their mistakes. The second reader was an AI model (named below). Its answers and the comparison are in the public data files.</p>
+<div id="check"><p>The check against the original pages is under way. Its result, with every row that did not match, will be published here before the numbers are called final.</p></div>
+<p id="check-story" hidden>The first round was run on the table as first built. Its misses were not wrong dates; they were slips in which cell a value landed in: a starred count such as <code>*17 / 15</code> or a mistyped date such as <code>27..07.09</code> left stuck to the disease name, a disease name cut off after its first line, a district that landed in the disease column, and a state carried down from the row above when the state cell could not be read. Rules for each kind of slip were then added, and every row they touch carries a flag in the data file. From 2016 on each outbreak has a code that begins with its state, and that code is now used to catch a misread state. The second round then drew fresh rows, none from a page used in the first, from the repaired table. It showed where the reader itself was weakest: in some reports a district or disease name that wraps onto three lines is taller than its row, the table finder gives that row no cell for it, and the name was lost (and with it, sometimes, the state printed beside a group of rows). The reader was changed to pick up any words that lie in a row but in no cell, and all the reports were read again.</p>
+<p>That gave two readings of every report, and neither was better everywhere: the later one fills most of the blank districts and diseases, but on a few old layouts it put stray words into a cell the earlier one had read correctly. So the two were settled cell by cell. Where they disagree, the value that can be checked wins: the district that is a real district of that state, the disease that is a known disease, the date that is a real date. Where both or neither can be checked, the later reading stands. <span class="n" data-n="two_readings.rows_with_a_cell_from_the_earlier_reading">…</span> rows took a cell from the earlier reading and carry a flag saying so. Both readings are in the data folder.</p>
+<p>The first two rounds were run on the earlier readings, so the dates the second reader wrote down in every round were compared once more, by code, with the table as it stands now. Of the <span class="n" data-n="check.dates_compared_again_with_the_final_table.rows_checked_by_eye">…</span> rows read by eye, <span class="n" data-n="check.dates_compared_again_with_the_final_table.rows_found_again">…</span> could be matched to exactly one row of the final table. The start date agrees in <span class="n" data-n="check.dates_compared_again_with_the_final_table.start_dates_agree">…</span> of <span class="n" data-n="check.dates_compared_again_with_the_final_table.start_dates_compared">…</span>, and the reporting date in <span class="n" data-n="check.dates_compared_again_with_the_final_table.reporting_dates_agree">…</span> of <span class="n" data-n="check.dates_compared_again_with_the_final_table.reporting_dates_compared">…</span> (the one that differs is a year misprinted on the page, kept as printed and left out of the sums).</p>
+<p>A third round was then run on the final table itself: two fresh rows from every year, 36 in all, none from a page used before. This round is smaller, and it was read by the same AI model that wrote the reader (Claude), from a picture of each page, writing down the state, both dates, the cases and the deaths before the comparison was made. One of the 36 rows is an example the model had already seen on this site. All 36 matched in every field. A small round cannot prove the table has no errors; it shows that the settling of the two readings did not break what the earlier rounds had found.</p>
+<p><span class="n" data-n="receipts.tests.run">…</span> automatic tests cover the parts that are easy to get wrong (date formats, week numbers, disease names, district spellings, the sums); <span class="n" data-n="receipts.tests.failed">…</span> are failing.</p>
+<p>An outside count: an independent study of these same reports, published in <a href="https://doi.org/10.1016/j.lansea.2025.100601">The Lancet Regional Health - Southeast Asia</a> in 2025, counted <span class="n" data-n="receipts.outside_count.their_count">…</span> outbreaks in the reports of 2018 to 2023. Our reader counts <span class="n" data-n="receipts.outside_count.our_count">…</span> for the same years, a difference of <span class="n" data-n="receipts.outside_count.difference_pct">…</span>%. The two counts were made separately and by different rules (we count an outbreak printed in two reports once, and we read some reports from the web archive), so they are not expected to match exactly.</p>
+
+<h2 id="what-these-numbers-cannot-tell-you">What these numbers cannot tell you</h2>
+<ul>
+<li><strong>This is not an early warning.</strong> The weekly reports appear weeks after the events. The site shows where reporting has been slow, so that it can be fixed; it cannot flag an outbreak happening today.</li>
+<li><strong>The start date is written down afterwards</strong> by the team that investigates. If they date the start late, the delay looks shorter than it was.</li>
+<li><strong>"Date of reporting" is not defined in the reports.</strong> We take it as printed.</li>
+<li><strong>Same-day rows.</strong> <span class="n" data-n="all.on_time_same_day_pct">…</span>% of outbreaks with both dates show the same start and reporting date. Some are real (a food poisoning at a wedding is noticed at once). Some may be the start date being set to the day of reporting. We cannot tell which, so we state the share.</li>
+<li><strong>Outbreaks nobody reported are not here.</strong> A district with few outbreaks on record may be healthy, or may be the slowest of all.</li>
+<li><strong>Late rows are floors.</strong> An outbreak listed as "at least 21 days" may have taken 21 days or 60.</li>
+<li><strong>Weeks with no report.</strong> The government listing has no entry for some weeks, and a few reports hold no outbreak table. Outbreaks from those weeks appear only if a later report lists them as reported late.</li>
+</ul>
+
+<h2 id="check-it-yourself">Check it yourself</h2>
+<p>The code that downloads, reads and counts is public, and so is the table of every row with the report file and page number it was read from. Pick any outbreak on this site, open that report on the IDSP site, and turn to that page.</p>
+
+</main>
+
+<footer class="site-foot">
+  <nav aria-label="Site">
+    <a class="nav-play" href="check.html">Play: check a story</a>
+    <a href="two-records.html">Two records</a>
+    <a href="index.html">The story</a>
+    <a href="map.html">The map</a>
+    <a href="table.html">The table</a>
+    <a href="method.html">How we read it</a>
+    <a href="data/lag-phase-outbreaks.csv" download>Download the data</a>
+    <a href="https://idsp.mohfw.gov.in/index4.php?lang=1&amp;level=0&amp;linkid=406&amp;lid=3689">Source: IDSP weekly outbreak reports, Government of India</a>
+    <a href="https://github.com/Aksharaditya/lag-phase">Code and data</a>
+  </nav>
+</footer>
+<script>
+// Every number on this page is read from the data file. None is typed in.
+fetch('data/summary.json').then(r => r.json()).then(s => {
+  const week = w => 'week ' + w[1] + ' of ' + w[0];
+  const get = path => path.split('.').reduce((o, k) => (o == null ? o : o[k]), s);
+  document.querySelectorAll('[data-n]').forEach(el => {
+    let v = get(el.dataset.n);
+    if (Array.isArray(v)) v = week(v);
+    else if (typeof v === 'number') v = v.toLocaleString('en-IN');
+    el.textContent = v == null ? '(not available)' : v;
+  });
+  const fill = (id, obj, names) => {
+    const t = document.getElementById(id);
+    Object.entries(obj).sort((a, b) => b[1] - a[1]).forEach(([k, n]) => {
+      const tr = t.insertRow();
+      tr.insertCell().textContent = (names && names[k]) || k;
+      const c = tr.insertCell(); c.textContent = n.toLocaleString('en-IN'); c.className = 'num';
+    });
+  };
+  document.getElementById('missing').textContent = (s.reports_missing_at_source || []).join('; ') || 'none';
+  document.getElementById('wrong-link').textContent = (s.reports_with_a_wrong_link || []).join('; ') || 'none found';
+  const row = (id, cells) => { const tr = document.getElementById(id).insertRow(); cells.forEach((c, i) => { const td = tr.insertCell(); td.textContent = c == null ? '(not available)' : c; if (i) td.className = 'num'; }); };
+  ((s.publication || {}).by_year || []).forEach(y => row('publication', [y.name, y.reports, y.median_days_at_least]));
+  ((s.reporting_status || {}).by_year || []).forEach(y => row('status-years', [y.year, y.median_reported, y.median_nil, y.median_with_an_outbreak, y.fewest_reported]));
+  const fn = s.from_the_notes || {};
+  [['Where it happened', fn.by_setting], ['Source named', fn.by_source_named], ['Laboratory', fn.by_lab]].forEach(([label, groups]) => (groups || []).filter(g => g.name !== 'not named' && g.name !== 'no samples mentioned').forEach(g => row('notes-table', [label + ': ' + g.name, g.outbreaks.toLocaleString('en-IN'), g.cases.toLocaleString('en-IN'), g.deaths.toLocaleString('en-IN'), g.late_share_pct + '%'])));
+  const wm = s.report_weeks_moved || {};
+  document.getElementById('weeks-moved').textContent = Object.values(wm).reduce((x, y) => x + y, 0);
+  const sd = s.same_day || {};
+  ((s.same_day || {}).by_quarter_since_2021 || []).forEach(q => row('same-day-quarters', [q.quarter, q.on_time.toLocaleString('en-IN'), q.same_day_pct + '%']));
+  const share = g => g.on_time ? g.same_day_pct + '% (' + g.same_day.toLocaleString('en-IN') + ' of ' + g.on_time.toLocaleString('en-IN') + ')' : null;
+  (sd.by_period || []).forEach(p => row('same-day', [p.years, share(p.food_poisoning), share(p.slow_onset_diseases), share(p.all)]));
+  document.getElementById('slow-list').textContent = (sd.slow_onset_diseases || []).join(', ').toLowerCase();
+  document.getElementById('archived-n').textContent = (s.reports_from_web_archive || []).length;
+  document.getElementById('archived').textContent = (s.reports_from_web_archive || []).join('; ') || 'none';
+  const rounds = (s.receipts || {}).check_rounds || [];
+  if (rounds.length) {
+    const box = document.getElementById('check');
+    box.textContent = '';
+    rounds.forEach((c, i) => {
+      const p1 = document.createElement('p');
+      const strong = document.createElement('strong');
+      strong.textContent = (rounds.length > 1 ? 'Round ' + (i + 1) + [', the table as first built', ', after the repairs', ', after the reader was improved and every report read again'][Math.min(i, 2)] + '. ' : '');
+      p1.appendChild(strong);
+      const parts = Object.entries(c.fields || {}).filter(([, v]) => v.checked).map(([k, v]) => k + ' ' + v.match + ' of ' + v.checked);
+      p1.appendChild(document.createTextNode(c.checked.toLocaleString('en-IN') + ' rows checked' + (c.checked_by ? ' (second reader: ' + c.checked_by + ')' : '') + '. ' + c.rows_all_ok.toLocaleString('en-IN') + ' matched the page in every field (' + (Math.round(1000 * c.rows_all_ok / c.checked) / 10) + '%). Field by field: ' + parts.join('; ') + '.'));
+      box.appendChild(p1);
+      if ((c.not_matched || []).length) {
+        const p2 = document.createElement('p'); p2.className = 'note'; p2.textContent = 'Rows that did not match in round ' + (i + 1) + ':'; box.appendChild(p2);
+        const ul = document.createElement('ul'); ul.className = 'note';
+        c.not_matched.forEach(w => { const li = document.createElement('li'); li.textContent = w.source + ' page ' + w.page + ', ' + [w.state, w.district, w.disease].filter(Boolean).join(', ') + ': ' + w.problems.join('; ') + (w.note ? ' (' + w.note + ')' : ''); ul.appendChild(li); });
+        box.appendChild(ul);
+      }
+    });
+    if (rounds.length > 1) document.getElementById('check-story').hidden = false;
+  }
+  fill('left-out', s.rows_left_out);
+  fill('placing', s.district_placing, {
+    exact: 'name matched exactly',
+    close: 'matched by close spelling within the state',
+    other_state: 'found in another state: the district moved to a newer state (Telangana districts listed under Andhra Pradesh before 2014) or the state cell was misread',
+    state_centre: 'not placed: drawn at the centre of the state',
+    none: 'not placed: state unknown',
+  });
+}).catch(() => {
+  document.querySelectorAll('[data-n]').forEach(el => { el.textContent = '(data not loaded)'; });
+});
+fetch('data/blindspot.json').then(r => r.json()).then(b => {
+  const get = path => path.split('.').reduce((o, k) => (o == null ? o : o[k]), b);
+  document.querySelectorAll('.bs').forEach(el => {
+    let v = get(el.dataset.b);
+    if (el.dataset.f === 'pct' && typeof v === 'number') v = Math.round(1000 * v) / 10;
+    else if (typeof v === 'number' && v > 3000) v = v.toLocaleString('en-IN');
+    el.textContent = v == null ? '(not available)' : v;
+  });
+  const row = (id, cells) => { const tr = document.getElementById(id).insertRow(); cells.forEach((c, i) => { const td = tr.insertCell(); td.textContent = c == null ? '(not available)' : c; if (i) td.className = 'num'; }); };
+  const names = ['Lowest fifth of scores', 'Second fifth', 'Middle fifth', 'Fourth fifth', 'Highest fifth of scores'];
+  b.test.bands_lowest_to_highest_score.forEach((x, i) => row('bands', [names[i], x.districts, x.outbreaks.toLocaleString('en-IN'), x.slow_pct + '%']));
+  (b.test.by_test_year || []).forEach(y => row('by-test-year', [y.year, y.outbreaks.toLocaleString('en-IN'), y.highest_fifth_slow_pct + '%', y.lowest_fifth_slow_pct + '%', y.highest_vs_lowest]));
+  [...b.same_test_from_earlier_cut_offs, b.test].forEach(t => row('cutoffs', [t.trained_through, t.tested_on.join(' to '), t.test_outbreaks.toLocaleString('en-IN'), t.top_band_vs_bottom_band + ' times as often slow', Math.round(1000 * t.auc) / 10 + '%']));
+}).catch(() => { document.querySelectorAll('.bs').forEach(el => { el.textContent = '(data not loaded)'; }); });
+fetch('data/outside_findings.json').then(r => r.json()).then(o => {
+  document.getElementById('out-followup').textContent = o.lancet_2025.zoonotic_with_no_follow_up_report_pct;
+  document.getElementById('out-zoo').textContent = o.lancet_2025.zoonotic_outbreaks.toLocaleString('en-IN');
+}).catch(() => {});
+fetch('data/two_records.json').then(r => r.json()).then(t => {
+  const at = path => path.split('.').reduce((o, k) => (o == null ? o : o[k]), t);
+  document.querySelectorAll('.tr').forEach(el => { const v = at(el.dataset.t); el.textContent = v == null ? '(not available)' : v.toLocaleString('en-IN'); });
+  document.querySelectorAll('.tr-date').forEach(el => { el.textContent = new Date(at(el.dataset.t) + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); });
+  const c = t.not_in_the_record_checked_again, l = t.source_links, n = x => x.toLocaleString('en-IN');
+  if (c) {
+    const dead = c.with_deaths_and_named_on_no_page.filter(x => x.deaths_reported > 1).map(x => `${x.district} (${n(x.deaths_reported)} deaths reported` + (x.deaths_official != null ? `, ${n(x.deaths_official)} confirmed by officials)` : ')')).join(', ');
+    let say = `Of the ${n(c.searched)} not found, ${n(c.place_named_on_no_page)} have no page anywhere in the year's reports that names both the district and the place` + (dead ? `, among them ${dead}` : '') + '.';
+    if (c.read_by_eye) say += ` The ${n(c.pages_naming_district_and_place)} pages that do name both were read (by ${c.read_by_eye.read_by}): ${n(c.read_by_eye.pages_that_list_the_outbreak)} list the outbreak. ${c.read_by_eye.what_the_pages_were} This second look also caught a miss. ${c.read_by_eye.a_miss_this_look_caught}`;
+    document.getElementById('tr-checked').textContent = say;
+  }
+  const sc = t.sources_checked_by_code;
+  if (sc) document.getElementById('tr-sources').textContent = `A model can misread a story, so every source page was opened again by plain code, with no model. Of ${n(sc.in_english_and_opened)} pages in English that opened, ${n(sc.in_english_and_names_the_place)} name the place the entry names. Of ${n(sc.opened_with_a_count_to_look_for)} pages that opened and had a count to look for, ${n(sc.count_found_on_the_page)} carry the number of people ill or the number of deaths that the entry gives. This is a floor: a page in another script writes the place in that script, and a count can be written as a word, as a round figure such as "over 100", or sit in a later report. ${n(sc.page_did_not_open)} pages would not open for the check.`;
+  const ey = t.sources_read_by_eye;
+  if (ey) {
+    const f = ey.findings, on = f['the count is on the page'] || 0, fixed = f['the entry is corrected to what the page prints'] || 0, shut = f['the page refuses automatic readers'] || 0;
+    document.getElementById('tr-eye').textContent = `The ${n(ey.entries_read)} entries that check left open (count not found, or page not opened) were then opened and read one by one, by the AI model that wrote the code, not by a person. ${n(on)} carry the entry's count in a form the code does not read: in words, in Odia, Assamese or Hindi numerals, on the entry's later page, or in the page's summary line. ${n(fixed)} held a figure the page does not print; those entries now hold what the page prints, and the old figures are kept in the data file. ${n(shut)} page refuses automatic readers.`;
+  }
+  if (l) document.getElementById('tr-links').textContent = `On ${l.checked_on}, ${l.opened.toLocaleString('en-IN')} of the ${l.tried.toLocaleString('en-IN')} source pages opened when fetched by code; a page that did not open may only be refusing automatic readers.`;
+}).catch(() => {});
+fetch('data/press_check.json').then(r => r.json()).then(p => {
+  document.querySelectorAll('.pc').forEach(el => { const v = p[el.dataset.p]; el.textContent = v == null ? '(not available)' : v.toLocaleString('en-IN'); });
+  const month = d => { if (!d) return ''; const x = new Date((d.length === 7 ? d + '-01' : d) + 'T00:00:00'); return x.toLocaleDateString('en-GB', d.length === 7 ? { month: 'long', year: 'numeric' } : { day: 'numeric', month: 'long', year: 'numeric' }); };
+  const words = { 'found': 'In the record', 'under another name': 'Under another name', 'not found': 'Not in the record' };
+  const t = document.getElementById('press-table');
+  p.outbreaks.forEach(o => {
+    const tr = t.insertRow();
+    const a = tr.insertCell(); a.textContent = o.district + ', ' + o.state + '. ' + o.disease + (o.began ? '. Began ' + month(o.began) : '');
+    const b = tr.insertCell();
+    b.append(o.deaths_reported + ' deaths' + (o.deaths_official != null && o.deaths_official !== o.deaths_reported ? ' (official count ' + o.deaths_official + ')' : '') + (o.cases_reported ? ', ' + Number(o.cases_reported).toLocaleString('en-IN') + ' cases' : '') + '. ');
+    const src = o.peak_url || o.first_press_url;
+    if (src) { const l = document.createElement('a'); l.href = src; l.rel = 'noopener'; l.textContent = 'source'; b.append(l); }
+    if (o.first_press_date) b.append(' First report found: ' + month(o.first_press_date) + '.');
+    const c = tr.insertCell();
+    const rows = o.verdict === 'found' ? o.record_rows_same_kind : o.verdict === 'under another name' ? o.record_rows_related_kind_same_weeks : [];
+    const strong = document.createElement('strong'); strong.textContent = words[o.verdict] + '. '; c.append(strong);
+    if (rows.length) {
+      const cases = rows.reduce((n, r) => n + (parseInt(r.cases, 10) || 0), 0);
+      c.append((rows.length === 1 ? 'One row: ' : rows.length + ' rows: ') + [...new Set(rows.map(r => r.disease.replace(/\s+/g, ' ')))].slice(0, 3).join(', ') + '; ' + cases.toLocaleString('en-IN') + ' cases, ' + o.deaths_on_record_vs_reported[0] + ' deaths. First listed in week ' + rows[0].week + ' of ' + rows[0].year + '.');
+    } else {
+      const pages = (o.reports_naming_the_district || []).length;
+      c.append(o.reports_searched_for_the_name + ' reports searched. ' + (pages ? 'The district is named on ' + pages + ' pages, none for this outbreak.' : 'None names the district.'));
+    }
+  });
+  if (p.left_out && p.left_out.length) document.getElementById('press-left-out').textContent = p.left_out.length + ' entries on the list were left out before counting, each for a stated reason (for example a death count for a whole state, or an outbreak officials denied); they are in the data file.';
+}).catch(() => { document.querySelectorAll('.pc').forEach(el => { el.textContent = '(data not loaded)'; }); });
+fetch('data/nowcast.json').then(r => r.json()).then(n => {
+  const day = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  document.querySelectorAll('.nc').forEach(el => {
+    let v = el.dataset.c.split('.').reduce((o, k) => (o == null ? o : o[k]), n);
+    el.textContent = v == null ? '(not available)' : el.dataset.f === 'date' ? day(v) : typeof v === 'number' ? v.toLocaleString('en-IN') : v;
+  });
+  const c = Object.fromEntries(n.listed_within_weeks.map(x => [x.weeks, x.share_pct]));
+  document.getElementById('nc-curve').textContent = c[0] + '% in the report for the week they began, ' + c[1] + '% within one more week, ' + c[4] + '% within four';
+  const t = document.getElementById('nc-years');
+  n.test.by_year.forEach(y => { const tr = t.insertRow(); [y.year, y.estimates_tested, y.median_error_pct + '%', y.within_50_pct_share + '%'].forEach((x, i) => { const td = tr.insertCell(); td.textContent = x; if (i) td.className = 'num'; }); });
+}).catch(() => { document.querySelectorAll('.nc').forEach(el => { el.textContent = '(data not loaded)'; }); });
+fetch('data/status.json').then(r => r.json()).then(t => {
+  document.getElementById('keeps-section').hidden = false;
+  document.getElementById('status').textContent = 'Last check: ' + t.checked_on + '. ' + (t.listing_reached ? (t.new_reports.length ? 'New reports read: ' + t.new_reports.join(', ') + '.' : 'No new reports were on the list.') : 'The government list could not be reached that day; nothing was changed.');
+}).catch(() => {});
+</script>
+</body>
+</html>

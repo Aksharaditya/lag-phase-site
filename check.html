@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check a story | Lag Phase</title>
+<link rel="canonical" href="https://lag-phase.onrender.com/check.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lag Phase">
+<meta property="og:title" content="Check a story | Lag Phase">
+<meta property="og:description" content="A real news clipping from 2026: guess whether the government's public weekly record lists it, then see the stamp and the government's row.">
+<meta property="og:url" content="https://lag-phase.onrender.com/check.html">
+<meta property="og:image" content="https://lag-phase.onrender.com/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="A real news clipping from 2026: guess whether the government's public weekly record lists it, then see the stamp and the government's row.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0808'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23c1272d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css?v=200000">
+<link rel="stylesheet" href="css/app.css?v=194500">
+<link rel="stylesheet" href="css/check.css?v=200000">
+<script src="js/site.js?v=194500" defer></script>
+<script src="js/check.js?v=194500" defer></script>
+<link rel="stylesheet" href="css/check-end.css?v=194500">
+<script src="js/check-end.js?v=194500" defer></script>
+</head>
+<body class="lp-black">
+<header class="site-head">
+  <a class="brand" href="index.html">Lag Phase</a>
+  <nav aria-label="Pages">
+    <a class="nav-play" href="check.html" aria-current="page">Play: check a story</a>
+    <a href="two-records.html">Two records</a>
+    <a href="fix.html">What to fix</a>
+    <a href="ask.html">Ask</a>
+    <a href="index.html">The story</a>
+    <a href="map.html">The map</a>
+    <a href="table.html">The table</a>
+    <a href="method.html">How we read it</a>
+    <a href="data/lag-phase-outbreaks.csv" download>Download the data</a>
+  </nav>
+</header>
+<main class="chk" id="chk">
+  <p class="lp-label"><span class="ic" data-ic="office-stamp-document" aria-hidden="true"></span>Check a story</p>
+  <h1 class="lp-claim chk-claim">Is it in the record?</h1>
+  <p class="chk-premise">Seven real news stories from 2026. Call each one before the stamp does.</p>
+
+  </div>
+
+  <div class="chk-desk" id="desk" hidden>
+    <div class="chk-clock" id="clock" hidden>
+      <p class="chk-clock-n"><span id="k-n">Day 0</span><span class="chk-clock-plus" id="k-plus" hidden>+</span></p>
+      <p class="chk-clock-label" id="k-label">…</p>
+    </div>
+    <div class="chk-left">
+      <article class="chk-clip" id="clip" aria-live="polite">
+        <div class="chk-paper">
+          <p class="chk-paper-top"><span id="c-paper">…</span><span id="c-date">…</span></p>
+          <h2 class="chk-head" id="c-head">…</h2>
+          <p class="chk-facts" id="c-facts">…</p>
+          <a class="chk-open" id="c-open" href="#" target="_blank" rel="noopener">Open the news page</a>
+        </div>
+        <div class="chk-stamp" id="stamp" hidden><span class="ic" data-ic="office-stamp-document" aria-hidden="true"></span><span id="stamp-words"></span></div>
+      </article>
+
+      <div class="chk-guess" id="guess" role="group" aria-label="Your guess">
+        <button type="button" class="chk-btn" data-guess="out">Not in the record</button>
+        <button type="button" class="chk-btn" data-guess="in">In the record</button>
+        <p class="chk-hint" aria-hidden="true">&larr; not in the record &middot; in the record &rarr;</p>
+      </div>
+      <div class="chk-after" id="after" hidden>
+        <p class="chk-said" id="said" role="status"></p>
+        <button type="button" class="chk-btn chk-deal" id="deal">Deal another</button>
+      </div>
+      <div class="chk-row">
+        <p class="chk-tally" id="tally" hidden>Story <span id="t-n">1</span> of <span id="t-of">7</span> · you called <span id="t-right">0</span></p>
+        <p class="chk-streak" id="streak" hidden><span id="s-n">3</span> in a row</p>
+        <label class="chk-from">Deal from: <select id="from"><option value="">All India</option></select></label>
+      </div>
+    </div>
+
+    <div class="chk-right">
+      <div class="chk-slot" id="slot" aria-hidden="true">The government's weekly record</div>
+      <article class="chk-gov" id="gov" hidden>
+        <div class="chk-gov-paper">
+          <p class="chk-gov-label">The government's weekly record</p>
+          <div id="gov-row">
+            <div class="chk-rows" id="g-rows"></div>
+            <p class="chk-gov-line chk-mono" id="g-counts">…</p>
+            <p class="chk-gov-line" id="g-made">…</p>
+            <p class="chk-gov-ahead" id="g-ahead" hidden>…</p>
+            <p class="chk-gov-deaths" id="g-deaths" hidden>…</p>
+            <p class="chk-gov-loose" id="g-loose" hidden>Matched by district, kind of illness and dates. The row does not name the place.</p>
+            <a class="chk-open" id="g-open" href="#" target="_blank" rel="noopener" hidden>Open the report page</a>
+          </div>
+          <p class="chk-gov-none" id="g-none" hidden>…</p>
+        </div>
+      </article>
+    </div>
+    <div class="chk-piles" id="piles" hidden>
+      <div class="chk-pile" id="pile-out"><p class="chk-pile-n" id="pile-out-n">0</p><div class="chk-pile-stack"></div><p class="chk-pile-label">Not in the public weekly record</p></div>
+      <div class="chk-pile" id="pile-in"><p class="chk-pile-n" id="pile-in-n">0</p><div class="chk-pile-stack"></div><p class="chk-pile-label">In the record</p></div>
+    </div>
+  </div>
+
+  <div class="chk-since" id="since" hidden>
+    <p id="since-line">…</p>
+    <a id="l-district" href="app.html">This district's whole history</a>
+  </div>
+
+  <div class="chk-find">
+    <label class="chk-find-label" id="q-label" for="q">or check a place yourself</label>
+    <div class="combo">
+      <input type="text" id="q" class="combo-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-list" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="District or place">
+      <ul id="q-list" class="combo-list" role="listbox" aria-labelledby="q-label" hidden></ul>
+      <p id="q-none" class="combo-none" hidden>No outbreak in the news matches that.</p>
+    </div>
+
+  <footer class="chk-foot">
+    <p>A press count can be wrong. 'Not in the record' means the public weekly record.</p>
+    <p class="chk-links">
+      <a id="l-fix" href="fix.html">What to fix in <span id="l-state">…</span></a>
+      <a href="app.html">Look up a district</a>
+    </p>
+  </footer>
+</main>
+
+<footer class="site-foot">
+  <nav aria-label="Pages">
+    <a class="nav-play" href="check.html">Play: check a story</a>
+    <a href="two-records.html">Two records</a>
+    <a href="fix.html">What to fix</a>
+    <a href="ask.html">Ask</a>
+    <a href="index.html">The story</a>
+    <a href="map.html">The map</a>
+    <a href="table.html">The table</a>
+    <a href="method.html">How we read it</a>
+  </nav>
+</footer>
+</body>
+</html>

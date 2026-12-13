@@ -1,0 +1,371 @@
+/* Lag Phase: the tool (app.html). Loaded after site.css and map.css and uses their tokens.
+   A case file on a night desk: dark paper, pale ink, one red stamp.
+   Text roles: --white for the district name and headings, --ink for values, --quiet for labels.
+   --red-hot is used twice only: the "at least" lead figure and the highest blind-spot band.
+   Sans for words, mono for codes, dates and figures. Spacing sits on a 4px grid. */
+
+.app { max-width: 84rem; padding-top: clamp(24px, 5vh, 64px); }
+.app > * + * { margin-top: clamp(48px, 7vh, 80px); }
+.app h2, .app h3 { font-weight: normal; }
+.app [hidden] { display: none !important; }
+
+/* ---------- 1. the lookup ---------- */
+.lookup { max-width: 40rem; }
+.lookup .lede { margin-bottom: 24px; }
+.combo { position: relative; }
+.combo-input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--lift);
+  border: 1px solid var(--line);
+  border-radius: var(--r-control);
+  color: var(--white);
+  font: 20px/28px var(--sans);
+  appearance: none;
+}
+.combo-input::placeholder { color: var(--quiet); opacity: 1; }
+@media (hover: hover) { .combo-input:hover { border-color: var(--dim); } }
+.combo-input:focus-visible { outline-offset: 1px; border-radius: var(--r-control); }
+
+.combo-list, .combo-none {
+  position: absolute;
+  left: 0; right: 0; top: 100%;
+  z-index: 20;
+  margin: 4px 0 0;
+  background: var(--lift);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .5);
+}
+.combo-list {
+  list-style: none;
+  padding: 4px;
+  max-height: min(368px, 52vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.combo-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 16px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--r-control);
+  cursor: pointer;
+}
+.combo-list .o-name { font: 17px/28px var(--sans); color: var(--ink); }
+.combo-list .o-state { font: 13px/28px var(--sans); color: var(--quiet); }
+@media (hover: hover) { .combo-list li:hover { background: var(--line); } }
+.combo-list li[aria-selected="true"] { background: var(--line); }
+.combo-list li[aria-selected="true"] .o-name { color: var(--white); }
+.combo-none { padding: 12px 16px; font: 14px/20px var(--sans); color: var(--ink); }
+.lookup-hint { margin: 8px 0 0; font: 13px/20px var(--sans); color: var(--quiet); }
+@media (hover: none) { #q-hint { display: none; } }
+
+/* ---------- the scorecard ---------- */
+.card { margin-top: clamp(32px, 5vh, 48px); padding-top: 24px; border-top: 1px solid var(--line); }
+.card-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
+.card h2 {
+  margin: 4px 0 0;
+  font-size: clamp(2rem, 1.3rem + 2.8vw, 3.5rem);
+  line-height: 1.1;
+  color: var(--white);
+  overflow-wrap: anywhere;
+}
+.card-state { display: block; margin-top: 8px; font: 15px/20px var(--sans); color: var(--quiet); }
+.card-note { margin: 8px 0 0; font: 13px/20px var(--sans); color: var(--quiet); }
+.card-dark { margin: 16px 0 0; max-width: 46rem; font: 15px/24px var(--sans); color: var(--ink); }
+.card-dark[hidden] { display: none; }
+.card-dark .n { color: var(--white); font-weight: 500; }
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; max-width: 100%; }
+.share .btn { padding: 12px 16px; }
+.share-said { font: 13px/20px var(--sans); color: var(--ink); }
+.share-said:empty { display: none; }
+.share-url { font: 13px/20px var(--sans); color: var(--quiet); overflow-wrap: anywhere; }
+@media (hover: hover) { .share-url:hover { color: var(--ink); } }
+
+.card-body { display: grid; gap: 24px; margin: 24px 0 0; }
+.stats { margin: 0; min-width: 0; }
+.stat { min-width: 0; }
+.stat dt { font: 13px/20px var(--sans); color: var(--quiet); }
+.stat dd { margin: 4px 0 0; }
+.stat .v {
+  display: inline-block;
+  font: 500 24px/32px var(--mono);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.stat .v .al, .stat .v .unit, .stat .v .to { margin: 0; font: 400 13px/20px var(--sans); color: var(--quiet); }
+.stat .v-what { font: 15px/20px var(--sans); color: var(--ink); }
+.stat .vs { display: block; margin-top: 4px; font: 13px/20px var(--sans); color: var(--quiet); }
+.stat .vs [data-all], .stat .vs [data-b], .stat .vs [data-n] { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.stat .vs .al, .stat .vs .unit { margin: 0; font: 13px/20px var(--sans); }
+
+/* the lead figure and, under a hairline, the blind-spot score: the one raised surface */
+.stats-main {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: var(--lift);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.stats-main .stat { display: flex; flex-direction: column; padding: 24px; }
+.stats-main .stat + .stat { border-top: 1px solid var(--line); }
+.stat-lead dd { margin-top: auto; padding-top: 16px; }
+.stat-lead .v {
+  font: 500 clamp(3rem, 2rem + 3.2vw, 4.5rem)/1 var(--mono);
+  color: var(--red-hot);
+}
+.stat-lead .v .al, .stat-lead .v .unit { font: 400 .5em/1 var(--sans); color: inherit; }
+.stat-lead .v.is-none { color: var(--quiet); }
+.stat-lead .vs { margin-top: 12px; }
+
+/* the other figures: compact, in one row on a wide screen */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+/* a label may take two lines; each keeps room for two, so the figures stay on one line across the row */
+.stats-row dt { display: flex; align-items: flex-end; min-height: 40px; }
+@media (min-width: 560px) { .stats-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .stats-row { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+
+/* the small map: a set height, so the page does not jump when it mounts */
+.card-map {
+  position: relative;
+  height: 320px;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  isolation: isolate;
+}
+#card-map-el { position: absolute; inset: 0; width: auto; height: auto; }
+@media (min-width: 720px) { .card-map { height: 380px; } }
+@media (min-width: 1100px) {
+  .card-body { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .stats-main { grid-column: 1; grid-row: 1; }
+  .card-map { grid-column: 2; grid-row: 1; height: auto; min-height: 420px; }
+  .stats-row { grid-column: 1 / -1; grid-row: 2; }
+  .card-body.no-map .stats-main { grid-column: 1 / -1; }
+}
+
+/* how to read the blind-spot figure, under the scorecard */
+.card-read { max-width: 52rem; margin: 16px 0 0; }
+
+/* case files */
+.casefiles { margin-top: clamp(32px, 5vh, 48px); }
+.casefiles-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; margin-bottom: 8px; }
+.casefiles h3 { margin: 0; font-size: 1.5rem; line-height: 2rem; color: var(--white); }
+.casefiles .sub { margin: 0; font: 13px/20px var(--sans); color: var(--quiet); }
+.casefiles #files-n { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.casefiles #files-wait { margin: 0 0 8px; }
+/* red is for late only: a measured delay gets a neutral dot, a late one keeps the red ring */
+.casefiles .dot { background: var(--dim); }
+.casefiles .dot.late { background: none; }
+.files-box { max-height: min(70vh, 608px); overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
+.files-box table.cases th { position: sticky; top: 0; background: var(--lift); padding: 12px 16px; }
+.files-box table.cases td { padding: 8px 16px; }
+.files-box table.cases tbody tr:last-child td { border-bottom: 0; }
+@media (hover: hover) { .files-box table.cases tbody tr:hover td { background: var(--lift); } }
+.files-box td.c-disease { white-space: normal; min-width: 12rem; }
+.casefiles .more-row { margin: 16px 0 0; }
+.casefiles .note { max-width: 46rem; margin: 16px 0 0; }
+
+/* ---------- 2. receipts ---------- */
+.receipts { padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.receipts h2 { margin: 0 0 16px; }
+.receipt-list { display: flex; flex-wrap: wrap; gap: 16px 48px; margin: 0; }
+.receipt-list > div { min-width: 0; }
+.receipt-list dt { margin: 0 0 4px; font: 13px/20px var(--sans); color: var(--quiet); }
+.receipt-list dd { margin: 0; font: 14px/20px var(--sans); color: var(--quiet); }
+.receipt-list dd [data-n], .receipt-list dd [data-calc] {
+  font-family: var(--mono);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.receipt-wide { flex: 1 1 100%; }
+.receipt-list .sep { margin: 0 8px; }
+.receipt-what { display: block; max-width: 60rem; margin-top: 4px; font-size: 13px; }
+.receipt-list .receipt-what [data-n] { font-family: var(--sans); color: inherit; }
+.receipt-what a { color: var(--ink); }
+.receipt-more { margin: 16px 0 0; font: 13px/20px var(--sans); }
+
+/* ---------- 3. the blind-spot score ---------- */
+.blind { display: grid; gap: 40px; align-items: start; scroll-margin-top: 24px; }
+.blind h2 {
+  margin: 0 0 16px;
+  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+  line-height: 1.15;
+  color: var(--white);
+  text-wrap: balance;
+}
+.blind-text p { margin: 0; max-width: 40rem; }
+.blind-text > p + p, .blind-text > template + p { margin-top: 16px; }
+.blind-years-box { margin-top: 16px; }
+.blind-years {
+  border-collapse: collapse;
+  font: 14px/20px var(--mono);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.blind-years th, .blind-years td {
+  padding: 8px 0 8px 20px;
+  border-bottom: 1px solid var(--line);
+  font-weight: normal;
+  text-align: right;
+  white-space: nowrap;
+}
+.blind-years tr > :first-child { padding-left: 0; text-align: left; }
+.blind-years thead th { font: 12px/16px var(--sans); color: var(--quiet); vertical-align: bottom; white-space: normal; }
+@media (min-width: 1000px) {
+  .blind { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; }
+}
+
+/* ---------- the longer it waited (compact copy of the story's chart) ---------- */
+.waited { display: grid; gap: 24px; max-width: 60rem; scroll-margin-top: 24px; }
+.waited h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+  line-height: 1.15;
+  color: var(--white);
+  text-wrap: balance;
+}
+.waited .steps { --plot-h: 200px; }
+.waited-text { max-width: 46rem; }
+.waited-text p { margin: 0; }
+.waited-text .slot-small { margin-top: 12px; font: 14px/22px var(--sans); color: var(--quiet); }
+.bands { margin: 0; min-width: 0; }
+.bands figcaption { margin: 0 0 24px; font: 13px/20px var(--sans); color: var(--quiet); }
+.bands figcaption [data-n] { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.band-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0 clamp(8px, 1.6vw, 20px);
+  margin: 0;
+  padding: 0;
+}
+.band { display: flex; flex-direction: column; min-width: 0; text-align: center; }
+.band-v {
+  font: 500 clamp(1rem, .8rem + .9vw, 1.5rem)/1.25 var(--mono);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.band-plot {
+  display: flex;
+  align-items: flex-end;
+  height: clamp(144px, 24vh, 224px);
+  margin-top: 8px;
+  border-bottom: 1px solid var(--line);
+}
+/* neutral bars; red only on the highest fifth */
+.band-bar { display: block; width: 100%; min-height: 2px; border-radius: 2px 2px 0 0; background: var(--dim); }
+.band.is-highest .band-bar { background: var(--red-hot); }
+.band-name { margin-top: 8px; font: 13px/20px var(--sans); color: var(--ink); }
+.band-end, .band-n { font: 12px/16px var(--sans); color: var(--quiet); }
+.band-name [data-k], .band-n [data-k] { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.band-n { margin-top: 4px; }
+
+/* two findings, shown when the data has them */
+.slot { max-width: 46rem; padding-left: 24px; border-left: 2px solid var(--line); }
+.slot p { margin: 0; }
+.same-rows {
+  margin: 16px 0;
+  border-collapse: collapse;
+  font: 15px/24px var(--mono);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.same-rows th, .same-rows td { padding: 8px 0; border-bottom: 1px solid var(--line); font-weight: normal; }
+.same-rows th { padding-right: 40px; text-align: left; }
+.same-rows td { text-align: right; }
+.slot .slot-small { margin-top: 16px; font: 13px/20px var(--sans); color: var(--quiet); }
+.slot .stepline { margin: 8px 0 16px; }
+.slot p + p { margin-top: 16px; }
+
+/* ---------- 4. onward ---------- */
+.onward h2 { margin: 0 0 8px; }
+.onward ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0 32px; margin: 0; padding: 0; }
+.onward a { display: inline-block; padding: 8px 0; font: 17px/28px var(--sans); color: var(--ink); text-decoration: none; }
+@media (hover: hover) {
+  .onward a:hover { color: var(--white); text-decoration: underline; text-decoration-color: var(--dim); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 480px) {
+  .stats-main .stat { padding: 20px; }
+  .stats-row { gap: 20px 16px; padding: 20px; }
+  .band-name, .band-end, .band-n { overflow-wrap: anywhere; }
+  .receipt-list { gap: 16px 32px; }
+}
+
+/* ---------- the black look (body.lp-black): the look-up as the first screen, no cards ---------- */
+.lp-black .app { max-width: 64rem; }
+.lp-black .lookup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  max-width: none;
+  min-height: calc(100svh - 120px);
+  text-align: center;
+}
+.lp-black .lookup h1 { margin: 0; }
+.lp-black .lookup .lede { max-width: 32rem; margin: 0; font-size: 15px; color: var(--quiet); }
+.lp-black .combo { width: min(34rem, 100%); margin-top: 16px; text-align: left; }
+.lp-black .combo-input {
+  width: 100%;
+  height: auto;
+  min-height: 56px;
+  padding: 0 4px 8px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--quiet);
+  border-radius: 0;
+  color: var(--white);
+  font: 800 clamp(1.5rem, 1rem + 2vw, 2.5rem)/1 var(--cond);
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  transition: border-color .5s cubic-bezier(.165, .84, .44, 1);
+}
+.lp-black .combo-input::placeholder { color: #5a534f; }
+.lp-black .combo-input:focus-visible { outline: 0; border-bottom-color: var(--red-hot); }
+.lp-black .combo-list, .lp-black .combo-none { background: #000; border-color: var(--hair); border-radius: 0; box-shadow: none; }
+.lp-black .lookup-hint { font-size: 12px; }
+
+.lp-black .card { border-top: 0; }
+.lp-black .card h2 { font: 800 clamp(2.5rem, 1rem + 5vw, 5.5rem)/.9 var(--cond); text-transform: uppercase; }
+.lp-black .card-state { font: 400 12px/1.4 var(--sans); letter-spacing: .08em; }
+/* the key figure, "at least N days", as the one enormous thing */
+.lp-black .stats-main { background: none; border: 0; border-radius: 0; }
+.lp-black .stats-main .stat { padding: 24px 0; }
+.lp-black .stats-main .stat + .stat { border-top: 1px solid var(--hair); }
+.lp-black .stat dt { font-size: 12px; letter-spacing: .06em; }
+.lp-black .stat-lead .v { font: 800 clamp(5rem, 2rem + 9vw, 10rem)/.86 var(--cond); }
+.lp-black .stat-lead .v .al, .lp-black .stat-lead .v .unit { font: 800 .32em/1 var(--cond); text-transform: uppercase; }
+/* the other figures: tiny label over a mono number, on the dark */
+.lp-black .stats-row { padding: 20px 0; border: 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); border-radius: 0; }
+.lp-black .stats-row .v { font-family: var(--mono); }
+.lp-black .card-map { border: 0; border-radius: 0; background: #000; }
+.lp-black .files-box { border: 0; border-radius: 0; border-top: 1px solid var(--hair); }
+.lp-black .files-box table.cases th { background: #000; }
+.lp-black .files-box table.cases td, .lp-black .files-box table.cases th { border-color: var(--hair); }
+.lp-black .receipts { border-color: var(--hair); }
+.lp-black .slot { border-left-color: var(--hair); }
+
+/* display pairing A: the names in Instrument Serif italic, the key figure in Anton */
+.lp-black .card h2 { font: italic 400 clamp(2.75rem, 1rem + 5vw, 6rem)/.96 var(--serif-display); letter-spacing: -.012em; text-transform: none; }
+.lp-black .combo-input { font: italic 400 clamp(1.75rem, 1.2rem + 2vw, 2.75rem)/1.1 var(--serif-display); letter-spacing: -.012em; text-transform: none; }
+.lp-black .stat-lead .v, .lp-black .stat-lead .v .al, .lp-black .stat-lead .v .unit { font-family: var(--display); font-weight: 400; }
+.lp-black .stat-lead .v { line-height: .92; }

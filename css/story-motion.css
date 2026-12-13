@@ -1,0 +1,263 @@
+/*
+  Lag Phase story page: extra motion by the Animations chat (js/story-motion.js).
+  Bars the page does not already grow come in once, the first time they are seen:
+  the year-by-year chart, the before-and-after chart, the slowest states and
+  the longer-it-waited chart.
+  Same curve and length as story.css's own bars (--ease, 1.2s). Transform and
+  opacity only. .lp-sm is set on <html> only when motion is allowed; .sm-wait
+  marks a chart not seen yet, .sm-in one that has been.
+*/
+
+.lp-sm #years-chart .b-late,
+.lp-sm #years-chart .b-on,
+.lp-sm #slow-list .track span {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+.lp-sm .ba-plot rect.before,
+.lp-sm .ba-plot rect.since {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.lp-sm #waited-chart .step-bar { transform-origin: center bottom; }
+
+/* Folded until the chart comes into view. */
+.lp-sm .sm-wait:not(.sm-in) .b-late,
+.lp-sm .sm-wait:not(.sm-in) .b-on,
+.lp-sm .sm-wait:not(.sm-in) .track span { transform: scaleX(0); }
+.lp-sm .sm-wait:not(.sm-in) rect.before,
+.lp-sm .sm-wait:not(.sm-in) rect.since,
+.lp-sm .sm-wait:not(.sm-in) .step-bar { transform: scaleY(0); }
+.lp-sm .ba-plot.sm-wait:not(.sm-in) text,
+.lp-sm .ba-plot.sm-wait:not(.sm-in) .cut,
+.lp-sm #waited-chart.sm-wait:not(.sm-in) .step-v { opacity: 0; }
+
+/* Growing: the page's curve, so each bar arrives quickly and settles slowly. */
+.lp-sm .sm-in .b-late,
+.lp-sm .sm-in .b-on,
+.lp-sm .sm-in .track span,
+.lp-sm .sm-in rect.before,
+.lp-sm .sm-in rect.since,
+.lp-sm .sm-in .step-bar {
+  transition: transform 1.2s var(--ease, cubic-bezier(0.2, 0, 0, 1));
+}
+
+/* The values, the years and the line marking the change come in once the bars are up. */
+.lp-sm .ba-plot.sm-in text,
+.lp-sm .ba-plot.sm-in .cut,
+.lp-sm #waited-chart.sm-in .step-v {
+  transition: opacity 300ms var(--ease, cubic-bezier(0.2, 0, 0, 1)) var(--sm-after, 1000ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-sm .sm-wait .b-late, .lp-sm .sm-wait .b-on, .lp-sm .sm-wait .track span,
+  .lp-sm .sm-wait rect, .lp-sm .sm-wait text, .lp-sm .sm-wait .cut,
+  .lp-sm .sm-wait .step-bar, .lp-sm .sm-wait .step-v { transform: none !important; opacity: 1 !important; }
+}
+
+/* ---- The Two records screens on the front page (.tr-case to .tr-count).
+   Until a screen is first seen its parts wait just below their place, unseen; then they come
+   up one after another (delays from story-motion.js), with a strong ease-out so each arrives
+   at once and settles. Transform and opacity only. Without JavaScript, or with reduced
+   motion, nothing is hidden. */
+.lp-sm .sm-screen > * {
+  transition: opacity 600ms cubic-bezier(0.23, 1, 0.32, 1), transform 700ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.lp-sm .sm-screen:not(.sm-in) > * { opacity: 0; transform: translateY(14px); }
+.lp-sm .sm-screen .tr-huge, .lp-sm .sm-screen .two-n { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-sm .sm-screen > * { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+/* ---- Stronger rises everywhere on the front page (the builder: "strong enough to notice").
+   Uses the separate translate property, so a part's own transform (a tilt, a centring) is kept. */
+@media (prefers-reduced-motion: no-preference) {
+  /* the Two records screens, the instruments, the old title and the map screen (story-motion.js) */
+  .lp-sm .sm-screen > * {
+    transition: opacity 700ms cubic-bezier(0.23, 1, 0.32, 1), translate 1000ms cubic-bezier(0.23, 1, 0.32, 1), transform 700ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .lp-sm .sm-screen:not(.sm-in) > * { opacity: 0; transform: none; translate: 0 36px; }
+
+  /* the Indore screen: the clipping lands, then the government's row; the ring is drawn last */
+  .lp-sm .sm-screen .case-cut { transition: opacity 500ms ease-out, translate 700ms cubic-bezier(0.34, 1.4, 0.64, 1), scale 700ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .lp-sm .sm-screen:not(.sm-in) .case-cut { opacity: 0; translate: 0 -40px; scale: 1.06; }
+  .lp-sm .sm-screen .case-ring { transition: opacity 400ms ease-out, scale 600ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .lp-sm .sm-screen:not(.sm-in) .case-ring { opacity: 0; scale: 1.8; }
+
+  /* the old story's screens: js/site.js's reveal, made bigger, and each part's blocks after it */
+  .lp-sm.lp-reveal section.screen > [data-reveal] {
+    transition: opacity 700ms cubic-bezier(0.23, 1, 0.32, 1), transform 1000ms cubic-bezier(0.23, 1, 0.32, 1), filter 700ms ease-out;
+  }
+  .lp-sm.lp-reveal section.screen > [data-reveal]:not(.is-in) { transform: translateY(40px); }
+  .lp-sm.lp-reveal .sm-sub { transition: opacity 600ms cubic-bezier(0.23, 1, 0.32, 1), translate 900ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .lp-sm.lp-reveal section.screen > [data-reveal]:not(.is-in) > .sm-sub { opacity: 0; translate: 0 24px; }
+
+  /* ---- the opening screen: in the moment the page loads (CSS from the first paint; story-motion.js
+     splits the headline into words and keeps it hidden only until it does, 1.6 s at most) */
+  .tr-title { isolation: isolate; }
+  .tr-title > :not(.sm-tiles):not(.sm-tiles-cap) { animation: sm-up 1000ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .tr-title > .tr-claim { animation: sm-show 500ms ease-out 2.4s both; }
+  .tr-title.sm-open > .tr-claim { animation: none; }
+  .tr-title > .tr-label { animation-delay: 2500ms; }
+  .tr-title > .tr-body { animation-delay: 2800ms; }
+  .tr-title > .tr-cue { animation-delay: 3300ms; }
+  .tr-title .sm-w { display: inline-block; animation: sm-word 1100ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+
+  .sm-pings { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .sm-ping {
+    position: absolute;
+    width: 6px; height: 6px; margin: -3px 0 0 -3px;
+    border-radius: 50%;
+    background: var(--red-hot, #c1272d);
+    opacity: 0;
+    animation: sm-ping-dot 5.6s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+  }
+  .sm-ping::after {
+    content: '';
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 1px solid var(--red-hot, #c1272d);
+    opacity: 0;
+    animation: sm-ping-ring 5.6s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+    animation-delay: inherit;
+  }
+  .sm-pings.sm-paused .sm-ping, .sm-pings.sm-paused .sm-ping::after { animation-play-state: paused; }
+
+  /* ---- the year chart (#tr-chart; the look is story.css's): government bars grow week by week,
+     the line at the record's end comes down, the press squares land, those after the line last */
+  .lp-sm.lp-trm .tr-chart .lane-gov i { transition: transform 700ms cubic-bezier(0.23, 1, 0.32, 1) calc(var(--i, 0) * 60ms); }
+  .lp-sm.lp-trm .tr-chart .lane-gov > span.off { transition: opacity 600ms ease-out calc(var(--i, 0) * 60ms + 700ms); }
+  .lp-sm.lp-trm .tr-chart .lane-press b {
+    transition: opacity 300ms ease-out, transform 650ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition-delay: calc(var(--i, 0) * 60ms + var(--j, 0) * 45ms + 250ms);
+  }
+  .lp-sm.lp-trm .tr-chart .lane-press b.after { transition-delay: calc(var(--i, 0) * 60ms + var(--j, 0) * 45ms + 1300ms); }
+  .lp-sm.lp-trm .tr-chart:not(.is-drawn) .lane-press b { transform: translateY(-40px); }
+  .lp-sm.lp-trm .tr-chart .tr-stop { opacity: 1; transform-origin: center top; transition: transform 900ms cubic-bezier(0.77, 0, 0.175, 1) calc(var(--i, 0) * 60ms + 150ms); }
+  .lp-sm.lp-trm .tr-chart:not(.is-drawn) .tr-stop { transform: scaleY(0); }
+  .lp-sm.lp-trm .tr-chart .tr-stop p { transition: opacity 500ms ease-out calc(var(--i, 0) * 60ms + 1000ms); }
+  .lp-sm.lp-trm .tr-chart:not(.is-drawn) .tr-stop p { opacity: 0; }
+}
+
+@keyframes sm-up { from { opacity: 0; translate: 0 28px; } }
+@keyframes sm-show { from { opacity: 0; } }
+@keyframes sm-word { from { opacity: 0; transform: translateY(0.45em); filter: blur(6px); } }
+@keyframes sm-ping-dot { 0% { opacity: 0; transform: scale(0.5); } 6% { opacity: 0.6; transform: scale(1); } 55% { opacity: 0.22; } 100% { opacity: 0; } }
+@keyframes sm-ping-ring { 0% { opacity: 0.55; transform: scale(1); } 60% { opacity: 0; transform: scale(12); } 100% { opacity: 0; transform: scale(12); } }
+
+/* ---- The first screen as glass tiles (story-motion.js builds them over .tr-title).
+   One photograph through separate rounded panes with thin dark gaps; LAG PHASE one letter per
+   pane; three card panes. The headline, label and sentence stay on top, readable. */
+.tr-title.sm-tiled { isolation: isolate; overflow: hidden; }
+.sm-tiles { position: absolute; z-index: -1; display: grid; pointer-events: none; }
+.sm-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background-color: #0b0909;
+  background-repeat: no-repeat;
+  filter: grayscale(1) contrast(1.08);
+  box-shadow: inset 0 0 0 1px rgba(236, 230, 220, 0.08);
+}
+.sm-tile::after {   /* the dark glass: deeper under the headline (--shade from story-motion.js) */
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  background: rgba(0, 0, 0, var(--shade, 0.5));
+  box-shadow: inset 0 0 0 1px rgba(236, 230, 220, 0.06), inset 0 1px 0 rgba(236, 230, 220, 0.1);
+  transition: background-color 900ms ease, box-shadow 900ms ease;
+}
+.sm-tile.sm-dim::after { background: rgba(0, 0, 0, 0.88); }
+.sm-tile.sm-flash::after { box-shadow: inset 0 0 0 2px var(--red-hot, #c1272d), inset 0 0 24px rgba(193, 39, 45, 0.35); }
+.sm-letter {
+  position: absolute; inset: 0; z-index: 1;
+  display: grid; place-items: center;
+  font: 400 1em/1 'Anton', 'Fira Sans Extra Condensed', Impact, sans-serif;
+  color: var(--white, #ece6dc);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6);
+}
+.sm-card {
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 0.25em;
+  padding: 0.7em 0.8em;
+  background: #0d0b0b;
+  filter: none;
+  box-shadow: inset 0 0 0 1px rgba(236, 230, 220, 0.12);
+}
+.sm-card::after { display: none; }
+.sm-card b { font: 400 1.9em/0.92 'Anton', 'Fira Sans Extra Condensed', Impact, sans-serif; color: var(--white, #ece6dc); white-space: nowrap; }
+.sm-card.sm-card-red b { color: var(--red-hot, #c1272d); }
+.sm-card span { overflow: hidden; font: 400 max(10px, 0.42em)/1.3 var(--sans, 'Fira Sans', sans-serif); letter-spacing: 0.04em; color: var(--quiet, #857d78); }
+.sm-tiles-cap {
+  position: absolute; left: 20px; bottom: 18px; z-index: 1;
+  max-width: min(32rem, 60%);
+  margin: 0;
+  font: 400 10px/1.4 var(--sans, 'Fira Sans', sans-serif);
+  letter-spacing: 0.04em;
+  color: rgba(236, 230, 220, 0.62);
+  text-align: left;
+  text-shadow: 0 1px 6px #000;
+}
+@media (max-width: 640px) {
+  .sm-tile { border-radius: 6px; }
+  .sm-tiles-cap { left: 12px; right: 12px; bottom: 10px; max-width: none; font-size: 9px; }
+  .tr-title.sm-tiled .tr-cue { display: none; }   /* the last row is the cards' and the caption's; phones scroll anyway */
+  .sm-card { padding: 0.5em; gap: 0.15em; }
+  .sm-card span { font-size: 9px; line-height: 1.2; letter-spacing: 0.02em; }
+}
+
+/* the motion: one pane, then the spread, the letters, the cards */
+@media (prefers-reduced-motion: no-preference) {
+  .sm-tile { transition: opacity 600ms cubic-bezier(0.23, 1, 0.32, 1), scale 700ms cubic-bezier(0.23, 1, 0.32, 1), filter 900ms ease; transition-delay: calc(var(--d, 0) * 95ms); }
+  .sm-tiles-wait .sm-tile { opacity: 0; scale: 0.88; filter: grayscale(1) brightness(2.2); }
+  .sm-letter { transition: opacity 400ms ease-out, translate 800ms cubic-bezier(0.34, 1.5, 0.64, 1); transition-delay: calc(var(--spread, 1400ms) * 0.7 + var(--l, 0) * 70ms); }
+  .sm-tiles-wait .sm-letter { opacity: 0; translate: 0 -40%; }
+  .sm-tiles > .sm-card { transform-origin: center; transition: opacity 500ms ease-out, transform 900ms cubic-bezier(0.23, 1, 0.32, 1); transition-delay: calc(var(--spread, 1400ms) + 300ms + var(--c, 0) * 180ms); }
+  .sm-tiles-wait .sm-tiles > .sm-card { opacity: 0; transform: perspective(700px) rotateY(80deg); }
+  .sm-tiles-cap { animation: sm-show 800ms ease-out 3.4s both; }
+}
+
+/* ---- The framed photographs (#tr-photos .frame): each drops in and settles, swinging a little
+   before it comes to rest on its own tilt (Better UI's rotate property stays as it is). */
+@media (prefers-reduced-motion: no-preference) {
+  .lp-sm .sm-screen .frame {
+    transition: opacity 500ms ease-out, translate 900ms cubic-bezier(0.34, 1.35, 0.64, 1), transform 1100ms cubic-bezier(0.34, 1.6, 0.64, 1), scale 900ms cubic-bezier(0.23, 1, 0.32, 1);
+    transition-delay: calc(250ms + var(--i, 0) * 140ms);
+  }
+  .lp-sm .sm-screen:not(.sm-in) .frame { opacity: 0; translate: 0 -70px; scale: 1.05; transform: rotate(calc(-7deg + var(--i, 0) * 3deg)); }
+
+  /* the picture behind the cracked LAG PHASE title: a slow drift, never still, never fast */
+  .title-photo { animation: sm-drift 38s ease-in-out infinite alternate; transform-origin: 55% 45%; }
+}
+@keyframes sm-drift { from { transform: scale(1.04) translate(-1%, 0.5%); } to { transform: scale(1.12) translate(1.5%, -1%); } }
+
+/* ---- The first screen's text gets its own band (story-motion.js measures it): below the LAG PHASE
+   row, above the cue and caption (phones: above the cards), and clear of the card columns. Nothing
+   on this screen touches anything else. */
+.tr-title.sm-tiled { justify-content: safe center; padding-top: var(--sm-top, 96px); padding-bottom: var(--sm-bottom, 96px); }
+.tr-title.sm-tiled > .tr-claim { max-width: min(17ch, var(--sm-inner, 100%)); }
+.tr-title.sm-tiled > .tr-label, .tr-title.sm-tiled > .tr-body { max-width: min(40rem, var(--sm-inner, 100%)); }
+.tr-title.sm-nolabel > .tr-label { display: none; }
+.sm-tiles-cap { max-width: min(32rem, calc(50% - 96px)); }
+@media (max-width: 640px) { .sm-tiles-cap { max-width: none; right: calc(20% + 16px); } }   /* clear of the card in the last column */
+@media (prefers-reduced-motion: no-preference) {
+  .tr-title > .tr-cue { animation-name: sm-up-centred; }
+}
+@keyframes sm-up-centred { from { opacity: 0; translate: -50% 28px; } }
+
+/* The two small lines over the photograph: off-white, a little heavier, a soft dark halo. */
+.tr-title.sm-tiled > .tr-label, .tr-title.sm-tiled > .tr-body {
+  color: var(--white, #ece6dc);
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9), 0 0 14px rgba(0, 0, 0, 0.85);
+}
+.sm-tile::after { transition: background-color 700ms ease, box-shadow 900ms ease; }
+
+/* While the loading cover is up (index.html), the opening waits: its animations hold at their start. */
+html.lp-covered .tr-title > *, html.lp-covered .tr-title .sm-w { animation-play-state: paused !important; }
+
+/* The title screen's photograph and tile wall fill it from the first frame: they fade in with the
+   screen but never slide (a slide would open a black band at the top while the screen arrives). */
+.lp-sm .sm-screen:not(.sm-in) > .title-photo, .lp-sm .sm-screen:not(.sm-in) > .title-wall { translate: none; }

@@ -1,0 +1,12 @@
+{
+ "about": "Figures from published work by others that this site quotes. Each is copied from the source named and is not worked out here.",
+ "lancet_2025": {
+  "source": "Kaviprawin M., Raju M., Sakthivel M., Ramalingam A. Zoonotic disease outbreaks reported under India's Integrated Disease Surveillance Programme, 2018-2023. The Lancet Regional Health - Southeast Asia, 2025 (abstract).",
+  "url": "https://doi.org/10.1016/j.lansea.2025.100601",
+  "years": "2018 to 2023",
+  "outbreaks_in_the_reports": 6948,
+  "zoonotic_outbreaks": 583,
+  "zoonotic_reported_late_pct": 34.6,
+  "zoonotic_with_no_follow_up_report_pct": 97.2
+ }
+}

@@ -1,0 +1,1406 @@
+/* Lag Phase: the story page (index.html). Loaded after site.css, which holds the shared look.
+   An investigation set as one long article on a dark page: the title as its cover, then one left
+   edge for everything, a reading column, numbered section headlines over a hairline, figures with
+   their source under them, and one red stamp.
+   - Three text colours: --white (headlines, the story's sentences, key numbers), --ink (notes and
+     values), --quiet (labels, section numbers, sources).
+   - Red means "late" and nothing else: the late figures, their bars and the stamp. The one other red
+     is the masthead's square, repeated once as the end mark after the last line.
+   - Every late figure carries the words "at least" above it, and its bar ends open (dashed, fading):
+     the figure is a floor, not the full delay.
+   - All text is in --sans; --mono is for official codes, dates, figures and section numbers;
+     Anton is for the title only.
+   - Text keeps to --measure; figures, the case files and the delay figures run out to --wide.
+   - Sizes and gaps sit on a 4px grid. One easing curve (--ease) for every transition on the page,
+     except the one-case bar, which fills at an even rate because it runs with the day clock.
+   Motion uses only transform and opacity and runs once. site.css switches it off for readers who ask
+   for less motion; every element then rests in its final state. */
+
+@font-face {
+  font-family: 'Anton';
+  /* Anton, SIL Open Font Licence (site/fonts/Anton-OFL.txt). */
+  src: url('../fonts/Anton-Regular.ttf') format('truetype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.story {
+  --title-font: 'Anton', 'Impact', 'Haettenschweiler', 'Arial Narrow Bold', 'DejaVu Sans Condensed', sans-serif;
+  --hair: rgba(236, 230, 220, .1);   /* hairline: --white at 10% */
+  --white-dim: #d6d0c6;               /* the button under the pointer */
+  --ease: cubic-bezier(.2, 0, 0, 1);
+  --measure: 40rem;                   /* the reading column */
+  --wide: 64rem;                      /* figures; also where the page's one left edge sits */
+  /* the dashed, fading end of a bar whose true length is not known */
+  --open-end: repeating-linear-gradient(90deg, var(--red-hot) 0, var(--red-hot) 4px, transparent 4px, transparent 8px);
+  --fade-out: linear-gradient(90deg, #000, transparent);
+}
+
+.story main { position: relative; overflow-x: hidden; overflow-x: clip; counter-reset: sec; }
+.story [data-needs][hidden], .story .screen[hidden], .story [data-slot][hidden] { display: none !important; }
+.lp-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* the masthead: a hairline under it, as on a newspaper's front page. It sits in the flow now that
+   the front's instruments, not the title, open the page. */
+.story .site-head { position: relative; border-bottom: 1px solid var(--hair); }
+
+/* ---------- 0. the front: the auditor's three instruments (js/front.js) ----------
+   Panels on a 12-column grid. Wide screens: the Dark Count and the look-up on the left, press
+   against record on the right. Narrow screens: one column, in that order. */
+.front {
+  width: 100%;
+  max-width: calc(80rem + 2 * var(--edge));
+  margin: 0 auto;
+  padding: clamp(40px, 7vh, 72px) var(--edge) clamp(24px, 4vh, 48px);
+}
+.front-head { max-width: 52rem; }
+.front-head h1 {
+  margin: 0;
+  font: 500 clamp(2rem, 1.2rem + 3vw, 3.75rem)/1.06 var(--sans);
+  letter-spacing: -.02em;
+  color: var(--white);
+  text-wrap: balance;
+}
+.front-dek {
+  margin: 16px 0 0;
+  max-width: 40rem;
+  font: 400 clamp(1.0625rem, 1rem + .4vw, 1.3125rem)/1.5 var(--sans);
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.front-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+  margin-top: clamp(32px, 5vh, 48px);
+}
+.panel {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: 24px;
+  background: var(--lift);
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+}
+.panel[hidden] { display: none; }
+@media (min-width: 1000px) {
+  .panel.two { grid-column: 1 / -1; grid-row: 1; }
+  .panel.dark, .panel.look { grid-column: 1 / span 5; }
+  .panel.press { grid-column: 6 / -1; grid-row: 1 / span 2; }
+}
+.front-kicker { margin: 0 0 12px; font: 400 .875rem/1.4 var(--mono); color: var(--quiet); }
+
+/* Two records: the first instrument. The year chart gets the full width: it is the picture. */
+.panel.two { padding: clamp(20px, 3vw, 32px); }
+.two-year { margin-top: 24px; }
+.lane-name { margin: 0 0 8px; font: 400 .8125rem/1.4 var(--sans); color: var(--quiet); }
+.lane-press + .lane-name { margin: 8px 0 0; }
+.lane { display: flex; gap: 2px; }
+.lane > span { display: flex; flex-direction: column; flex: 1 1 0; min-width: 0; }
+.lane-gov { height: clamp(96px, 16vh, 160px); }
+.lane-gov > span { justify-content: flex-end; }
+.lane-gov i { display: block; background: var(--ink); border-radius: 2px 2px 0 0; }
+.lane-gov > span.off { background: repeating-linear-gradient(135deg, transparent 0 4px, rgba(193, 39, 45, .28) 4px 5px); }
+.lane-rule { height: 1px; margin: 4px 0; background: var(--hair); }
+.lane-press { min-height: 64px; }
+.lane-press b { display: block; height: 6px; margin-bottom: 2px; }
+.lane-press b.both, .two-key b.both { background: var(--ink); }
+.lane-press b.missing, .two-key b.missing { background: var(--red-hot); }
+.lane-press b.after, .two-key b.after { background: var(--white); }
+.lane-press b.open, .two-key b.open { box-shadow: inset 0 0 0 1px var(--ink); }
+.lane-months { display: flex; gap: 2px; margin-top: 8px; font: 400 .75rem/1.4 var(--mono); color: var(--quiet); }
+.lane-months span { flex: 1 1 0; min-width: 0; overflow: visible; white-space: nowrap; }
+.two-key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 16px 0 0; font: 400 .8125rem/1.4 var(--sans); color: var(--quiet); }
+.two-key b, .two-key i { display: inline-block; width: 10px; height: 10px; margin-right: 8px; vertical-align: -1px; }
+.two-key i { background: repeating-linear-gradient(135deg, transparent 0 3px, rgba(193, 39, 45, .6) 3px 4px); }
+
+.two-counts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px 24px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hair);
+}
+.two-counts p { margin: 0; font: 400 .875rem/1.4 var(--sans); color: var(--ink); }
+.two-n {
+  display: block;
+  margin-bottom: 8px;
+  font: 500 clamp(2.25rem, 1.6rem + 2vw, 3.5rem)/1 var(--mono);
+  letter-spacing: -.02em;
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+}
+.two-counts .red .two-n { color: var(--red-hot); }
+.two-limits { max-width: 52rem; color: var(--quiet); }
+.two-lines {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 32px;
+  margin-top: 24px;
+}
+.two-lines p { margin: 0; font: 400 clamp(1rem, .96rem + .25vw, 1.125rem)/1.55 var(--sans); color: var(--white); text-wrap: pretty; }
+.two-link { margin-top: 24px; }
+@media (max-width: 799px) {
+  .two-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .two-lines { grid-template-columns: minmax(0, 1fr); }
+}
+.panel-title { margin: 0; font: 500 1rem/1.4 var(--sans); color: var(--white); }
+.panel-small { margin: 16px 0 0; font: 400 .875rem/1.55 var(--sans); color: var(--ink); text-wrap: pretty; }
+.panel-small .n { font-weight: 500; }
+.panel-link { display: inline-block; margin-top: 16px; font: 400 .875rem/1.5 var(--sans); }
+
+/* a. the Dark Count: the big figure is red, because these outbreaks are late by definition */
+.dark-n { margin: 16px 0 0; }
+.dark-num {
+  display: block;
+  font: 500 clamp(4rem, 2.4rem + 5vw, 6.5rem)/1 var(--mono);
+  letter-spacing: -.02em;
+  color: var(--red-hot);
+  font-variant-numeric: tabular-nums;
+}
+.dark-line { margin: 12px 0 0; max-width: 30ch; font: 400 1.125rem/1.4 var(--sans); color: var(--white); text-wrap: pretty; }
+.dark-strip { margin: 24px 0 0; }
+.dark-strip[hidden] { display: none; }
+.dark-bars { display: flex; align-items: flex-end; gap: 2px; height: 64px; border-bottom: 1px solid var(--hair); }
+.wk { display: flex; flex-direction: column; justify-content: flex-end; flex: 1 1 0; min-width: 0; height: 100%; }
+.wk-in { display: block; background: var(--dim); }
+.wk-out { display: block; box-shadow: inset 0 0 0 1px var(--red-hot); }
+.dark-axis { display: flex; justify-content: space-between; gap: 16px; margin-top: 8px; font: 400 .75rem/1.4 var(--mono); color: var(--quiet); }
+.dark-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font: 400 .8125rem/1.4 var(--sans); color: var(--quiet); }
+.dk::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; vertical-align: 0; }
+.dk-in::before { background: var(--dim); }
+.dk-out::before { box-shadow: inset 0 0 0 1px var(--red-hot); }
+
+/* b. press against record: the counts, one case side by side, then the list */
+.press-head { margin: 16px 0 0; max-width: 40rem; font: 400 clamp(1.125rem, 1.05rem + .3vw, 1.25rem)/1.45 var(--sans); color: var(--white); text-wrap: pretty; }
+.press-head .n { font-weight: 500; }
+.vs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin-top: 24px;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+.vs[hidden] { display: none; }
+.vs-place { grid-column: 1 / -1; margin: 0; padding: 16px 0 0; font: 500 1rem/1.4 var(--sans); color: var(--white); }
+.vs-side { display: flex; flex-direction: column; min-width: 0; padding: 12px 20px 20px 0; }
+.vs-record { padding: 12px 0 20px 20px; border-left: 1px solid var(--hair); }
+.vs-label { margin: 0; font: 400 .8125rem/1.4 var(--sans); color: var(--quiet); }
+.vs-big { margin: 12px 0 0; }
+.vs-num {
+  display: block;
+  font: 500 clamp(2.75rem, 1.9rem + 2.6vw, 4rem)/1 var(--mono);
+  letter-spacing: -.02em;
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+}
+.vs-unit { display: block; margin-top: 4px; font: 400 .875rem/1.4 var(--sans); color: var(--ink); }
+.vs-text { margin: 12px 0 0; font: 400 .9375rem/1.5 var(--sans); color: var(--ink); text-wrap: pretty; }
+.vs-text .n { font-weight: 500; }
+.vs-link { margin-top: auto; padding-top: 12px; font: 400 .875rem/1.5 var(--sans); align-self: flex-start; }
+.press-sub { margin: 24px 0 0; font: 500 .9375rem/1.4 var(--sans); color: var(--white); }
+.press-sub[hidden] { display: none; }
+.press-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.press-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--hair);
+  font: 400 .875rem/1.45 var(--sans);
+}
+.press-list li:last-child { border-bottom: 1px solid var(--hair); }
+.miss-place { color: var(--white); }
+.miss-what { grid-column: 1; color: var(--ink); }
+.miss-deaths { grid-column: 2; grid-row: 1; color: var(--white); text-align: right; white-space: nowrap; }
+.miss-link { grid-column: 2; grid-row: 2; justify-self: end; color: var(--ink); }
+.press-list .m { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* c. look up a district */
+.look-form { display: flex; gap: 8px; margin-top: 16px; }
+.look-form input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 48px;
+  padding: 0 16px;
+  background: var(--bg);
+  border: 1px solid var(--dim);
+  border-radius: var(--r-control);
+  color: var(--white);
+  font: 400 1rem/1 var(--sans);
+}
+.look-form input::placeholder { color: var(--quiet); }
+.look-form input:focus-visible { outline: 2px solid var(--red-hot); outline-offset: 2px; }
+.look-go {
+  flex: none;
+  height: 48px;
+  padding: 0 20px;
+  background: var(--white);
+  border: 0;
+  border-radius: var(--r-control);
+  color: var(--bg);
+  font: 500 1rem/1 var(--sans);
+  cursor: pointer;
+  transition-property: background-color, scale;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) { .look-go:hover { background: var(--white-dim); } }
+@media (prefers-reduced-motion: no-preference) { .look-go:active { scale: 0.96; } }
+.look-said { margin: 8px 0 0; min-height: 1.4em; font: 400 .875rem/1.4 var(--sans); color: var(--ink); }
+
+@media (max-width: 599px) {
+  .panel { padding: 20px 16px; }
+  .vs { grid-template-columns: minmax(0, 1fr); }
+  .vs-side { padding: 12px 0 16px; }
+  .vs-record { padding: 12px 0 16px; border-left: 0; border-top: 1px solid var(--hair); }
+}
+
+/* ---------- the article ----------
+   Every screen after the title is one block of the article. All of them share one left edge;
+   text keeps to the reading measure, and the wide parts (listed below) run out to --wide. */
+.story .screen:where(:not(.map-screen, .title)) {
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 24px;
+  width: 100%;
+  max-width: calc(var(--wide) + 2 * var(--edge));
+  min-height: 0;
+  margin: 0 auto;
+  padding: clamp(80px, 12vh, 128px) var(--edge) 0;
+  text-align: left;
+}
+.story :where(.screen:not(.map-screen, .title)) > * { max-width: var(--measure); }
+.story .file, .story .tally, .story .split, .story .split-bar, .story .delay-row,
+.story .years, .story .ba, .story .case-grid, .story .steps {
+  width: 100%;
+  max-width: none;
+}
+
+/* a section headline, with its number over a hairline that runs the full width */
+.story .screen > h2 {
+  counter-increment: sec;
+  width: 100%;
+  max-width: none;
+  margin: 0 0 8px;
+  font: 500 clamp(1.75rem, 1.2rem + 2vw, 2.875rem)/1.1 var(--sans);
+  letter-spacing: -.01em;
+  color: var(--white);
+  text-wrap: balance;
+}
+.story .screen > h2::before {
+  content: counter(sec, decimal-leading-zero);
+  display: block;
+  margin-bottom: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hair);
+  font: 400 .8125rem/1.4 var(--mono);
+  letter-spacing: 0;
+  color: var(--quiet);
+}
+
+/* one quiet line under a headline, saying what the section shows */
+.caption {
+  margin: -12px 0 0;
+  max-width: var(--measure);
+  font: 400 .9375rem/1.5 var(--sans);
+  color: var(--quiet);
+  text-wrap: pretty;
+}
+
+/* the story's sentences */
+.story .say {
+  max-width: var(--measure);
+  font-size: clamp(1.1875rem, 1.05rem + .55vw, 1.5rem);
+  line-height: 1.5;
+  color: var(--white);
+  text-wrap: pretty;
+}
+
+/* numbers inside a sentence: white, never red */
+.story .screen .n { color: var(--white); font-weight: 500; }
+
+/* the words "at least" above a late figure */
+.clock-pre, .delay-n small, .story .slow .pct small, .story .case .delay small {
+  font: 400 clamp(.9375rem, .875rem + .3vw, 1.125rem)/1.4 var(--sans);
+  color: var(--ink);
+}
+
+/* notes: the comparisons and caveats Main Chat supplies, a step smaller than the story's sentences */
+.aside {
+  margin: 0;
+  max-width: var(--measure);
+  font-size: clamp(1rem, .96rem + .2vw, 1.125rem);
+  line-height: 1.65;
+  color: var(--ink);
+  text-align: left;
+  text-wrap: pretty;
+}
+.story .label { font: 400 .9375rem/1.4 var(--sans); color: var(--quiet); }
+.story .more { font: 400 .9375rem/1.5 var(--sans); color: var(--ink); }
+.story .map-note { font-family: var(--sans); }
+
+/* the source under a figure: a hairline, then one quiet line */
+.story .source {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--hair);
+  font: 400 .8125rem/1.5 var(--sans);
+  color: var(--quiet);
+}
+.story figure > .source { margin-top: 24px; }
+
+/* a plain dark card: one step up from the page, a hairline round it. Only the case files are cards;
+   the charts sit on the page itself. */
+.card, .story .case {
+  background: var(--lift);
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+}
+
+/* ---------- 1. the title: the cover, the lettering alone ---------- */
+.story .title { padding: clamp(64px, 10vh, 112px) var(--edge) 48px; gap: 0; }
+
+/* --lh is the height of the letters. One row is about 4.5 times that wide. */
+.title-word {
+  --lh: min(20vw, 30vh, 17rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--lh) * .14) calc(var(--lh) * .2);
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 0;
+}
+.word { display: flex; flex: none; }
+/* One letter: as tall as --lh; its width follows from --w (set on each letter in index.html) so the
+   Anton letters keep their true shape. The cracks are the masks in index.html (#lp-crack-1 to 8). */
+.glyph {
+  display: block;
+  flex: none;
+  height: var(--lh);
+  width: calc(var(--lh) * var(--w) / 151.1);
+}
+.glyph text {
+  font-family: var(--title-font);
+  font-size: 72px;      /* in the drawing's own units: Anton's capitals then reach from y 18 to y 80 */
+  font-weight: 700;
+  font-stretch: condensed;
+}
+
+/* the two counts, set as the cover's dateline between two hairlines */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0;
+  margin-top: clamp(40px, 7vh, 72px);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+.stat { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0; padding: 16px 32px; }
+.stat + .stat { border-left: 1px solid var(--hair); }
+.stat-n {
+  font: 400 clamp(1.5rem, 1.2rem + 1vw, 2.25rem)/1.15 var(--mono);
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+}
+.stat-l { font: 400 .875rem/1.45 var(--sans); color: var(--quiet); }
+
+.cue {
+  margin-top: clamp(32px, 7vh, 72px);
+  padding: 12px 16px;
+  font: 400 .875rem/1.45 var(--sans);
+  color: var(--quiet);
+  text-decoration: none;
+  transition: color 150ms var(--ease);
+}
+.cue::after { content: '\2193'; margin-left: 8px; }
+@media (hover: hover) { .cue:hover { color: var(--ink); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* the lettering comes up once */
+  .title-word { animation: title-in 900ms var(--ease) both; }
+}
+@keyframes title-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- 2. one case: the card, the day clock, the stamp ---------- */
+.file {
+  display: grid;
+  grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 48px clamp(32px, 6vw, 96px);
+  text-align: left;
+}
+.case-card { padding: 24px; }
+.card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--hair);
+}
+.card-kind { font: 400 .875rem/1.45 var(--sans); color: var(--quiet); }
+.card-head .ref { font: 400 .875rem/1.45 var(--mono); color: var(--ink); overflow-wrap: anywhere; }
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+  margin: 20px 0 0;
+}
+.fields > div { min-width: 0; }
+.fields .wide { grid-column: 1 / -1; }
+.fields dt { font: 400 .8125rem/1.4 var(--sans); color: var(--quiet); }
+.fields dd {
+  margin: 4px 0 0;
+  font: 400 1.0625rem/1.35 var(--sans);
+  color: var(--white);
+  overflow-wrap: anywhere;
+}
+.fields dd.m { font-family: var(--mono); font-size: 1rem; font-variant-numeric: tabular-nums; }
+.fields dd.blank { color: var(--quiet); }
+.card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  min-height: 44px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hair);
+}
+.card-foot a { font: 400 .875rem/1.45 var(--sans); color: var(--ink); }
+
+/* the stamp: the one red thing on the card, and the only capitals on the page */
+.stamp {
+  margin: 0 0 0 auto;
+  padding: 8px 12px;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  color: var(--red-hot);
+  font: 600 1.25rem/1 var(--sans);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: rotate(-4deg);
+}
+.lp-motion .file:not(.is-done) .stamp { opacity: 0; }
+.file.is-done .stamp { animation: stamp-down 280ms var(--ease) both; }
+@keyframes stamp-down {
+  from { opacity: 0; transform: rotate(-4deg) scale(1.25); }
+  to { opacity: 1; transform: rotate(-4deg) scale(1); }
+}
+
+.wait-one { min-width: 0; }
+.clock { margin: 0; }
+.clock-face { display: flex; flex-direction: column; align-items: flex-start; }
+.clock-n {
+  min-width: 3ch;
+  font: 500 clamp(4.5rem, 2rem + 9vw, 9.5rem)/1 var(--mono);
+  letter-spacing: -.02em;
+  color: var(--red-hot);
+  font-variant-numeric: tabular-nums;
+}
+.clock-unit {
+  min-height: 1.4em;
+  margin-top: 4px;
+  font: 400 clamp(.9375rem, .875rem + .3vw, 1.125rem)/1.4 var(--sans);
+  color: var(--ink);
+}
+
+/* from the day it began to the report: 86% of the width is the known wait, the rest is the open end */
+.tl { margin-top: 32px; }
+.tl-track { display: flex; height: 8px; }
+.tl-bar { position: relative; flex: 0 0 86%; overflow: hidden; background: var(--line); }
+.tl-fill { position: absolute; inset: 0; background: var(--red-hot); transform-origin: left center; }
+.tl-open {
+  flex: 1 1 auto;
+  background: var(--open-end);
+  -webkit-mask: var(--fade-out);
+  mask: var(--fade-out);
+}
+.lp-motion .file:not(.is-run) .tl-fill { transform: scaleX(0); }
+.file.is-run .tl-fill { transition: transform 4.2s linear; }   /* js/story.js sets the same time as the clock */
+.lp-motion .file:not(.is-done) .tl-open { opacity: 0; }
+.file.is-done .tl-open { transition: opacity 600ms var(--ease); }
+.tl-ends {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  width: 86%;
+  margin-top: 12px;
+  font: 400 .8125rem/1.4 var(--sans);
+  color: var(--quiet);
+}
+.tl-ends span:last-child { text-align: right; }
+.tl-ends b {
+  display: block;
+  margin-top: 4px;
+  font: 400 .9375rem/1.4 var(--mono);
+  color: var(--ink);
+}
+/* a case reported on time: its delay is known, so nothing is red and the bar has no open end */
+.file[data-kind="on_time"] .clock-n { color: var(--white); }
+.file[data-kind="on_time"] .tl-bar { flex-basis: 100%; }
+.file[data-kind="on_time"] .tl-fill { background: var(--dim); }
+.file[data-kind="on_time"] .tl-ends { width: 100%; }
+
+/* ---------- 3. what the journal wrote: set as a quotation ---------- */
+.cite { padding-left: 24px; border-left: 2px solid var(--dim); text-align: left; }
+.cite p {
+  margin: 0;
+  font-size: clamp(1.1875rem, 1.05rem + .55vw, 1.5rem);
+  line-height: 1.5;
+  color: var(--white);
+  text-wrap: pretty;
+}
+.cite a { color: var(--white); }
+
+/* ---------- 4. the question: a pull quote between two hairlines ---------- */
+.story .q {
+  width: 100%;
+  max-width: 52rem;
+  padding: 32px 0 40px;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  font-size: clamp(2rem, 1.1rem + 3.4vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+
+/* ---------- 5. the record ---------- */
+.story .tally { justify-content: flex-start; gap: 32px 80px; margin: 8px 0; }
+.story .tally .big { font-size: clamp(2.75rem, 1.4rem + 5vw, 6rem); color: var(--white); }
+.row-sketch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 28rem);
+  font: 400 .875rem/1 var(--sans);
+  color: var(--ink);
+}
+.row-sketch span {
+  padding: 8px 12px;
+  border: 1px solid var(--hair);
+  border-radius: var(--r-control);
+  white-space: nowrap;
+}
+.row-sketch i { flex: 1 1 auto; height: 1px; background: var(--dim); }
+
+/* ---------- 6. the split ---------- */
+.story .split { gap: 32px 64px; }
+.story .split > div { padding-top: 20px; border-top: 1px solid var(--hair); }
+.tag { display: block; margin-bottom: 16px; font: 400 .9375rem/1.4 var(--sans); color: var(--quiet); }
+.story .split .big { font-size: clamp(2.75rem, 1.4rem + 5vw, 6rem); }
+.story .split-bar { height: 8px; gap: 2px; }
+.story .split-bar[hidden], .wait[hidden] { display: none; }
+.story .split-bar .seg-late { transform-origin: right center; }
+.lp-reveal .split-bar:not(.is-in) .seg-late { transform: scaleX(0); }
+.lp-reveal .split-bar.is-in .seg-late { transition: transform 1.2s var(--ease) .4s; }
+
+/* ---------- 7. days of delay: the largest figures in the story ---------- */
+.delay-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px clamp(32px, 4vw, 64px);
+  text-align: left;
+}
+.delay-fig {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--hair);
+}
+.who { min-height: 2.8em; font: 400 .9375rem/1.4 var(--sans); color: var(--quiet); }
+.lead { margin: 16px 0 0; font-size: clamp(1.25rem, 1.1rem + .6vw, 1.625rem); line-height: 1.3; }
+.delay-n { display: block; margin-top: auto; padding-top: 12px; }
+.delay-n > span, .delay-n small { display: block; }
+.delay-n .dn {
+  display: block;
+  font: 500 clamp(5rem, 2rem + 10vw, 11rem)/1 var(--mono);
+  letter-spacing: -.02em;
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+}
+.delay-fig.late .dn { color: var(--red-hot); }
+.delay-n .du {
+  display: block;
+  margin-top: 4px;
+  font: 400 clamp(.9375rem, .875rem + .3vw, 1.125rem)/1.4 var(--sans);
+  color: var(--ink);
+}
+/* the three waits drawn on one scale. --w is the wait as a share of the longest of the three
+   (set in js/story.js); 14% of the width is kept for the open end */
+.wait { display: flex; height: 8px; margin-top: 24px; }
+.wait i { flex: none; width: calc(var(--w, 0) * .86%); min-width: 2px; background: var(--dim); transform-origin: left center; }
+.delay-fig.late .wait i { background: var(--red-hot); }
+.wait.open::after {
+  content: '';
+  flex: 0 0 14%;
+  background: var(--open-end);
+  -webkit-mask: var(--fade-out);
+  mask: var(--fade-out);
+}
+.lp-reveal .delay-row:not(.is-in) .wait i { transform: scaleX(0); }
+.lp-reveal .delay-row.is-in .wait i { transition: transform 1.2s var(--ease) .4s; }
+
+/* ---------- 8. the map: full width; its one line keeps the article's left edge and measure ---------- */
+.story .map-screen .say {
+  width: min(100% - 2 * var(--edge), var(--wide));
+  max-width: none;
+  margin: 0 auto;
+  padding: 0 max(0px, min(100% - 2 * var(--edge), var(--wide)) - var(--measure)) 0 0;
+  text-align: left;
+}
+
+/* the way into the map page's game, under the map, on the article's left edge: a quiet outlined
+   button, a step below the white one at the end */
+.story .map-play {
+  width: min(100% - 2 * var(--edge), var(--wide));
+  margin: 0 auto;
+  text-align: left;
+}
+.play {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--dim);
+  border-radius: var(--r-control);
+  color: var(--white);
+  font: 500 .9375rem/1 var(--sans);
+  text-decoration: none;
+  transition-property: border-color, background-color, scale;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) { .play:hover { border-color: var(--ink); background: var(--lift); } }
+@media (prefers-reduced-motion: no-preference) { .play:active { scale: 0.96; } }
+.play:focus-visible { outline-offset: 4px; }
+
+/* ---------- 9. year by year, and 10. did the new system fix it ----------
+   Charts sit on the page, not in cards. The Animations chat grows these bars
+   (css/story-motion.css): keep #years-chart .b-late and .b-on, and .ba-plot rect.before,
+   rect.since and line.cut. */
+.story .years, .ba { margin: 0; padding: 0; text-align: left; }
+.story .years-head { border-bottom-color: var(--hair); font: 400 .8125rem/1.4 var(--sans); }
+.story .years-chart .base { stroke: var(--hair); }
+@media (hover: hover) { .story .years-chart .row:hover .row-hit { fill: rgba(236, 230, 220, .04); } }
+
+.ba { display: flex; flex-direction: column; gap: 8px; }
+.ba-label { margin: 0; font: 400 .875rem/1.4 var(--sans); color: var(--quiet); }
+.ba-plot + .ba-label { margin-top: 24px; }
+.ba-plot { width: 100%; }
+.ba-plot svg { display: block; overflow: visible; }
+.ba-plot text { font-family: var(--mono); font-size: 12px; fill: var(--ink); }
+.ba-plot .before { fill: var(--dim); }
+.ba-plot .since { fill: var(--red-hot); }
+.ba-plot[data-series="on_time_same_day_pct"] .since { fill: var(--ink); }
+.ba-plot .base { stroke: var(--hair); stroke-width: 1; }
+.ba-plot .cut { stroke: var(--quiet); stroke-width: 1; stroke-dasharray: 3 4; }
+.ba-plot .cut-label { fill: var(--white); font-weight: 500; }
+
+/* ---------- 11. where most outbreaks took over a week ---------- */
+.story .slow { counter-reset: rank; width: 100%; max-width: 52rem; }
+.story .slow li {
+  counter-increment: rank;
+  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 8px 16px;
+  padding: 20px 0;
+}
+.rank { font: 400 .9375rem/1.4 var(--mono); color: var(--quiet); font-variant-numeric: tabular-nums; }
+.rank::before { content: counter(rank); }
+.story .slow .name { grid-column: 2; }
+.story .slow .pct { grid-column: 3; }
+.story .slow .track, .story .slow .what { grid-column: 2 / -1; }
+.story .slow .what { font: 400 .875rem/1.45 var(--sans); color: var(--quiet); }
+.story .slow + template + .source { max-width: 52rem; }
+
+/* ---------- 12. case files: plain cards, the same as the one-case card ---------- */
+.story .case-grid { gap: 16px; }
+.story .case { gap: 4px; padding: 20px 24px 24px; font: 400 .9375rem/1.5 var(--sans); }
+.story .case .ref { font: 400 .8125rem/1.4 var(--mono); color: var(--quiet); }
+.story .case .place { margin-top: 8px; font: 400 1.25rem/1.25 var(--sans); color: var(--white); }
+.story .case .disease { margin-bottom: 8px; color: var(--ink); }
+.story .case .meta { color: var(--quiet); }
+.story .case .m { font: 400 .875rem/1.5 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+.story .case .delay { margin: auto 0 0; padding-top: 16px; }
+.story .case .delay small { display: block; }
+.story .case .delay b { font: 500 1.75rem/1.15 var(--mono); color: var(--red-hot); font-variant-numeric: tabular-nums; }
+.story .case.on-time .delay b { color: var(--white); }
+.story .case a { margin-top: 16px; font-size: .875rem; color: var(--ink); }
+
+/* ---------- 13. deaths ---------- */
+.toll-text { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.toll-text .toll-line { max-width: 30ch; }
+.story .toll {
+  display: block;
+  margin-bottom: 8px;
+  font: 500 clamp(3.75rem, 1.5rem + 7vw, 8.5rem)/1 var(--mono);
+  letter-spacing: -.02em;
+  color: var(--red-hot);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 13b. the longer it waited ---------- */
+.story .waited .waited-text { display: grid; gap: 16px; justify-items: start; }
+.story .waited .say, .story .waited .aside { max-width: none; }
+
+/* ---------- 15. what this cannot tell you ---------- */
+.story .limits { width: 100%; }
+.story .limits li {
+  margin: 0;
+  padding: 16px 0;
+  border-left: 0;
+  border-top: 1px solid var(--hair);
+  font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem);
+  line-height: 1.45;
+}
+.story .limits li:last-child { border-bottom: 1px solid var(--hair); }
+
+/* ---------- 16. the last line, its end mark, and the way in ---------- */
+.story #line { padding-bottom: clamp(96px, 16vh, 160px); }
+.story .last {
+  max-width: 22ch;
+  font-size: clamp(1.875rem, 1.1rem + 2.6vw, 3.25rem);
+  line-height: 1.12;
+  letter-spacing: -.015em;
+}
+/* the end mark: the masthead's square closes the article, as a magazine closes a story */
+.story .last em::after {
+  content: '';
+  display: inline-block;
+  width: .3em;
+  height: .3em;
+  margin-left: .3em;
+  background: var(--red-hot);
+  vertical-align: .05em;
+}
+.cta { margin: 16px 0 0; }
+.open-data {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 24px;
+  background: var(--white);
+  border-radius: var(--r-control);
+  color: var(--bg);
+  font: 500 1rem/1 var(--sans);
+  text-decoration: none;
+  transition-property: background-color, scale;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) { .open-data:hover { background: var(--white-dim); } }
+@media (prefers-reduced-motion: no-preference) { .open-data:active { scale: 0.97; } }
+.open-data:focus-visible { outline-offset: 4px; }
+
+/* ---------- narrower screens ---------- */
+@media (max-width: 899px) {
+  .story .file { grid-template-columns: minmax(0, 1fr); }
+  .case-card, .wait-one { width: min(100%, 30rem); }
+  .story .delay-row { grid-template-columns: minmax(0, 1fr); max-width: 30rem; }
+  .who { min-height: 0; }
+}
+
+@media (max-width: 719px) {
+  /* LAG and PHASE take a row each */
+  .title-word { --lh: min(33vw, 22vh); flex-direction: column; align-items: center; }
+  .story .screen:where(:not(.map-screen, .title)) { padding-top: 72px; }
+  .case-card { padding: 16px; }
+  .story .case { padding: 16px 16px 20px; }
+  .cite { padding-left: 16px; }
+  .stat { padding: 12px 20px; }
+}
+@media (max-width: 479px) {
+  /* the dateline's two counts sit one above the other */
+  .stats { flex-direction: column; align-self: stretch; }
+  .stat + .stat { border-left: 0; border-top: 1px solid var(--hair); }
+}
+@media (max-width: 600px) {
+  .story .slow li { grid-template-columns: 2rem minmax(0, 1fr); }
+  .story .slow .pct { grid-column: 2; text-align: left; }
+}
+
+/* ---------- Two records, one thing per screen (Main Chat's brief, 13 Dec 12:30) ----------
+   True black edge to edge, no cards or borders; a tiny letter-spaced label, then one enormous thing.
+   Three voices: Fira Sans Extra Condensed 800 in capitals for claims and numbers, Fira Sans small for
+   labels and body, Fira Mono for dates and codes. Motion: 0.5s, one eased curve, transform and opacity. */
+@font-face {
+  font-family: 'Fira Sans Extra Condensed';
+  /* Fira Sans Compressed ExtraBold, the original font packed as WOFF2, SIL OFL (fonts/Fira-OFL.txt) */
+  src: url('../fonts/FiraSansCompressed-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+html:has(body.story), body.story { background: #000; }
+.story {
+  --cond: 'Fira Sans Extra Condensed', 'Fira Sans Condensed', 'Arial Narrow', sans-serif;
+  --tr-ease: cubic-bezier(.165, .84, .44, 1);
+}
+/* the menu: tiny, in the top corners, over the first screen */
+.story .site-head {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 3;
+  border-bottom: 0;
+  padding: 16px var(--edge);
+  font-size: 12px;
+  letter-spacing: .04em;
+}
+.story .site-head nav { gap: 4px 16px; }
+
+.tr-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 96px var(--edge);
+  text-align: center;
+}
+.tr-screen[hidden] { display: none; }
+.tr-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font: 400 12px/1.4 var(--sans);
+  letter-spacing: .08em;
+  color: var(--quiet);
+  max-width: 100%;
+  padding: 0 var(--edge);
+}
+.tr-year .tr-label { padding: 0 var(--edge); }
+.ic {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  background: var(--red-hot);
+  -webkit-mask: var(--ic) center / contain no-repeat;
+  mask: var(--ic) center / contain no-repeat;
+}
+.ic[data-ic="office-stamp-document"] { --ic: url('../icons/office-stamp-document.svg'); }
+.ic[data-ic="newspaper-fold"] { --ic: url('../icons/newspaper-fold.svg'); }
+.ic[data-ic="time-hourglass-triangle"] { --ic: url('../icons/time-hourglass-triangle.svg'); }
+.ic[data-ic="notes-paper"] { --ic: url('../icons/notes-paper.svg'); }
+.ic[data-ic="calendar-date"] { --ic: url('../icons/calendar-date.svg'); }
+.ic[data-ic="archive-drawer-1"] { --ic: url('../icons/archive-drawer-1.svg'); }
+.ic[data-ic="view-eye-off"] { --ic: url('../icons/view-eye-off.svg'); }
+.ic[data-ic="search-magnifier"] { --ic: url('../icons/search-magnifier.svg'); }
+
+.tr-claim {
+  margin: 0;
+  max-width: 20ch;
+  font: 800 clamp(2.75rem, .9rem + 5.4vw, 7.25rem)/.9 var(--cond);
+  text-transform: uppercase;
+  color: var(--white);
+  text-wrap: balance;
+}
+.tr-body {
+  margin: 0;
+  max-width: 36rem;
+  font: 400 clamp(1rem, .95rem + .3vw, 1.1875rem)/1.55 var(--sans);
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.tr-small {
+  margin: 0;
+  max-width: 38rem;
+  font: 400 12px/1.65 var(--sans);
+  letter-spacing: .02em;
+  color: var(--quiet);
+  text-wrap: pretty;
+}
+.tr-huge {
+  font: 800 clamp(4.5rem, 2rem + 10vw, 11rem)/.86 var(--cond);
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+}
+.tr-huge.red { color: var(--red-hot); }
+.tr-mega { display: block; margin: 0; font-size: clamp(7rem, 3rem + 17vw, 19rem); }
+.tr-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 .25em;
+  margin: 0;
+  font: 800 clamp(1.25rem, .7rem + 2.2vw, 2.75rem)/1 var(--cond);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.tr-place { color: var(--white); }
+.tr-case { gap: 12px; }
+.tr-case .tr-huge { font-size: clamp(3.5rem, 1.6rem + 5.4vw, 7.5rem); }
+.tr-case .tr-small { margin-top: 16px; }
+.tr-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin: 0; font: 400 12px/1.6 var(--sans); letter-spacing: .06em; }
+.tr-links a { color: var(--white); }
+.tr-cue {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  translate: -50% 0;
+  padding: 12px 16px;
+  font: 400 12px/1.4 var(--sans);
+  letter-spacing: .08em;
+  color: var(--quiet);
+  text-decoration: none;
+}
+.tr-cue::after { content: '\2193'; margin-left: 8px; }
+
+.tr-pair { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px clamp(48px, 10vw, 160px); }
+.tr-pair p { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0; }
+.tr-cap { font: 400 12px/1.4 var(--sans); letter-spacing: .08em; color: var(--quiet); }
+.tr-after .tr-mega { color: var(--white); }
+
+/* 2. the year: edge to edge and tall */
+.tr-year { padding: 72px 0 48px; gap: 20px; }
+.tr-chart { position: relative; width: 100%; padding: 0 var(--edge); }
+.tr-year .lane-gov { height: 40vh; }
+.tr-year .lane-gov i { border-radius: 2px 2px 0 0; }
+.tr-year .lane-press { min-height: 0; }
+.tr-year .lane-press b { height: clamp(10px, 2.1vh, 20px); margin-bottom: 3px; border-radius: 1px; }
+.tr-year .lane-months { margin-top: 12px; font-size: 11px; letter-spacing: .04em; }
+.tr-year .two-key { justify-content: center; padding: 0 var(--edge); font-size: 11px; letter-spacing: .04em; }
+.two-key i.k-gov { background: var(--ink); }
+/* the day the government's public record stops: a line, and Main Chat's sentence beside it */
+.tr-stop {
+  position: absolute;
+  top: -8px;
+  bottom: 24px;
+  left: calc(var(--edge) + (100% - 2 * var(--edge)) * var(--at, 1));
+  border-left: 1px solid var(--white);
+  pointer-events: none;
+}
+.tr-stop p {
+  position: absolute;
+  top: 0;
+  right: 12px;
+  width: max-content;
+  max-width: min(18rem, 60vw);
+  margin: 0;
+  font: 400 12px/1.5 var(--sans);
+  letter-spacing: .04em;
+  color: var(--white);
+  text-align: right;
+}
+
+/* the drawing: January to December over about four seconds, once (only when motion is allowed) */
+.lp-trm .tr-chart .lane-gov i {
+  transform: scaleY(0);
+  transform-origin: center bottom;
+  transition: transform .5s var(--tr-ease) calc(var(--i, 0) * 80ms);
+}
+.lp-trm .tr-chart .lane-gov > span.off { opacity: 0; transition: opacity .5s var(--tr-ease) calc(var(--i, 0) * 80ms); }
+.lp-trm .tr-chart .lane-press b {
+  opacity: 0;
+  transform: translateY(-16px);
+  transition: opacity .5s var(--tr-ease), transform .5s var(--tr-ease);
+  transition-delay: calc(var(--i, 0) * 80ms + var(--j, 0) * 40ms);
+}
+.lp-trm .tr-chart .tr-stop { opacity: 0; transition: opacity .5s var(--tr-ease) calc(var(--i, 0) * 80ms); }
+.lp-trm .tr-chart.is-drawn .lane-gov i,
+.lp-trm .tr-chart.is-drawn .lane-press b { opacity: 1; transform: none; }
+.lp-trm .tr-chart.is-drawn .lane-gov > span.off,
+.lp-trm .tr-chart.is-drawn .tr-stop { opacity: 1; }
+
+/* 7. the counts, straight on the dark */
+.tr-count .two-counts {
+  width: 100%;
+  max-width: 64rem;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+  text-align: center;
+}
+.tr-count .two-counts p { font-size: 12px; letter-spacing: .06em; color: var(--quiet); }
+.tr-count .two-n { font: 800 clamp(3.5rem, 2rem + 5vw, 7rem)/.9 var(--cond); margin-bottom: 12px; }
+.tr-count .tr-body { color: var(--white); }
+
+@media (max-width: 599px) {
+  .tr-screen { padding: 88px var(--edge) 72px; }
+  .tr-year { padding: 96px 0 40px; }
+  .tr-year .lane-gov { height: 34vh; }
+  .tr-year .lane-press b { height: 12px; margin-bottom: 2px; }
+}
+
+/* ---------- the instruments below the seven screens, in the same language ----------
+   No cards or borders: each is a full-height screen with a tiny label and one enormous thing. */
+.story .front { max-width: none; margin: 0; padding: 0; }
+.story .front .panel { padding: 96px var(--edge); background: none; border: 0; border-radius: 0; }
+.story .front .panel.press { padding: 0; }
+.story .front .tr-label { margin: 0; }
+
+/* the Dark Count: the estimate as the one enormous number, the weeks edge to edge, small print last */
+.front .dark-n { margin: 0; }
+.front .dark-num { font: 800 clamp(6rem, 2rem + 12vw, 14rem)/.86 var(--cond); letter-spacing: 0; color: var(--red-hot); }
+.front .dark-line { max-width: 34rem; margin: 0; font-size: clamp(1rem, .95rem + .3vw, 1.1875rem); color: var(--ink); }
+.front .dark-strip { align-self: stretch; width: 100%; margin: 16px 0 0; }
+.front .dark-bars { height: clamp(80px, 18vh, 180px); gap: 2px; border-bottom: 1px solid var(--hair); }
+.front .dark-axis, .front .dark-key { justify-content: space-between; font-size: 11px; letter-spacing: .04em; }
+.front .dark-key { justify-content: center; margin-top: 12px; }
+
+/* press against record: Jajpur built like the Indore screen, the news on the left, the record on the right */
+.front .vs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px clamp(32px, 8vw, 120px);
+  width: 100%;
+  max-width: 60rem;
+  margin: 16px 0 0;
+  border: 0;
+}
+.front .vs-place { grid-column: 1 / -1; justify-content: center; padding: 0; }
+.front .vs-side, .front .vs-record { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0; border: 0; }
+.front .vs-big { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 0; }
+.front .vs-big .tr-huge { font-size: clamp(5rem, 2rem + 9vw, 10rem); }
+.front .vs .tr-small { max-width: 22rem; }
+.front .pc-rows { gap: 20px; }
+.front .press-list { width: 100%; max-width: 46rem; margin: 0; text-align: left; }
+.front .press-list li { border-top: 1px solid var(--hair); padding: 16px 0; font-size: 14px; }
+.front .press-list li:last-child { border-bottom: 1px solid var(--hair); }
+.front .miss-place { font: 800 clamp(1.125rem, 1rem + .6vw, 1.5rem)/1.1 var(--cond); text-transform: uppercase; }
+.front .miss-deaths { font: 800 clamp(1.125rem, 1rem + .6vw, 1.5rem)/1.1 var(--cond); text-transform: uppercase; }
+.front .miss-what, .front .miss-link { font-size: 12px; letter-spacing: .02em; }
+
+/* the look-up: one large field */
+.front .look-form { width: 100%; max-width: 36rem; margin: 8px 0 0; }
+.front .look-form input { height: 56px; background: #000; font-size: 1.125rem; }
+.front .look-go { height: 56px; }
+.front .look-said { font-size: 12px; }
+
+@media (max-width: 599px) {
+  .story .front .panel { padding: 88px var(--edge) 72px; }
+  .front .vs { grid-template-columns: minmax(0, 1fr); }
+  .front .press-list li { grid-template-columns: minmax(0, 1fr); }
+  .front .miss-deaths, .front .miss-link { grid-column: 1; grid-row: auto; justify-self: start; text-align: left; }
+}
+
+/* ---------- display pairing A (13 Dec): Instrument Serif italic for headlines and place names,
+   Anton 400 for the enormous numbers and the short capital lines beside them (site.css tokens) ---------- */
+.tr-claim {
+  max-width: 17ch;
+  font: italic 400 clamp(2.75rem, 1rem + 5.8vw, 7.5rem)/.96 var(--serif-display);
+  letter-spacing: -.012em;
+  text-transform: none;
+}
+.tr-huge, .tr-mega, .two-n, .front .dark-num, .tr-line {
+  font-family: var(--display);
+  font-weight: 400;
+}
+.tr-huge, .tr-mega, .front .dark-num { line-height: .92; }
+.tr-mega { font-size: clamp(5.5rem, 2rem + 14vw, 16rem); }
+.tr-line.tr-place, .front .vs-place {
+  font: italic 400 clamp(1.75rem, 1rem + 2.6vw, 3.25rem)/.96 var(--serif-display);
+  letter-spacing: -.012em;
+  text-transform: none;
+  color: var(--white);
+}
+.front .miss-place {
+  font: italic 400 clamp(1.25rem, 1rem + .9vw, 1.75rem)/1 var(--serif-display);
+  letter-spacing: -.012em;
+  text-transform: none;
+}
+.front .miss-deaths { font-family: var(--display); font-weight: 400; }
+
+/* the year chart: a clear strip above the bars for the note at the stop line, so no bar can reach it */
+.tr-chart { padding-top: 56px; }
+.tr-stop { top: 0; }
+.tr-stop p { top: 4px; }
+.tr-year { padding-top: 48px; }
+.tr-year .lane-gov { height: 32vh; }
+@media (max-width: 599px) { .tr-year { padding-top: 96px; } .tr-year .lane-gov { height: 30vh; } }
+
+
+/* ---- One case: the two real pieces of paper (Main Chat, 13 Dec). The news report's own headline set as a
+   newspaper clipping, and the row cut from the government's report page as printed. Newsprint: a warm grey
+   paper with grain, torn top and bottom edges, a hard shadow. The grain is an inline SVG, no image file. */
+.case-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px clamp(24px, 4vw, 64px); align-items: start; width: min(1180px, 100%); margin-top: 14px; }
+.case-side { display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 0; }
+.case-cut { display: block; width: 100%; max-width: 500px; margin-bottom: 8px; color: #16130f; text-decoration: none; filter: drop-shadow(0 16px 22px rgba(0, 0, 0, .75)); transition: transform .5s cubic-bezier(.165, .84, .44, 1); }
+.case-cut[hidden] { display: none; }
+.case-cut-news { transform: rotate(-1.4deg); }
+.case-cut-gov { transform: rotate(1deg); }
+.case-cut:hover, .case-cut:focus-visible { transform: rotate(0deg) scale(1.02); }
+.case-paper { display: block; padding: 20px 22px 24px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .42 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>"), linear-gradient(180deg, #e6dfd0, #d9d1c0); text-align: left; }
+.case-cut-news .case-paper { clip-path: polygon(0.0% 0.5%, 3.8% 0.2%, 7.7% 1.0%, 11.5% 0.1%, 15.4% 0.9%, 19.2% 0.6%, 23.1% 0.1%, 26.9% 0.8%, 30.8% 0.1%, 34.6% 0.7%, 38.5% 0.1%, 42.3% 0.1%, 46.2% 0.7%, 50.0% 1.3%, 53.8% 0.2%, 57.7% 0.4%, 61.5% 1.0%, 65.4% 1.5%, 69.2% 0.9%, 73.1% 0.6%, 76.9% 1.6%, 80.8% 0.1%, 84.6% 1.4%, 88.5% 0.5%, 92.3% 0.2%, 96.2% 0.2%, 100.0% 0.5%, 99.6% 12.5%, 99.9% 25.0%, 99.7% 37.5%, 99.7% 50.0%, 99.8% 62.5%, 99.7% 75.0%, 100.0% 87.5%, 100.0% 99.9%, 96.2% 99.7%, 92.3% 98.9%, 88.5% 99.3%, 84.6% 99.5%, 80.8% 99.1%, 76.9% 99.3%, 73.1% 99.5%, 69.2% 98.7%, 65.4% 98.9%, 61.5% 99.6%, 57.7% 99.1%, 53.8% 99.2%, 50.0% 98.6%, 46.2% 98.8%, 42.3% 99.5%, 38.5% 98.4%, 34.6% 99.8%, 30.8% 99.3%, 26.9% 98.8%, 23.1% 99.8%, 19.2% 99.2%, 15.4% 99.9%, 11.5% 98.9%, 7.7% 98.8%, 3.8% 99.1%, 0.0% 98.6%, 0.2% 87.5%, 0.3% 75.0%, 0.3% 62.5%, 0.3% 50.0%, 0.2% 37.5%, 0.4% 25.0%, 0.5% 12.5%); }
+.case-cut-gov .case-paper { padding: 16px 14px 20px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .42 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>"), linear-gradient(180deg, #ecebe6, #dddbd3); clip-path: polygon(0.0% 1.0%, 4.5% 1.5%, 9.1% 0.1%, 13.6% 1.5%, 18.2% 1.4%, 22.7% 2.2%, 27.3% 1.8%, 31.8% 0.6%, 36.4% 0.8%, 40.9% 1.5%, 45.5% 0.0%, 50.0% 1.0%, 54.5% 0.4%, 59.1% 0.3%, 63.6% 0.1%, 68.2% 1.7%, 72.7% 0.3%, 77.3% 0.5%, 81.8% 0.9%, 86.4% 1.9%, 90.9% 0.2%, 95.5% 1.0%, 100.0% 1.2%, 99.6% 12.5%, 99.6% 25.0%, 99.6% 37.5%, 99.9% 50.0%, 99.8% 62.5%, 99.8% 75.0%, 99.6% 87.5%, 100.0% 97.9%, 95.5% 99.7%, 90.9% 99.6%, 86.4% 99.5%, 81.8% 99.5%, 77.3% 98.9%, 72.7% 98.7%, 68.2% 99.4%, 63.6% 100.0%, 59.1% 99.1%, 54.5% 99.2%, 50.0% 98.8%, 45.5% 97.9%, 40.9% 98.5%, 36.4% 98.9%, 31.8% 98.6%, 27.3% 98.5%, 22.7% 99.9%, 18.2% 98.0%, 13.6% 98.3%, 9.1% 98.1%, 4.5% 98.2%, 0.0% 99.1%, 0.2% 87.5%, 0.1% 75.0%, 0.3% 62.5%, 0.0% 50.0%, 0.0% 37.5%, 0.1% 25.0%, 0.1% 12.5%); }
+.case-mast { display: block; padding: 2px 0 8px; border-bottom: 3px double #16130f; font: 400 clamp(1.05rem, .8rem + 1vw, 1.6rem)/1 var(--serif-display); letter-spacing: .1em; text-transform: uppercase; text-align: center; }
+.case-dateline { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid #16130f; font: 500 10px/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+.case-headline { display: block; margin-top: 14px; font: 400 clamp(1.7rem, 1rem + 2.3vw, 3rem)/.98 var(--serif-display); letter-spacing: -.015em; text-wrap: balance; }
+.case-slip { display: block; margin-bottom: 10px; font: 500 10px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #5b554c; }
+.case-row { position: relative; display: block; }
+.case-row img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.25); }
+.case-ring { position: absolute; left: calc(var(--zx, .5) * 100%); top: calc(var(--zy, .5) * 100%); width: 13%; aspect-ratio: 1; border: 3px solid var(--red-hot); border-radius: 50%; transform: translate(-50%, -50%) rotate(-8deg); }
+.tr-case .case-side .tr-huge { font-size: clamp(3rem, 1.4rem + 4.4vw, 6rem); }
+.tr-case .tr-cap { max-width: 30rem; letter-spacing: .02em; text-wrap: pretty; }
+@media (max-width: 760px) {
+  .case-pair { grid-template-columns: 1fr; gap: 28px; }
+  .tr-case { padding-top: 72px; padding-bottom: 72px; }
+}
+@media (prefers-reduced-motion: reduce) { .case-cut { transition: none; } }
+
+
+/* ---- After the record ends: a wall of the real headlines (Main Chat, 13 Dec). Each clipping is the headline the
+   news page gives for itself, in its own script, with the paper and the day; it links to the page. Two rows drift
+   in opposite directions and stop under the pointer. With reduced motion they stand still and scroll by hand. */
+.tr-after { gap: 16px; overflow: hidden; }
+.tr-after .tr-mega { font-size: clamp(5rem, 2rem + 11vw, 12rem); }
+.wall { align-self: stretch; display: grid; gap: 12px; margin: 6px calc(var(--edge) * -1) 2px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+.wall[hidden] { display: none; }
+.wall-row { overflow: hidden; padding: 4px 0; }
+.wall-track { display: flex; gap: 14px; width: max-content; animation: wall-drift calc(var(--n, 20) * 6s) linear infinite; }
+.wall-row:nth-child(2) .wall-track { animation-direction: reverse; }
+.wall:hover .wall-track, .wall:focus-within .wall-track { animation-play-state: paused; }
+@keyframes wall-drift { to { transform: translateX(calc(-50% - 7px)); } }
+.wall-clip { flex: none; width: 250px; padding: 10px 12px 12px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .42 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>"), linear-gradient(180deg, #e6dfd0, #d9d1c0); color: #16130f; text-align: left; text-decoration: none; }
+.wall-clip:nth-child(odd) { transform: rotate(-.6deg); }
+.wall-clip:nth-child(even) { transform: rotate(.5deg); }
+.wall-clip:hover, .wall-clip:focus-visible { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .42 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>"), linear-gradient(180deg, #f1ebdd, #e6dfd0); }
+.wall-paper { display: block; padding-bottom: 5px; border-bottom: 1px solid #16130f; overflow: hidden; font: 500 9px/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; }
+.wall-head { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; margin-top: 7px; font: 400 17px/1.14 var(--serif-display); }
+.wall-head:not(:lang(en)) { font-family: var(--sans); font-size: 15px; line-height: 1.3; }
+@media (max-width: 760px) { .wall-clip { width: 210px; } }
+@media (prefers-reduced-motion: reduce) { .wall-track { animation: none; } .wall-row { overflow-x: auto; } }
+
+
+/* ---------- Better UI, 14:40: no widgets. The story's case file and case files become paper ----------
+   The same newsprint as the Indore screen: grain, a hard shadow, a slight tilt, dark ink. Redefining the
+   text colours inside the paper turns every rule inside it to ink; red stays red (late, the stamp). */
+.story .case-card, .story .case {
+  --white: #16130f;
+  --ink: #3a332c;
+  --quiet: #6b6259;
+  --hair: rgba(22, 19, 15, .2);
+  --dim: #8a8177;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .42 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>"), linear-gradient(180deg, #e6dfd0, #d9d1c0);
+  border: 0;
+  border-radius: 0;
+  box-shadow: 0 18px 28px rgba(0, 0, 0, .75), 0 2px 0 rgba(0, 0, 0, .35);
+  color: #16130f;
+}
+.story .case-card { transform: rotate(-1.2deg); }
+.story .case:nth-child(odd) { transform: rotate(-.8deg); }
+.story .case:nth-child(even) { transform: rotate(.7deg); }
+.story .case a, .story .case-card a { color: #16130f; text-decoration-color: rgba(22, 19, 15, .45); }
+/* the slip line: the official code typed across the top, as on a file's tab */
+.story .case .ref, .story .card-head .ref {
+  display: inline-block;
+  padding: 4px 8px;
+  background: rgba(22, 19, 15, .08);
+  border-left: 3px solid var(--red-hot);
+  font-family: var(--mono);
+  letter-spacing: .02em;
+}
+.story .case-grid { gap: 32px 28px; }
+@media (prefers-reduced-motion: no-preference) {
+  .story .case { transition: transform .5s cubic-bezier(.165, .84, .44, 1); }
+  @media (hover: hover) { .story .case:hover { transform: rotate(0deg) scale(1.02); } }
+}
+/* the two counts under LAG PHASE: no boxes, just the figures on the dark */
+.story .stats { border: 0; gap: 16px 64px; }
+.story .stat + .stat { border: 0; }
+
+/* ---------- the LAG PHASE title: a label saying what starts here, and the archive behind it ----------
+   One tile per weekly report read (904), filed in rows, lit from behind in the dull red; the cracked
+   lettering stands in front. Code only: no photograph, no game or film artwork. */
+.story .title { position: relative; isolation: isolate; overflow: hidden; }
+.story .title::before {
+  content: '';
+  position: absolute;
+  inset: 10% 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 60% 45% at 50% 50%, rgba(193, 39, 45, .34), rgba(143, 29, 29, .12) 45%, transparent 75%);
+}
+.title-wall {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12px, 1fr));
+  grid-auto-rows: 16px;
+  gap: 4px;
+  align-content: center;
+  padding: 24px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 20%, transparent 80%);
+  mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 20%, transparent 80%);
+}
+.title-wall i { display: block; background: #1d1716; box-shadow: inset 0 1px 0 rgba(236, 230, 220, .06); }
+.title-wall i:nth-child(7n + 3) { background: #241b1a; }
+.title-wall i:nth-child(11n + 5) { background: #2c1a1a; }
+.title-kicker {
+  margin: 0 0 clamp(24px, 4vh, 40px);
+  font: 400 12px/1.5 var(--sans);
+  letter-spacing: .08em;
+  color: var(--ink);
+  text-align: center;
+}
+
+/* ---------- the year chart, clearer (14:40): each kind of square plainly different, labelled lanes ----------
+   Government bars in a dull stone grey; the news squares each with a hard black edge so they read as
+   separate squares: in both records = light grey, not in the record = red, too recent = dashed outline,
+   after the record ends = off-white. Red stays for one thing only. Ids and structure unchanged for the motion. */
+.tr-year .lane-gov i { background: #5e5752; }
+.tr-year .lane-press b { box-shadow: inset 0 0 0 1px #000; border-radius: 2px; }
+.tr-year .lane-press b.both { background: #8a837c; }
+.tr-year .lane-press b.missing { background: var(--red-hot); box-shadow: inset 0 0 0 1px #000, 0 0 0 1px rgba(193, 39, 45, .5); }
+.tr-year .lane-press b.open { background: none; box-shadow: none; outline: 1.5px dashed #b9b2aa; outline-offset: -2px; }
+.tr-year .lane-press b.after { background: var(--white); }
+.lane-tag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 0 0 8px;
+  font: 500 13px/1.4 var(--sans);
+  letter-spacing: .04em;
+  color: var(--white);
+  text-align: left;
+}
+.lane-tag span { font-weight: 400; color: var(--quiet); }
+.lane-tag-press { margin: 10px 0 0; }
+.tr-year .two-key { gap: 10px 28px; max-width: 64rem; margin-top: 8px; font-size: 13px; letter-spacing: .02em; color: var(--ink); }
+.tr-year .two-key b, .tr-year .two-key i { width: 16px; height: 16px; margin-right: 10px; vertical-align: -3px; border-radius: 2px; }
+.tr-year .two-key i.k-gov { background: #5e5752; }
+.tr-year .two-key b.both { background: #8a837c; }
+.tr-year .two-key b.missing { background: var(--red-hot); }
+.tr-year .two-key b.open { background: none; box-shadow: none; outline: 1.5px dashed #b9b2aa; outline-offset: -2px; }
+.tr-year .two-key b.after { background: var(--white); }
+@media (max-width: 599px) {
+  .lane-tag span { display: none; }
+  .tr-year .two-key { font-size: 12px; gap: 8px 16px; justify-content: flex-start; }
+}
+.tr-year .lane-gov { height: 27vh; }
+.tr-year .lane-press b { height: clamp(9px, 1.8vh, 18px); }
+@media (max-width: 599px) { .tr-year .lane-gov { height: 26vh; } .tr-year .lane-press b { height: 11px; } }
+
+/* ---------- the photograph behind the LAG PHASE title (his poster references: red cracked lettering on a
+   rich, textured picture). His pick: three wall telephones (Pavan Trikutam, 2014, CC0), in black and
+   white. Kept sharp at its own size; darkened by a gradient laid over it, not by blurring. The 904 report
+   tiles sit over it as glass panes. Animations may move .title-photo: transform and opacity are left free. */
+.title-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(ellipse 85% 75% at 50% 55%, rgba(0, 0, 0, .05), rgba(0, 0, 0, .85) 90%),
+    linear-gradient(rgba(0, 0, 0, .3), rgba(0, 0, 0, .3)),
+    url('../img/photos/wall-telephones.jpg') center 12% / cover no-repeat;
+  filter: grayscale(1) contrast(1.15);
+}
+.title-wall i { background: rgba(10, 8, 8, .18); box-shadow: inset 0 0 0 1px rgba(236, 230, 220, .08); }
+.title-wall i:nth-child(7n + 3) { background: rgba(20, 14, 13, .28); }
+.title-wall i:nth-child(11n + 5) { background: rgba(60, 14, 16, .3); }
+.title-photo-cap {
+  position: absolute;
+  left: var(--edge);
+  right: var(--edge);
+  bottom: 16px;
+  margin: 0;
+  font: 400 11px/1.5 var(--sans);
+  letter-spacing: .03em;
+  color: var(--quiet);
+  text-align: center;
+}
+
+/* ---------- What to fix: the closing screen of Two records ---------- */
+.tr-fix-line { max-width: 18ch; }
+.tr-triple { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px clamp(40px, 8vw, 120px); }
+.tr-triple p { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0; max-width: 14rem; }
+.tr-triple .tr-huge { font-size: clamp(4rem, 2rem + 7vw, 9rem); }
+
+/* ---------- "Where they start" (13 Dec, 16:00): three large photographs on pinned paper, each a way an
+   outbreak of 2026 began, with its count from two_records.json (js/front.js). Off-white frames, a little
+   tilted, a red drop on each (his reference 4). The tilt uses the individual "rotate" property only;
+   transform, translate, scale and opacity stay free for the Animations chat (story-motion), keyed on
+   .frames and .frame (with --i). Red on the paper means only "not in the government's record". */
+.starts-claim { max-width: 24ch; font-size: clamp(2.25rem, 1rem + 3.4vw, 4.5rem); }
+.frames {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(32px, 3.4vw, 64px);
+  width: 100%;
+  max-width: 100rem;
+  margin: 16px 0 8px;
+}
+.frame {
+  /* the paper: dark ink on off-white */
+  --white: #17130f;
+  --ink: #2e2822;
+  --quiet: #5c544b;
+  position: relative;
+  margin: 0;
+  padding: 14px 14px 16px;
+  background: #ece6dc;
+  box-shadow: 0 18px 30px rgba(0, 0, 0, .7), 0 2px 0 rgba(0, 0, 0, .4);
+  text-align: left;
+  color: var(--ink);
+}
+.frame:nth-child(3n + 1) { rotate: -1.4deg; }
+.frame:nth-child(3n + 2) { rotate: 1deg; margin-top: 40px; }
+.frame:nth-child(3n + 3) { rotate: -.6deg; }
+.frame a { display: block; }
+.frame img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; filter: grayscale(1) contrast(1.08); }
+.start-body { display: flex; flex-direction: column; gap: 8px; padding: 20px 6px 0; }
+.start-n { display: flex; align-items: baseline; gap: 12px; margin: 0; }
+.start-n .tr-huge { font-size: clamp(4.5rem, 2.4rem + 4.4vw, 8rem); line-height: .86; color: var(--white); }
+.start-unit { font: 400 13px/1 var(--mono); letter-spacing: .02em; color: var(--quiet); }
+.start-title { margin: 4px 0 0; font: italic 400 clamp(2rem, 1.4rem + 1.2vw, 2.75rem)/1 var(--serif-display); color: var(--white); }
+.start-line { margin: 0; max-width: 32rem; font: 400 16px/1.5 var(--sans); color: var(--ink); text-wrap: pretty; }
+.start-ill { margin: 4px 0 0; font: 400 12px/1.6 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; text-wrap: pretty; }
+.start-gap { color: var(--red); }
+.frame figcaption { margin: 16px 6px 0; padding-top: 12px; border-top: 1px solid rgba(23, 19, 15, .16); font: 400 11px/1.45 var(--sans); color: var(--quiet); }
+/* the red drop at the top edge, where a pin would go */
+.frame::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 14px;
+  height: 18px;
+  margin-left: -7px;
+  background: var(--red-hot);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, .5);
+}
+.starts-note { margin: 16px 0 0; max-width: 44rem; font: 400 16px/1.6 var(--sans); color: var(--ink); text-wrap: pretty; }
+@media (max-width: 1099px) {
+  .frames { grid-template-columns: minmax(0, 1fr); max-width: 34rem; gap: 64px; }
+  .frame:nth-child(3n + 2) { margin-top: 0; }
+}
+@media (max-width: 559px) {
+  .frames { gap: 48px; }
+  .frame { padding: 10px 10px 14px; }
+  .start-line { font-size: 15px; }
+  .starts-note { font-size: 15px; }
+}
+.ic[data-ic="view-eye-1"] { --ic: url('../icons/view-eye-1.svg'); }
+
+/* ---------- the LAG PHASE screen fills the window (13 Dec, 20:05): when a scroll comes to rest near it,
+   the page settles onto it, so no black strip shows above or below. Proximity only, and only this
+   screen is a snap point, so the rest of the page scrolls freely. ---------- */
+html:has(#title.title) { scroll-snap-type: y proximity; }
+#title.title { scroll-snap-align: start; }

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What to fix | Lag Phase</title>
+<link rel="canonical" href="https://lag-phase.onrender.com/fix.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lag Phase">
+<meta property="og:title" content="What to fix | Lag Phase">
+<meta property="og:description" content="The audit as a list each State can act on: outbreaks to add to the public weekly record, death counts to check, and outbreaks reported since the record ends.">
+<meta property="og:url" content="https://lag-phase.onrender.com/fix.html">
+<meta property="og:image" content="https://lag-phase.onrender.com/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="The audit as a list each State can act on: outbreaks to add to the public weekly record, death counts to check, and outbreaks reported since the record ends.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/site.css?v=200000">
+<style>
+/* What to fix (Main Chat). Every number and every row is read from data/fix_list.json, made by tools/fix_list.py. */
+body.fix-page { background: #000; color: var(--ink, #cfc8bd); }
+.fix-page main { display: block; }
+.fx-scr { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 96px var(--edge, 24px) 64px; text-align: center; }
+.fx-label { margin: 0; font: 500 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--quiet, #8a837d); display: flex; align-items: center; gap: 10px; }
+.fx-label .ic { width: 26px; height: 26px; background: var(--red-hot, #c1272d); -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
+.fx-claim { margin: 0; max-width: 16ch; font: italic 400 clamp(2.9rem, 1.1rem + 5.6vw, 7rem)/.96 var(--serif-display); letter-spacing: -.012em; color: var(--white, #ece6dc); text-wrap: balance; }
+.fx-say { margin: 0; max-width: 40rem; font: 400 clamp(1rem, .9rem + .4vw, 1.25rem)/1.5 var(--sans); color: var(--ink, #cfc8bd); text-wrap: pretty; }
+.fx-nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px clamp(16px, 3vw, 44px); width: min(1100px, 100%); margin-top: 8px; }
+.fx-num b { display: block; font: 400 clamp(3.6rem, 1.6rem + 6.4vw, 8rem)/.92 var(--display); color: var(--white, #ece6dc); font-variant-numeric: tabular-nums; }
+.fx-num.red b { color: var(--red-hot, #c1272d); }
+.fx-num span { display: block; margin-top: 8px; font: 400 12px/1.4 var(--sans); letter-spacing: .06em; color: var(--quiet, #8a837d); }
+.fx-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin: 6px 0 0; font: 400 12px/1.6 var(--sans); letter-spacing: .06em; }
+.fx-links a, .fx-links button { color: var(--white, #ece6dc); background: none; border: 0; border-bottom: 1px solid currentColor; padding: 0 0 2px; font: inherit; letter-spacing: inherit; cursor: pointer; text-decoration: none; }
+
+.fx-desk { padding: 40px var(--edge, 24px) 120px; display: grid; gap: 28px; justify-items: center; }
+.fx-pick { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; max-width: 1100px; }
+.fx-pick button { font: 500 12px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--quiet, #8a837d); background: none; border: 1px solid #2c2926; padding: 10px 12px; cursor: pointer; transition: color .3s, border-color .3s; }
+.fx-pick button b { font-weight: 500; color: var(--white, #ece6dc); margin-left: 6px; }
+.fx-pick button:hover, .fx-pick button:focus-visible { color: var(--white, #ece6dc); border-color: #6b645c; }
+.fx-pick button[aria-pressed="true"] { color: #000; background: var(--white, #ece6dc); border-color: var(--white, #ece6dc); }
+.fx-pick button[aria-pressed="true"] b { color: #000; }
+
+/* the sheet: one State's list as a notice on paper, ready to print or copy */
+.fx-cut { width: min(900px, 100%); filter: drop-shadow(0 22px 30px rgba(0, 0, 0, .8)); }
+.fx-sheet { background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .38 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>"), linear-gradient(180deg, #e9e3d5, #dcd5c5); color: #16130f; padding: clamp(22px, 4vw, 48px); text-align: left; }
+.fx-top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 3px double #16130f; padding-bottom: 10px; font: 500 10px/1.3 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+.fx-sheet h2 { margin: 18px 0 6px; font: italic 400 clamp(2rem, 1.2rem + 3vw, 3.6rem)/.98 var(--serif-display); letter-spacing: -.012em; }
+.fx-sheet .fx-sum { margin: 0 0 6px; font: 400 15px/1.5 var(--sans); max-width: 46rem; }
+.fx-sheet h3 { margin: 26px 0 0; padding: 8px 0; border-top: 1px solid #16130f; border-bottom: 1px solid #16130f; font: 400 clamp(1.1rem, 1rem + .6vw, 1.5rem)/1 var(--display); letter-spacing: .02em; text-transform: uppercase; display: flex; justify-content: space-between; gap: 12px; }
+.fx-sheet h3.red { color: #a31d22; }
+.fx-item { display: grid; grid-template-columns: 5.5rem 1fr; gap: 4px 16px; padding: 14px 0; border-bottom: 1px solid rgba(22, 19, 15, .25); }
+.fx-item .d { font: 500 11px/1.5 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: #4d473f; }
+.fx-item .w { font: italic 400 clamp(1.3rem, 1.1rem + .7vw, 1.75rem)/1.05 var(--serif-display); }
+.fx-item .t { grid-column: 2; margin: 0; font: 400 14px/1.5 var(--sans); }
+.fx-item .t b { font-weight: 600; }
+.fx-item .l { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px 18px; font: 500 11px/1.6 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+.fx-item .l a { color: #16130f; }
+.fx-item .l .id { font-family: var(--mono); letter-spacing: .02em; color: #4d473f; }
+.fx-foot { margin: 22px 0 0; font: 400 12px/1.55 var(--sans); color: #4d473f; }
+.fx-none { margin: 14px 0 0; font: 400 14px/1.5 var(--sans); color: #4d473f; }
+
+@media (max-width: 719px) {
+  .fx-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fx-item { grid-template-columns: 1fr; }
+  .fx-item .t, .fx-item .l { grid-column: 1; }
+}
+@media print {
+  body.fix-page { background: #fff; }
+  .site-head, .fx-scr, .fx-pick, .fx-links, footer { display: none !important; }
+  .fx-desk { padding: 0; }
+  .fx-cut { filter: none; width: 100%; }
+  .fx-sheet { background: #fff; padding: 0; }
+  .fx-item { break-inside: avoid; }
+}
+</style>
+</head>
+<body class="fix-page">
+<header class="site-head">
+  <a class="brand" href="index.html">Lag Phase</a>
+  <nav aria-label="Pages">
+    <a class="nav-play" href="check.html">Play: check a story</a>
+    <a href="two-records.html">Two records</a>
+    <a href="fix.html" aria-current="page">What to fix</a>
+    <a href="index.html">The story</a>
+    <a href="map.html">The map</a>
+    <a href="table.html">The table</a>
+    <a href="method.html">How we read it</a>
+    <a href="data/lag-phase-outbreaks.csv" download>Download the data</a>
+  </nav>
+</header>
+<main>
+  <section class="fx-scr">
+    <p class="fx-label"><span class="ic" style="--ic: url('icons/notes-paper.svg')" aria-hidden="true"></span>What to fix</p>
+    <h1 class="fx-claim">The audit, as a list each State can act on.</h1>
+    <p class="fx-say" id="fx-say">…</p>
+    <div class="fx-nums">
+      <div class="fx-num red"><b id="n-add">…</b><span>outbreaks in the news to check and add to the public record</span></div>
+      <div class="fx-num"><b id="n-deaths">…</b><span>rows where the news reported more deaths than the row prints</span></div>
+      <div class="fx-num"><b id="n-name">…</b><span>outbreaks the record lists as another disease</span></div>
+      <div class="fx-num"><b id="n-since">…</b><span id="n-since-label">outbreaks reported since the public record ends</span></div>
+    </div>
+    <p class="fx-links"><a href="#sheet">Pick a State</a><a href="data/lag-phase-fix-list.csv" download>Download the whole list</a><a href="method.html#two-records">How it was checked</a></p>
+  </section>
+
+  <section class="fx-desk" id="sheet">
+    <div class="fx-pick" id="fx-pick" role="group" aria-label="Pick a State"></div>
+    <div class="fx-cut"><article class="fx-sheet" id="fx-sheet" aria-live="polite"></article></div>
+    <p class="fx-links"><button type="button" id="fx-print">Print this sheet</button><button type="button" id="fx-copy">Copy it as text</button></p>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const num = x => Number(x).toLocaleString('en-IN');
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = s => { const d = new Date(s + 'T00:00:00Z'); return d.getUTCDate() + ' ' + MON[d.getUTCMonth()]; };
+const longDay = s => { const d = new Date(s + 'T00:00:00Z'); return d.getUTCDate() + ' ' + MONTH[d.getUTCMonth()] + ' ' + d.getUTCFullYear(); };
+const people = (n, one, many) => num(n) + ' ' + (n === 1 ? one : many);
+const safe = u => /^https?:\/\//.test(String(u || '')) ? u : null;
+const HEAD = { add: 'In the news, not in the public weekly record', deaths: 'Death counts to check', name: 'Listed as another disease', since: 'Reported since the public record ends' };
+
+fetch('data/fix_list.json').then(r => r.json()).then(f => {
+  const c = f.counts;
+  $('n-add').textContent = num(c.add); $('n-deaths').textContent = num(c.deaths); $('n-name').textContent = num(c.name); $('n-since').textContent = num(c.since);
+  $('n-since-label').textContent = 'outbreaks reported since the public record ends on ' + longDay(f.record_ends);
+  $('fx-say').textContent = 'Lag Phase holds the news against the government\'s weekly record. This page turns what it found into work: ' + num(f.items_in_all) + ' items in ' + num(f.states.length) + ' States, each with the news page and the government page to check it against.';
+
+  const say = x => {
+    const bits = [];
+    if (x.illness_in_the_news) bits.push(x.illness_in_the_news + '.');
+    const news = [x.ill_in_the_news ? people(x.ill_in_the_news, 'person ill', 'people ill') : null, x.deaths_in_the_news ? people(x.deaths_in_the_news, 'death', 'deaths') : null].filter(Boolean).join(', ');
+    if (news) bits.push('The news: ' + news + (x.deaths_confirmed_by_officials != null && x.deaths_in_the_news ? ' (' + num(x.deaths_confirmed_by_officials) + ' confirmed by officials)' : '') + '.');
+    if (x.government_row) bits.push('The government row: ' + (x.row_lists_it_as || 'listed') + ', ' + people(x.cases_in_the_row || 0, 'case', 'cases') + ', ' + people(x.deaths_in_the_row || 0, 'death', 'deaths') + '.');
+    return bits.join(' ');
+  };
+  const draw = state => {
+    const sheet = $('fx-sheet'), mine = f.items.filter(x => !state || x.state === state);
+    sheet.textContent = '';
+    const top = el('div', 'fx-top'); top.append(el('span', null, 'Lag Phase · the two records of ' + f.record_ends.slice(0, 4)), el('span', null, 'Made ' + longDay(f.made_on)));
+    sheet.append(top, el('h2', null, state ? 'To the State surveillance unit, ' + state : 'Every State'));
+    const k = kind => mine.filter(x => x.kind === kind).length;
+    sheet.append(el('p', 'fx-sum', people(mine.length, 'item', 'items') + ': ' + num(k('add')) + ' to check and add, ' + num(k('deaths')) + ' death ' + (k('deaths') === 1 ? 'count' : 'counts') + ' to check, ' + num(k('name')) + ' listed as another disease, ' + num(k('since')) + ' reported since the public record ends.'));
+    ['add', 'deaths', 'name', 'since'].forEach(kind => {
+      const rows = mine.filter(x => x.kind === kind);
+      if (!rows.length) return;
+      const h = el('h3', kind === 'add' ? 'red' : null); h.append(el('span', null, HEAD[kind]), el('span', null, num(rows.length)));
+      sheet.append(h);
+      rows.forEach(x => {
+        const it = el('div', 'fx-item');
+        it.append(el('span', 'd', day(x.first_news_report)), el('span', 'w', x.district + (state ? '' : ', ' + x.state)));
+        it.append(el('p', 't', (x.place ? x.place + '. ' : '') + say(x)));
+        const l = el('div', 'l');
+        if (safe(x.news_report)) { const a = el('a', null, 'The news report'); a.href = x.news_report; a.target = '_blank'; a.rel = 'noopener'; l.append(a); }
+        if (safe(x.government_page)) { const g = el('a', null, 'The government page'); g.href = x.government_page; g.target = '_blank'; g.rel = 'noopener'; l.append(g); }
+        if (x.government_row) l.append(el('span', 'id', x.government_row));
+        it.append(l); sheet.append(it);
+      });
+    });
+    if (!mine.length) sheet.append(el('p', 'fx-none', 'Nothing on the list for this State.'));
+    sheet.append(el('p', 'fx-foot', 'How to read this. "Not in the public weekly record" means the weekly outbreak reports the programme publishes; a State\'s own files may hold the outbreak. A press count can be wrong, so each item is something to check, not a finding. The press record is what six AI readers found in the news, not every story printed.'));
+    document.querySelectorAll('#fx-pick button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.state || '') === (state || ''))));
+    history.replaceState(null, '', state ? '#' + encodeURIComponent(state) : '#sheet');
+  };
+  const pick = $('fx-pick');
+  const all = el('button', null, 'All States'); all.type = 'button'; all.dataset.state = ''; all.append(el('b', null, num(f.items_in_all))); pick.append(all);
+  f.states.forEach(s => { const b = el('button', null, s.state); b.type = 'button'; b.dataset.state = s.state; b.append(el('b', null, num(s.items))); pick.append(b); });
+  pick.addEventListener('click', e => { const b = e.target.closest('button'); if (b) draw(b.dataset.state || null); });
+  const asked = decodeURIComponent(location.hash.slice(1));
+  draw(f.states.some(s => s.state === asked) ? asked : f.states[0].state);
+  $('fx-print').addEventListener('click', () => window.print());
+  $('fx-copy').addEventListener('click', e => {
+    const text = $('fx-sheet').innerText;
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => { e.target.textContent = 'Copied'; }, () => { e.target.textContent = 'Select the sheet and copy'; });
+    setTimeout(() => { e.target.textContent = 'Copy it as text'; }, 2500);
+  });
+}).catch(() => { $('fx-say').textContent = 'The list could not be loaded.'; });
+</script>
+</body>
+</html>

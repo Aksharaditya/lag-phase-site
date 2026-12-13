@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The table | Lag Phase</title>
+<meta name="description" content="India's outbreaks of 2026 in two records: the government's weekly reports and the news.">
+<link rel="canonical" href="https://lag-phase.onrender.com/table.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lag Phase">
+<meta property="og:title" content="The table | Lag Phase">
+<meta property="og:description" content="India's outbreaks of 2026 in two records: the government's weekly reports and the news.">
+<meta property="og:url" content="https://lag-phase.onrender.com/table.html">
+<meta property="og:image" content="https://lag-phase.onrender.com/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0808">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0808'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23c1272d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/site.css?v=200000">
+<script src="js/site.js?v=152000" defer></script>
+<script src="js/table.js?v=152000" defer></script>
+</head>
+<body class="lp-black">
+
+<header class="site-head">
+  <a class="brand" href="index.html">Lag Phase</a>
+  <nav aria-label="Pages">
+    <a class="nav-play" href="check.html">Play: check a story</a>
+    <a href="two-records.html">Two records</a>
+    <a href="fix.html">What to fix</a>
+    <a href="ask.html">Ask</a>
+    <a href="index.html">The story</a>
+    <a href="map.html">The map</a>
+    <a href="table.html" aria-current="page">The table</a>
+    <a href="method.html">How we read it</a>
+    <a href="data/lag-phase-outbreaks.csv" download>Download the data</a>
+  </nav>
+</header>
+
+<main class="page">
+  <p class="lp-label"><span class="ic" data-ic="archive-drawer-1" aria-hidden="true"></span>The table</p>
+  <h1 class="lp-claim">The league table</h1>
+  <p class="lede">Ranked by the share of outbreaks that took more than 7 days. Click a row to open its case files.</p>
+
+  <div class="tabs" role="tablist" aria-label="Group the outbreaks by">
+    <button type="button" role="tab" id="tab-states" data-tab-btn="states" aria-selected="true" aria-controls="league">States</button>
+    <button type="button" role="tab" id="tab-districts" data-tab-btn="districts" aria-selected="false" aria-controls="league" tabindex="-1">Districts</button>
+    <button type="button" role="tab" id="tab-diseases" data-tab-btn="diseases" aria-selected="false" aria-controls="league" tabindex="-1">Diseases</button>
+  </div>
+
+  <div class="tools">
+    <label class="search"><span>Find</span><input type="search" id="q" placeholder="Type a name" autocomplete="off" spellcheck="false"></label>
+    <span class="shown"><span id="shown-n">…</span> of <span id="shown-total">…</span> shown</span>
+  </div>
+  <p class="note" id="rank-note" hidden>
+    <span data-rank-for="states" hidden>Only states with at least <span data-rank-min>…</span> outbreaks on record are ranked here.</span>
+    <span data-rank-for="districts" hidden>Only districts with at least <span data-rank-min>…</span> outbreaks on record are ranked here. Any district can be looked up in <a href="app.html">the tool</a>.</span>
+  </p>
+
+  <div class="league" id="league-wrap" data-tab="states">
+    <div class="table-box" id="league" role="tabpanel" aria-labelledby="tab-states">
+      <table class="data" id="league-table">
+        <thead>
+          <tr>
+            <th scope="col" data-key="name" data-type="name"><button type="button"><span data-tab-label="states">State</span><span data-tab-label="districts">District</span><span data-tab-label="diseases">Disease</span></button></th>
+            <th scope="col" data-key="state" data-type="text" data-tabs="districts" class="only-districts"><button type="button">State</button></th>
+            <th scope="col" data-key="outbreaks" data-type="int" class="num"><button type="button">Outbreaks</button></th>
+            <th scope="col" data-key="late_share_pct" data-type="pct" class="num"><button type="button">Listed as reported late</button></th>
+            <th scope="col" data-key="on_time_median_days" data-type="days" class="num"><button type="button">Typical delay when on time</button></th>
+            <th scope="col" data-key="on_time_same_day_pct" data-type="pct" class="num"><button type="button">Same-day share</button></th>
+            <th scope="col" data-key="late_median_at_least_days" data-type="days" class="num"><button type="button">Typical delay when late</button></th>
+            <th scope="col" data-key="over_7_days_at_least_pct" data-type="pct" class="num"><button type="button">Over 7 days</button></th>
+            <th scope="col" data-key="deaths" data-type="int" class="num"><button type="button">Deaths</button></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <aside class="files" id="files" hidden aria-labelledby="files-title">
+      <div class="files-top">
+        <div>
+          <p class="kicker">Case files</p>
+          <h2 id="files-title"></h2>
+        </div>
+        <button type="button" class="btn" id="files-close">Close</button>
+      </div>
+      <p class="sub"><span id="files-n">…</span> outbreaks, longest delay first. A reference that is a report file and page opens that page of the government report.</p>
+      <p class="key">
+        <span><span class="dot"></span>Reported on time: delay measured</span>
+        <span><span class="dot late"></span>Listed as reported late: delay is at least this long</span>
+      </p>
+      <p class="sub" id="files-wait" hidden>Opening the case files…</p>
+      <div class="scroll">
+        <table class="data cases" id="files-table" data-mode="states">
+          <thead>
+            <tr>
+              <th scope="col">Reference</th>
+              <th scope="col" class="c-place">Place</th>
+              <th scope="col" class="c-disease">Disease</th>
+              <th scope="col">Began</th>
+              <th scope="col" class="num">Delay</th>
+              <th scope="col" class="num">Cases</th>
+              <th scope="col" class="num">Deaths</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="more-row"><button type="button" class="btn" id="files-all" hidden>Show all <span id="files-total"></span></button></p>
+    </aside>
+  </div>
+
+  <p class="note">Figures marked “at least” come from outbreaks listed as reported late. Their reports print no reporting date, so the real delay is that long or longer. <a href="method.html">How we read it</a>.</p>
+</main>
+
+<footer class="site-foot">
+  <nav aria-label="Site">
+    <a class="nav-play" href="check.html">Play: check a story</a>
+    <a href="two-records.html">Two records</a>
+    <a href="fix.html">What to fix</a>
+    <a href="ask.html">Ask</a>
+    <a href="index.html">The story</a>
+    <a href="map.html">The map</a>
+    <a href="table.html">The table</a>
+    <a href="method.html">How we read it</a>
+    <a href="data/lag-phase-outbreaks.csv" download>Download the data</a>
+    <a href="https://idsp.mohfw.gov.in/index4.php?lang=1&amp;level=0&amp;linkid=406&amp;lid=3689">Source: IDSP weekly outbreak reports, Government of India</a>
+    <a href="https://github.com/Aksharaditya/lag-phase">Code and data</a>
+    <a href="https://www.streamlinehq.com">Icons: Freehand by Streamline, CC BY 4.0</a>
+  </nav>
+</footer>
+
+<p class="load-error" id="load-error" hidden>The numbers did not load. This page reads them from <code>data/</code>, so open it through a web server, not as a file.</p>
+
+</body>
+</html>

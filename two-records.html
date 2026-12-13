@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two records | Lag Phase</title>
+<meta name="description" content="India's outbreaks of 2026 in two records: the government's weekly reports and the news.">
+<link rel="canonical" href="https://lag-phase.onrender.com/two-records.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lag Phase">
+<meta property="og:title" content="Two records | Lag Phase">
+<meta property="og:description" content="India's outbreaks of 2026 in two records: the government's weekly reports and the news.">
+<meta property="og:url" content="https://lag-phase.onrender.com/two-records.html">
+<meta property="og:image" content="https://lag-phase.onrender.com/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/InstrumentSerif-Italic.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=200000">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0808'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23c1272d'/%3E%3C/svg%3E">
+<style>
+/* Main Chat's page: the ledger of both records. Same language as the front page's Two records screens:
+   true black, no boxes, a tiny label and one enormous thing, red only for what the record lacks.
+   Every number and sentence is read from data/two_records.json. */
+@font-face { font-family: 'Anton'; src: url('fonts/Anton-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }   /* SIL OFL, fonts/Anton-OFL.txt */
+@font-face { font-family: 'Instrument Serif'; src: url('fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }   /* SIL OFL, fonts/InstrumentSerif-OFL.txt */
+@font-face { font-family: 'Instrument Serif'; src: url('fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face {
+  font-family: 'Fira Sans Extra Condensed';
+  src: url('fonts/FiraSansCompressed-ExtraBold.woff2') format('woff2');   /* SIL OFL, fonts/Fira-OFL.txt */
+  font-weight: 800; font-style: normal; font-display: swap;
+}
+html:has(body.two-page), body.two-page { background: #000; }
+.two-page {
+  --cond: 'Fira Sans Extra Condensed', 'Fira Sans Condensed', 'Arial Narrow', sans-serif;
+  --display: 'Anton', 'Fira Sans Extra Condensed', Impact, 'Arial Narrow', sans-serif; --serif-display: 'Instrument Serif', Baskerville, 'Libre Baskerville', Georgia, serif;
+  --ease: cubic-bezier(.165, .84, .44, 1);
+  --edge: clamp(16px, 4vw, 56px);
+  --quiet: #8a837d;
+}
+.two-page .site-head { position: absolute; inset: 0 0 auto 0; z-index: 3; border-bottom: 0; padding: 16px var(--edge); font-size: 12px; letter-spacing: .04em; background: none; }
+.two-page .site-head nav { gap: 4px 16px; }
+.two-page a { color: var(--white); }
+
+.scr { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+       min-height: 100vh; min-height: 100svh; padding: 96px var(--edge); text-align: center; }
+.scr.flow { min-height: 0; padding-top: 72px; padding-bottom: 72px; }
+.tw-label { display: inline-flex; align-items: center; gap: 12px; margin: 0; font: 400 12px/1.4 var(--sans); letter-spacing: .08em; color: var(--quiet); }
+.ic { flex: none; width: 28px; height: 28px; background: var(--red-hot); -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
+.claim { margin: 0; max-width: 16ch; font: italic 400 clamp(3.1rem, 1.1rem + 6.2vw, 8rem)/.96 var(--serif-display); letter-spacing: -.012em; color: var(--white); text-wrap: balance; }
+.body { margin: 0; max-width: 36rem; font: 400 clamp(1rem, .95rem + .3vw, 1.1875rem)/1.55 var(--sans); color: var(--ink); text-wrap: pretty; }
+.small { margin: 0; max-width: 40rem; font: 400 12px/1.65 var(--sans); letter-spacing: .02em; color: var(--quiet); text-wrap: pretty; }
+.mega { display: block; margin: 0; font: 400 clamp(7rem, 3rem + 17vw, 19rem)/.92 var(--display); color: var(--white); font-variant-numeric: tabular-nums; }
+.red { color: var(--red-hot); }
+.cue { position: absolute; bottom: 32px; left: 50%; translate: -50% 0; padding: 12px 16px; font: 400 12px/1.4 var(--sans); letter-spacing: .08em; color: var(--quiet); text-decoration: none; }
+.cue::after { content: '\2193'; margin-left: 8px; }
+
+/* the question box: the one thing to play with */
+.ask { display: flex; align-items: center; gap: 12px; width: min(34rem, 100%); border-bottom: 1px solid var(--quiet); padding: 0 4px 8px; transition: border-color .5s var(--ease); }
+.ask:focus-within { border-bottom-color: var(--red-hot); }
+.ask input { flex: 1; min-width: 0; min-height: 48px; background: none; border: 0; outline: 0; color: var(--white); font: italic 400 clamp(1.75rem, 1.1rem + 2.4vw, 2.9rem)/1.1 var(--serif-display); }
+.ask input::placeholder { color: #5a534f; }
+
+/* the year, edge to edge */
+.year { padding: 72px 0 48px; gap: 20px; }
+.chart { position: relative; width: 100%; padding: 0 var(--edge); }
+.lane { display: flex; gap: 2px; }
+.lane > span { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.gov { height: 34vh; align-items: stretch; }
+.gov > span { justify-content: flex-end; }
+.gov i { display: block; background: var(--ink); border-radius: 2px 2px 0 0; }
+.gov > span.off { background: repeating-linear-gradient(135deg, transparent 0 5px, rgba(193, 39, 45, .3) 5px 6px); }
+.rule { height: 1px; background: #1c1717; margin: 6px var(--edge); align-self: stretch; }
+.press { align-items: flex-start; }
+.press b { display: block; height: clamp(10px, 2.1vh, 20px); margin-bottom: 3px; border-radius: 1px; box-sizing: border-box; }
+.both { background: var(--ink); }
+.missing { background: var(--red-hot); }
+.after { background: var(--white); }
+.recent { border: 1px solid var(--quiet); }
+.months { display: flex; margin: 12px var(--edge) 0; align-self: stretch; font: 400 11px/1 var(--mono); letter-spacing: .04em; color: var(--quiet); }
+.months span { flex: 1; text-align: left; }
+.tw-key { display: flex; gap: 8px 20px; flex-wrap: wrap; justify-content: center; margin: 0; padding: 0 var(--edge); font: 400 11px/1.4 var(--sans); letter-spacing: .04em; color: var(--quiet); }
+.tw-key b, .tw-key i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; box-sizing: border-box; border-radius: 1px; }
+.tw-key i { background: var(--ink); }
+.stop { position: absolute; top: -8px; bottom: 0; left: calc(var(--edge) + (100% - 2 * var(--edge)) * var(--at, 1)); border-left: 1px solid var(--white); pointer-events: none; }
+.stop p { position: absolute; top: 0; right: 12px; width: max-content; max-width: min(18rem, 60vw); margin: 0; font: 400 12px/1.5 var(--sans); letter-spacing: .04em; color: var(--white); text-align: right; }
+.draw .gov i { transform: scaleY(0); transform-origin: center bottom; transition: transform .5s var(--ease) calc(var(--i, 0) * 70ms); }
+.draw .gov > span.off, .draw .stop { opacity: 0; transition: opacity .5s var(--ease) calc(var(--i, 0) * 70ms); }
+.draw .press b { opacity: 0; transform: translateY(-16px); transition: opacity .5s var(--ease), transform .5s var(--ease); transition-delay: calc(var(--i, 0) * 70ms + var(--j, 0) * 40ms); }
+.draw.drawn .gov i, .draw.drawn .press b { opacity: 1; transform: none; }
+.draw.drawn .gov > span.off, .draw.drawn .stop { opacity: 1; }
+
+/* the counts, straight on the dark */
+.counts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px clamp(16px, 4vw, 64px); width: 100%; max-width: 68rem; margin: 8px 0 0; }
+.counts p { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0; font: 400 12px/1.4 var(--sans); letter-spacing: .06em; color: var(--quiet); }
+.counts span { font: 400 clamp(3.5rem, 2rem + 6vw, 8rem)/.92 var(--display); color: var(--white); font-variant-numeric: tabular-nums; }
+.counts .red span { color: var(--red-hot); }
+.pair { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px clamp(48px, 10vw, 160px); }
+.pair p { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0; font: 400 12px/1.4 var(--sans); letter-spacing: .08em; color: var(--quiet); }
+
+/* the ledger */
+.ledger { align-items: stretch; text-align: left; max-width: 76rem; margin: 0 auto; width: 100%; gap: 16px; }
+.ledger > .tw-label, .ledger > .claim { align-self: flex-start; }
+.ledger .claim { max-width: none; font-size: clamp(2.6rem, 1.2rem + 4vw, 5.2rem); }
+.filters { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 0 -12px; }
+.filters button { min-height: 44px; padding: 0 12px; background: none; border: 0; cursor: pointer; font: 400 12px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--quiet); transition: color .5s var(--ease); }
+.filters button b { font: 500 12px/1 var(--mono); margin-left: 6px; }
+.filters button[aria-pressed="true"] { color: var(--white); text-decoration: underline; text-decoration-color: var(--red-hot); text-underline-offset: 8px; text-decoration-thickness: 2px; }
+.filters button:focus-visible, .rows summary:focus-visible { outline: 2px solid var(--red-hot); outline-offset: 2px; }
+.tw-shown { margin: 0; font: 400 12px/1.6 var(--sans); letter-spacing: .04em; color: var(--quiet); }
+.rows { list-style: none; margin: 8px 0 0; padding: 0; }
+.rows li { border-top: 1px solid #1c1717; }
+.rows summary { display: grid; grid-template-columns: 12px 5.5rem minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 14px 0; cursor: pointer; list-style: none; }
+.rows summary::-webkit-details-marker { display: none; }
+.rows .mark { width: 10px; height: 10px; border-radius: 1px; align-self: center; box-sizing: border-box; }
+.rows .d { font: 400 12px/1 var(--mono); letter-spacing: .02em; color: var(--quiet); white-space: nowrap; }
+.rows .w { font: italic 400 clamp(1.6rem, 1.2rem + 1.3vw, 2.3rem)/1.02 var(--serif-display); color: var(--white); transition: color .5s var(--ease); }
+.rows .w small { display: block; margin-top: 6px; font: 400 13px/1.4 var(--sans); text-transform: none; letter-spacing: 0; color: var(--ink); }
+.rows .v { font: 400 11px/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--quiet); text-align: right; max-width: 11rem; }
+.rows .v.missing { color: #de3b41; background: none; }   /* small text: 4.8:1 on black; --red-hot is 3.6:1, for large text only */
+.rows .v.after { color: var(--white); background: none; }
+.rows .v.both, .rows .v.recent { background: none; border: 0; }
+@media (hover: hover) { .rows summary:hover .w { color: var(--red-hot); } }
+.tw-split { display: grid; grid-template-columns: 1fr 1fr; padding: 8px 0 40px 28px; animation: rise .5s var(--ease); }
+.tw-split > div { padding: 8px clamp(16px, 3vw, 48px) 8px 0; }
+.tw-split > div + div { padding-left: clamp(16px, 3vw, 48px); border-left: 1px solid #1c1717; }
+.tw-split .tw-label { margin-bottom: 16px; }
+.tw-split .fig { margin: 0 0 14px; font: 400 clamp(2rem, 1.2rem + 3vw, 4rem)/.98 var(--display); text-transform: uppercase; letter-spacing: .005em; color: var(--white); }
+.tw-split p.t { margin: 0 0 10px; max-width: 34rem; font: 400 13px/1.6 var(--sans); color: var(--ink); }
+.tw-split p.q { margin: 0 0 10px; max-width: 34rem; font: 400 12px/1.6 var(--sans); color: var(--quiet); }
+.tw-split code { font: 500 12px/1.6 var(--mono); color: var(--white); word-break: break-all; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@media (max-width: 719px) {
+  .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rows summary { grid-template-columns: 12px minmax(0, 1fr); gap: 8px 12px; }
+  .rows .mark { grid-column: 1; grid-row: 1; }
+  .rows .d { grid-column: 2; grid-row: 1; }
+  .rows .w { grid-column: 2; grid-row: 2; }
+  .rows .v { grid-column: 2; grid-row: 3; text-align: left; max-width: none; }
+  .tw-split { grid-template-columns: 1fr; padding-left: 24px; }
+  .tw-split > div + div { padding-left: 0; border-left: 0; border-top: 1px solid #1c1717; padding-top: 20px; margin-top: 12px; }
+  .gov { height: 30vh; }
+  .press b { height: 11px; margin-bottom: 2px; }
+  .scr { padding: 88px var(--edge) 72px; }
+}
+@media (prefers-reduced-motion: reduce) { .tw-split { animation: none; } }
+</style>
+</head>
+<body class="two-page">
+
+<header class="site-head">
+  <a class="brand" href="index.html">Lag Phase</a>
+  <nav aria-label="Pages">
+    <a class="nav-play" href="check.html">Play: check a story</a>
+    <a href="two-records.html" aria-current="page">Two records</a>
+    <a href="fix.html">What to fix</a>
+    <a href="ask.html">Ask</a>
+    <a href="index.html">The story</a>
+    <a href="map.html">The map</a>
+    <a href="table.html">The table</a>
+    <a href="method.html">How we read it</a>
+    <a href="data/lag-phase-outbreaks.csv" download>Download the data</a>
+  </nav>
+</header>
+<main>
+
+<section class="scr" aria-labelledby="h">
+  <p class="tw-label"><span class="ic" style="--ic:url('icons/newspaper-fold.svg')" aria-hidden="true"></span><span>Two records of India's outbreaks, <span id="year">…</span></span></p>
+  <h1 class="claim" id="h"><span id="h-n">…</span> outbreaks in the news. Each one held against the government's record.</h1>
+  <p class="body" id="sub">…</p>
+  <label class="ask"><span class="ic" style="--ic:url('icons/search-magnifier.svg')" aria-hidden="true"></span>
+    <input id="q" type="search" placeholder="Type your district" aria-label="Type a State or district to see its outbreaks in both records" autocomplete="off"></label>
+  <a class="cue" href="#year-h">The year in both records</a>
+</section>
+
+<section class="scr year" aria-labelledby="year-h">
+  <p class="tw-label" id="year-h"><span class="ic" style="--ic:url('icons/calendar-date.svg')" aria-hidden="true"></span>The government's weekly record, and the press record, week by week</p>
+  <div class="chart" id="chart">
+    <div class="lane gov" id="gov" role="img" aria-label="Outbreaks in the government record for each week of the year. The record stops in October."></div>
+    <div class="stop" id="stop" hidden><p id="stop-line"></p></div>
+  </div>
+  <div class="rule"></div>
+  <div class="chart"><div class="lane press" id="press" role="img" aria-label="Outbreaks in the press record for each week of the year, by whether the government record has them."></div></div>
+  <div class="months" id="months" aria-hidden="true"></div>
+  <p class="tw-key"><span><i></i>government record, by the week outbreaks began</span><span><b class="both"></b>news, in both records</span><span><b class="missing"></b>news, not in the government record</span><span><b class="recent"></b>too recent to judge</span><span><b class="after"></b>news, after the public record ends</span></p>
+  <p class="small" id="ends-line">…</p>
+</section>
+
+<section class="scr" aria-labelledby="held-h">
+  <p class="tw-label" id="held-h"><span class="ic" style="--ic:url('icons/office-stamp-document.svg')" aria-hidden="true"></span>Held against each other</p>
+  <div class="counts">
+    <p><span id="n-both">…</span>in both records</p>
+    <p><span id="n-other">…</span>in the record under another disease</p>
+    <p class="red"><span id="n-missing">…</span>not in the government record</p>
+    <p><span id="n-after">…</span>after the public record ends</p>
+  </div>
+  <p class="body" id="held-lead" style="color:var(--white)">…</p>
+  <p class="small" id="held-note">…</p>
+</section>
+
+<section class="scr flow ledger" id="ledger" aria-labelledby="all-h">
+  <p class="tw-label"><span class="ic" style="--ic:url('icons/archive-drawer-1.svg')" aria-hidden="true"></span>The ledger</p>
+  <h2 class="claim" id="all-h">Every outbreak, in both records</h2>
+  <div class="filters" role="group" aria-label="Show">
+    <button type="button" data-v="" aria-pressed="true">All<b id="c-all"></b></button>
+    <button type="button" data-v="missing" aria-pressed="false">Not in the record<b id="c-missing"></b></button>
+    <button type="button" data-v="both" aria-pressed="false">In both<b id="c-both"></b></button>
+    <button type="button" data-v="after" aria-pressed="false">After the record ends<b id="c-after"></b></button>
+    <button type="button" data-v="recent" aria-pressed="false">Too recent to judge<b id="c-recent"></b></button>
+  </div>
+  <p class="tw-shown" id="shown" aria-live="polite">…</p>
+  <ul class="rows" id="rows"></ul>
+</section>
+
+<section class="scr" aria-labelledby="first-h">
+  <p class="tw-label" id="first-h"><span class="ic" style="--ic:url('icons/time-hourglass-triangle.svg')" aria-hidden="true"></span>The news, against the government's weekly report</p>
+  <p class="mega" id="first-n">…</p>
+  <p class="body" id="first-after" style="color:var(--white)">…</p>
+  <p class="small" id="first-line">…</p>
+</section>
+
+<section class="scr" aria-labelledby="deaths-h">
+  <p class="tw-label" id="deaths-h"><span class="ic" style="--ic:url('icons/notes-paper.svg')" aria-hidden="true"></span>The deaths in each record</p>
+  <div class="pair">
+    <p><span class="mega" id="d-press">…</span>deaths in the news</p>
+    <p><span class="mega red" id="d-record">…</span>in the government's rows</p>
+  </div>
+  <p class="body" id="deaths-lead">…</p>
+  <p class="small" id="deaths-note">…</p>
+</section>
+
+<section class="scr flow" aria-labelledby="limits-h">
+  <p class="tw-label" id="limits-h"><span class="ic" style="--ic:url('icons/help-question-circle.svg')" aria-hidden="true"></span>What this can and cannot show</p>
+  <p class="small" id="about">…</p>
+  <p class="small" id="limits">…</p>
+  <p class="small"><a href="method.html#two-records">How the press record was built and how each outbreak was matched</a> · <a href="map.html?view=two-records">Watch the year on the map</a></p>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <nav aria-label="Site">
+    <a class="nav-play" href="check.html">Play: check a story</a>
+    <a href="two-records.html">Two records</a>
+    <a href="index.html">The story</a>
+    <a href="map.html">The map</a>
+    <a href="table.html">The table</a>
+    <a href="method.html">How we read it</a>
+    <a href="data/lag-phase-outbreaks.csv" download>Download the data</a>
+    <a href="https://idsp.mohfw.gov.in/index4.php?lang=1&amp;level=0&amp;linkid=406&amp;lid=3689">Source: IDSP weekly outbreak reports, Government of India</a>
+    <a href="https://github.com/Aksharaditya/lag-phase">Code and data</a>
+    <a href="https://www.streamlinehq.com">Icons: Freehand by Streamline, CC BY 4.0</a>
+  </nav>
+</footer>
+<script>
+const num = x => Math.round(x).toLocaleString('en-IN');
+const day = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const short = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
+const set = (id, text) => { document.getElementById(id).textContent = text; };
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const KIND = { 'in both': 'both', 'under another name': 'both', 'not in the record': 'missing', 'too recent to judge': 'recent', 'after the record ends': 'after' };
+const SAY = { 'in both': 'in both records', 'under another name': 'in the record, as another disease', 'not in the record': 'not in the government record',
+              'too recent to judge': 'too recent to judge', 'after the record ends': 'after the public record ends' };
+const ill = cases => cases != null ? num(cases) + ' ill' : 'number ill not given';
+const dead = deaths => deaths ? num(deaths) + (deaths === 1 ? ' death' : ' deaths') : 'no deaths';
+const official = o => o.deaths_official != null && o.deaths_official !== o.deaths_reported ? ` Officials confirmed ${num(o.deaths_official)}.` : '';
+const icon = name => { const i = el('span', 'ic'); i.style.setProperty('--ic', `url('icons/${name}.svg')`); i.setAttribute('aria-hidden', 'true'); return i; };
+// a number that counts up once, when it comes into view
+const rise = (id, value, suffix = '') => {
+  const node = document.getElementById(id);
+  if (still || !('IntersectionObserver' in window)) { node.textContent = num(value) + suffix; return; }
+  node.textContent = '0' + suffix;
+  new IntersectionObserver((seen, io) => {
+    if (!seen[0].isIntersecting) return;
+    io.disconnect();
+    const t0 = performance.now(), run = now => {
+      const k = Math.min(1, (now - t0) / 900), e = 1 - Math.pow(1 - k, 4);
+      node.textContent = num(value * e) + suffix;
+      if (k < 1) requestAnimationFrame(run); else node.textContent = num(value) + suffix;
+    };
+    requestAnimationFrame(run);
+  }, { threshold: .6 }).observe(node);
+};
+
+fetch('data/two_records.json').then(r => r.json()).then(t => {
+  const langs = Object.keys(t.source_languages).filter(l => l !== 'not stated');
+  set('year', t.year);
+  set('h-n', num(t.press_record_outbreaks));
+  set('sub', `AI models read the news of ${t.year} in ${langs.length} languages, told not to open the government's weekly reports. ` +
+    `${num(t.from_sources_not_in_english)} of the outbreaks come from news not in English. Plain code then looked each one up.`);
+
+  // the year in two lanes
+  const gov = document.getElementById('gov'), press = document.getElementById('press'), months = document.getElementById('months');
+  const top = Math.max(...t.weeks.map(w => w.government_record || 0));
+  let lastMonth = -1, stopAt = t.weeks.length;
+  t.weeks.forEach((w, i) => {
+    const g = el('span'); g.style.setProperty('--i', i);
+    if (w.government_record == null) { g.className = 'off'; stopAt = Math.min(stopAt, i); }
+    else { const bar = el('i'); bar.style.height = (100 * w.government_record / top) + '%'; bar.style.setProperty('--i', i); g.append(bar); }
+    gov.append(g);
+    const p = el('span'); let j = 0;
+    for (const v of ['in both', 'under another name', 'not in the record', 'too recent to judge', 'after the record ends'])
+      for (let k = 0; k < (w.press[v] || 0); k++) { const b = el('b', KIND[v]); b.style.setProperty('--i', i); b.style.setProperty('--j', j++); p.append(b); }
+    press.append(p);
+    const m = new Date(w.week_start + 'T00:00:00').getMonth(), tick = el('span');
+    if (m !== lastMonth) { tick.textContent = new Date(w.week_start + 'T00:00:00').toLocaleDateString('en-GB', { month: 'short' }); lastMonth = m; }
+    months.append(tick);
+  });
+  const stop = document.getElementById('stop');
+  stop.hidden = false; stop.style.setProperty('--at', stopAt / t.weeks.length); stop.style.setProperty('--i', stopAt);
+  set('stop-line', `The government's public record ends on ${day(t.record_ends)}.`);
+  set('ends-line', `The hatched weeks have no report yet. The press record does not stop: ${num(t.after_the_record_ends)} outbreaks since then, ${num(t.cases_reported_after_the_record_ends)} people reported ill.`);
+  const year = document.querySelector('.year');
+  if (!still && 'IntersectionObserver' in window) {
+    year.classList.add('draw');
+    new IntersectionObserver((seen, io) => { if (seen[0].isIntersecting) { year.classList.add('drawn'); io.disconnect(); } }, { threshold: .35 }).observe(year);
+  }
+
+  // held against each other
+  rise('n-both', t.in_both); rise('n-other', t.under_another_name); rise('n-missing', t.not_in_the_record); rise('n-after', t.after_the_record_ends);
+  set('held-lead', `Of ${num(t.could_be_judged)} press outbreaks from weeks the government record already covers, ${num(t.in_the_record)} are in it and ${num(t.not_in_the_record)} are not.`);
+  set('held-note', `In ${num(t.matched_by_the_place_named)} of the ${num(t.in_the_record)}, the government's row names the same village, school or ward as the news. ` +
+    `The other ${num(t.matched_by_district_kind_and_dates_only)} are matched by district, kind of disease and dates alone, which is weaker. ` +
+    `${num(t.too_recent_to_judge)} more were reported so close to the end of the record that a late listing could still come, so they are not judged. ` +
+    `"Not in the government record" means the public weekly outbreak record. A State's own files, or the national programme for that disease, may hold it.`);
+
+  // who had it first
+  const f = t.who_had_it_first;
+  rise('first-n', f.press_ahead_of_the_report_days_median, ' days');
+  set('first-after', `For half of the outbreaks in both records, the news had reported it at least this long before the government's weekly report was even made.`);
+  set('first-line', `That is the delay of publication, not of detection. Where the government's row prints the day the district reported the outbreak (${num(f.with_a_reporting_date)} outbreaks), ` +
+    `the district had told the programme before the first news report in ${num(f.reported_to_the_programme_before_the_press)}, on the same day in ${num(f.same_day)}, ` +
+    `and after it in ${num(f.press_before_the_reporting_date)}. The system mostly knew. The public record showed it weeks later. ` +
+    `Counted on the ${num(t.matched_by_the_place_named)} outbreaks where both records name the same place.`);
+
+  // deaths
+  const d = t.deaths;
+  rise('d-press', d.press); rise('d-record', d.record);
+  set('deaths-lead', `In ${num(d.outbreaks_with_press_deaths)} outbreaks that are in both records. ${num(d.press_counting_only_what_officials_confirmed)} of the deaths in the news were confirmed by officials.`);
+  set('deaths-note', `${num(d.record_shows_none)} of the ${num(d.outbreaks_with_press_deaths)} show no deaths at all in the record. The record prints deaths as known in the week the outbreak was listed and is not updated afterwards; ` +
+    `the press count is the highest a named source gave (residents, local officials or the reporter), and it can be wrong. Outbreaks not in the government record carry ${num(d.press_deaths_not_in_the_record)} more press-reported deaths.`);
+
+  // the ledger
+  const rows = document.getElementById('rows');
+  const tally = k => t.outbreaks.filter(o => !k || KIND[o.verdict] === k).length;
+  for (const k of ['', 'missing', 'both', 'after', 'recent']) set('c-' + (k || 'all'), num(tally(k)));
+  let want = '', q = '';
+  const open = (o, det) => {
+    const split = el('div', 'tw-split'), a = el('div'), b = el('div');
+    const la = el('p', 'tw-label'); la.append(icon('newspaper-fold'), 'The news');
+    const src = el('p', 't', `${o.place || ''}. First reported ${day(o.first_press_date)}` + (o.source_language ? `, in ${o.source_language}.` : '.') + official(o) + ' ');
+    const link = el('a', null, 'Open the news report'); link.href = o.first_press_url; link.rel = 'noopener'; src.append(link);
+    a.append(la, el('p', 'fig', ill(o.cases_reported) + '. ' + dead(o.deaths_reported) + '.'), src);
+    if (o.note) a.append(el('p', 'q', o.note));
+    if (o.later_press_reports && o.counts_in_the_first_report) {
+      const c0 = o.counts_in_the_first_report, later = o.later_press_reports[o.later_press_reports.length - 1];
+      const p2 = el('p', 'q', `The first report gave ${dead(c0.deaths_reported)}` + (c0.deaths_official != null ? ` (${num(c0.deaths_official)} confirmed by officials)` : '') +
+        `. The higher count is from a later report, of ${day(later.date)}, on "${later.disease}". `);
+      const l2 = el('a', null, 'Open the later report'); l2.href = later.url; l2.rel = 'noopener'; p2.append(l2);
+      a.append(p2);
+    }
+    if (o.sources_read_again) {
+      const again = el('p', 'q', 'Sources read again by hand: ' + o.sources_read_again.what_the_sources_say + ' ');
+      o.sources_read_again.sources.forEach((u, i) => { const l = el('a', null, 'source ' + (i + 1)); l.href = u; l.rel = 'noopener'; again.append(l, ' '); });
+      a.append(again);
+    }
+    if (o.source_read_by_eye) {          // the code check could not confirm this page, so it was opened and read
+      a.append(el('p', 'q', 'The news page was opened and read again (by an AI model, not a person). ' + o.source_read_by_eye.what_the_page_says));
+    }
+    const lb = el('p', 'tw-label'); lb.append(icon('office-stamp-document'), "The government's weekly record");
+    b.append(lb);
+    if (o.record_rows && o.record_rows.length) {
+      const fb = el('p', 'fig'); fb.append(num(o.record_cases) + ' cases. ', el('span', o.record_deaths === 0 && o.deaths_reported ? 'red' : null, dead(o.record_deaths) + '.'));
+      b.append(fb);
+      for (const r of o.record_rows) {
+        const p = el('p', 't');
+        p.append(el('code', null, r.uid), document.createTextNode(` ${r.disease.replace(/\s+/g, ' ')}. Began ${day(r.start_date)}` +
+          (r.report_date ? `, reported ${day(r.report_date)}. ` : `, listed late with no reporting date. `)));
+        if (r.url) { const g = el('a', null, 'Open the government page'); g.href = r.url; g.rel = 'noopener'; p.append(g); }
+        b.append(p, el('p', 'q', '"' + r.note + (r.note.length >= 400 ? '…' : '') + '"'));
+      }
+      b.append(el('p', 'q', `Matched by ${o.matched_by}.` + (o.report_made_on ? ` The weekly report that lists it was made on ${day(o.report_made_on)}, ${num(o.press_ahead_of_the_report_days)} days after the news.` : '')));
+    } else if (o.verdict === 'after the record ends') {
+      b.append(el('p', 'fig', 'No report yet.'), el('p', 't', `The public record ends on ${day(t.record_ends)}. This outbreak cannot be in it yet.`));
+    } else {
+      b.append(el('p', 'fig red', 'No row found.'));
+      b.append(el('p', 't', `No outbreak of this kind in ${o.district_in_the_record_as || o.district} that began between ${day(o.looked_for_a_start_between[0])} and ${day(o.looked_for_a_start_between[1])}, and no row naming the place. ` +
+        `${num(o.reports_searched_for_the_name || 0)} weekly reports were searched for the district's name.` +
+        (o.verdict === 'too recent to judge' ? ' Reported close to the end of the record: a late listing could still come.' : '')));
+    }
+    split.append(a, b); det.append(split);
+  };
+  const draw = () => {
+    rows.textContent = '';
+    const list = t.outbreaks.filter(o => (!want || KIND[o.verdict] === want) && (!q || (o.state + ' ' + o.district + ' ' + (o.district_in_the_record_as || '')).toLowerCase().includes(q)));
+    set('shown', list.length ? `${num(list.length)} of ${num(t.outbreaks.length)} outbreaks. Open one to see both records.`
+      : `No outbreak in the press record matches. The readers did not find one there; that does not mean there was none.`);
+    for (const o of list) {
+      const li = el('li'), det = el('details'), sum = el('summary');
+      const what = el('span', 'w', `${o.district}, ${o.state}`); what.append(el('small', null, o.disease));
+      sum.append(el('span', 'mark ' + KIND[o.verdict]), el('span', 'd', short(o.first_press_date)), what, el('span', 'v ' + KIND[o.verdict], SAY[o.verdict]));
+      det.append(sum);
+      det.addEventListener('toggle', () => { if (det.open && !det.querySelector('.tw-split')) open(o, det); });
+      li.append(det); rows.append(li);
+    }
+  };
+  document.querySelectorAll('.filters button').forEach(btn => btn.addEventListener('click', () => {
+    want = btn.dataset.v;
+    document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', String(x === btn)));
+    draw();
+  }));
+  const box = document.getElementById('q');
+  box.addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); draw(); });
+  box.addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('ledger').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); });
+  draw();
+
+  set('about', t.about);
+  set('limits', t.limits);
+});
+</script>
+</body>
+</html>

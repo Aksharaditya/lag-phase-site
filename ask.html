@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask the record | Lag Phase</title>
+<link rel="canonical" href="https://lag-phase.onrender.com/ask.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lag Phase">
+<meta property="og:title" content="Ask the record | Lag Phase">
+<meta property="og:description" content="Ask a question about India's outbreak record in plain words. An AI assistant answers only from this site's data.">
+<meta property="og:url" content="https://lag-phase.onrender.com/ask.html">
+<meta property="og:image" content="https://lag-phase.onrender.com/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Ask a question about India's outbreak record in plain words. An AI assistant answers only from this site's data.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/site.css?v=200000">
+<style>
+/* Ask the record (Main Chat). The one place on the site where a language model speaks. It answers only from
+   data/brief.md, which tools/make_brief.py prints from the site's data. The key stays on the server. */
+body.ask-page { background: #000; color: var(--ink, #cfc8bd); }
+.ak { min-height: 100svh; display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 112px var(--edge, 24px) 48px; }
+.ak-label { margin: 0; font: 500 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--quiet, #8a837d); display: flex; align-items: center; gap: 10px; }
+.ak-label .ic { width: 26px; height: 26px; background: var(--red-hot, #c1272d); -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
+.ak-claim { margin: 0; max-width: 15ch; text-align: center; font: italic 400 clamp(2.8rem, 1.1rem + 5.4vw, 6.5rem)/.96 var(--serif-display); letter-spacing: -.012em; color: var(--white, #ece6dc); text-wrap: balance; }
+.ak-say { margin: 0; max-width: 38rem; text-align: center; font: 400 clamp(1rem, .9rem + .35vw, 1.2rem)/1.5 var(--sans); text-wrap: pretty; }
+.ak-form { width: min(820px, 100%); display: flex; align-items: flex-end; gap: 14px; border-bottom: 1px solid #6b645c; margin-top: 10px; transition: border-color .3s; }
+.ak-form:focus-within { border-color: var(--white, #ece6dc); }
+.ak-form textarea { flex: 1; min-height: 1.3em; max-height: 9em; resize: none; background: none; border: 0; outline: 0; color: var(--white, #ece6dc); padding: 10px 0; font: italic 400 clamp(1.5rem, 1.1rem + 1.4vw, 2.4rem)/1.15 var(--serif-display); }
+.ak-form textarea::placeholder { color: #6b645c; }
+.ak-form button { flex: none; margin-bottom: 10px; padding: 12px 18px; border: 0; background: var(--white, #ece6dc); color: #000; font: 500 12px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: transform .16s ease-out, background-color .2s; }
+.ak-form button:active { transform: scale(.97); }
+.ak-form button[disabled] { background: #3a3632; color: #8a837d; cursor: default; }
+.ak-try { width: min(820px, 100%); display: flex; flex-wrap: wrap; gap: 8px; }
+.ak-try button { font: 400 13px/1.3 var(--sans); color: var(--ink, #cfc8bd); background: none; border: 1px solid #2c2926; padding: 9px 12px; text-align: left; cursor: pointer; transition: color .2s, border-color .2s; }
+.ak-try button:hover, .ak-try button:focus-visible { color: var(--white, #ece6dc); border-color: #6b645c; }
+.ak-talk { width: min(820px, 100%); display: grid; gap: 26px; margin-top: 18px; }
+.ak-q { margin: 0; font: italic 400 clamp(1.3rem, 1.1rem + .8vw, 1.9rem)/1.15 var(--serif-display); color: var(--white, #ece6dc); }
+.ak-q::before { content: 'Q'; display: inline-block; width: 2.2em; font: 500 11px/1 var(--mono); letter-spacing: .1em; color: var(--red-hot, #c1272d); vertical-align: middle; }
+.ak-a { border-left: 2px solid var(--red-hot, #c1272d); padding: 2px 0 2px 20px; font: 400 clamp(1rem, .95rem + .25vw, 1.15rem)/1.6 var(--sans); color: var(--ink, #cfc8bd); animation: ak-in .5s cubic-bezier(.165, .84, .44, 1) both; }
+.ak-a p { margin: 0 0 .7em; } .ak-a p:last-child { margin-bottom: 0; }
+.ak-a ul { margin: 0 0 .7em; padding-left: 1.1em; } .ak-a li { margin: .2em 0; }
+.ak-a b { color: var(--white, #ece6dc); font-weight: 600; }
+.ak-a a { color: var(--white, #ece6dc); }
+.ak-a .ak-by { margin-top: 1em; font: 400 11px/1.4 var(--mono); letter-spacing: .04em; color: var(--quiet, #8a837d); }
+.ak-a.wait { color: var(--quiet, #8a837d); font-family: var(--mono); font-size: 13px; letter-spacing: .04em; }
+.ak-a.wait::after { content: ''; display: inline-block; width: .6em; height: 1em; margin-left: 4px; background: var(--red-hot, #c1272d); vertical-align: text-bottom; animation: ak-blink 1s steps(2) infinite; }
+@keyframes ak-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes ak-blink { 50% { opacity: 0; } }
+.ak-note { width: min(820px, 100%); margin: 14px 0 0; font: 400 12px/1.6 var(--sans); letter-spacing: .02em; color: var(--quiet, #8a837d); }
+.ak-note a { color: var(--ink, #cfc8bd); }
+@media (prefers-reduced-motion: reduce) { .ak-a { animation: none; } .ak-a.wait::after { animation: none; } }
+</style>
+</head>
+<body class="ask-page">
+<header class="site-head">
+  <a class="brand" href="index.html">Lag Phase</a>
+  <nav aria-label="Pages">
+    <a class="nav-play" href="check.html">Play: check a story</a>
+    <a href="two-records.html">Two records</a>
+    <a href="fix.html">What to fix</a>
+    <a href="ask.html" aria-current="page">Ask</a>
+    <a href="index.html">The story</a>
+    <a href="map.html">The map</a>
+    <a href="table.html">The table</a>
+    <a href="method.html">How we read it</a>
+    <a href="data/lag-phase-outbreaks.csv" download>Download the data</a>
+  </nav>
+</header>
+<main class="ak">
+  <p class="ak-label"><span class="ic" style="--ic: url('icons/help-question-circle.svg')" aria-hidden="true"></span>Ask the record</p>
+  <h1 class="ak-claim">Ask it in your own words.</h1>
+  <p class="ak-say">An AI assistant answers from this site's data and nothing else. Ask about a State, a district, an outbreak, a number, or how any of it was checked.</p>
+  <form class="ak-form" id="ak-form">
+    <textarea id="ak-q" rows="1" maxlength="600" placeholder="What is missing from the record in Odisha?" aria-label="Your question"></textarea>
+    <button type="submit" id="ak-go">Ask</button>
+  </form>
+  <div class="ak-try" id="ak-try" aria-label="Questions to try">
+    <button type="button">What happened in Indore, and what does the government record say?</button>
+    <button type="button">Which outbreaks in Odisha are not in the public record?</button>
+    <button type="button">What does "44 days" mean?</button>
+    <button type="button">I am a reporter in Rajasthan. What should I look at?</button>
+    <button type="button">How do you know the AI readers did not make outbreaks up?</button>
+    <button type="button">What can this not tell me?</button>
+  </div>
+  <div class="ak-talk" id="ak-talk" aria-live="polite"></div>
+  <p class="ak-note" id="ak-note">The assistant is an AI model, a free one reached through OpenRouter; each answer names the model that wrote it. It is given one file, <a href="data/brief.md">the brief</a>, printed from this site's data, and told to answer only from it and to say so when the answer is not there. It can still be wrong: check anything that matters on <a href="two-records.html">Two records</a>, where every entry links to its news page and its government page. Your question is sent to the model to be answered; do not type personal details.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const talk = $('ak-talk'), box = $('ak-q'), go = $('ak-go'), history_ = [];
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// the model's reply as safe HTML: paragraphs, short lists, **bold**, and links only to this site's own pages
+const PAGES = /\b((?:index|two-records|fix|map|app|table|method|ask)\.html(?:#[\w-]+)?|data\/[\w.-]+\.(?:csv|md))\b/g;
+function render(text) {
+  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(PAGES, '<a href="$1">$1</a>');
+  const out = []; let list = null;
+  text.split(/\n/).forEach(line => {
+    const item = line.match(/^\s*(?:[-*•]|\d+[.)])\s+(.*)$/);
+    if (item) { (list = list || []).push('<li>' + inline(item[1]) + '</li>'); return; }
+    if (list) { out.push('<ul>' + list.join('') + '</ul>'); list = null; }
+    if (line.trim()) out.push('<p>' + inline(line.replace(/^#+\s*/, '')) + '</p>');
+  });
+  if (list) out.push('<ul>' + list.join('') + '</ul>');
+  return out.join('');
+}
+function add(tag, cls, html, text) { const e = document.createElement(tag); e.className = cls; if (html != null) e.innerHTML = html; else e.textContent = text; talk.prepend(e); return e; }
+async function ask(question) {
+  question = question.trim(); if (!question || go.disabled) return;
+  go.disabled = true; box.value = ''; box.style.height = '';
+  const a = add('div', 'ak-a wait', null, 'Reading the brief'); add('p', 'ak-q', null, question);
+  try {
+    const r = await fetch('api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question, history: history_ }) });
+    const d = await r.json();
+    a.classList.remove('wait');
+    if (r.ok && d.answer) { a.innerHTML = render(d.answer) + (d.model ? '<p class="ak-by">Answered by ' + esc(String(d.model).replace(/:free$/, '')) + ', from the brief.</p>' : ''); history_.push({ role: 'user', content: question }, { role: 'assistant', content: d.answer }); }
+    else a.textContent = d.error || 'The assistant could not answer just now.';
+  } catch (e) {
+    a.classList.remove('wait');
+    a.innerHTML = 'The assistant is not running on this copy of the site. It needs a small server to keep its key out of the page. You can still read <a href="data/brief.md">the brief it answers from</a>, or paste that file into any AI assistant and ask it there.';
+  }
+  go.disabled = false; box.focus();
+}
+$('ak-form').addEventListener('submit', e => { e.preventDefault(); ask(box.value); });
+box.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(box.value); } });
+box.addEventListener('input', () => { box.style.height = ''; box.style.height = box.scrollHeight + 'px'; });
+$('ak-try').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ask(b.textContent); });
+const first = new URLSearchParams(location.search).get('q'); if (first) ask(first);
+</script>
+</body>
+</html>

@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lag Phase</title>
+<link rel="canonical" href="https://lag-phase.onrender.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lag Phase">
+<meta property="og:title" content="Lag Phase">
+<meta property="og:description" content="Every outbreak map shows where the disease is. This one shows how long it took anyone to notice.">
+<meta property="og:url" content="https://lag-phase.onrender.com/">
+<meta property="og:image" content="https://lag-phase.onrender.com/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Every outbreak map shows where the disease is. This one shows how long it took anyone to notice.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0808">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0808'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23c1272d'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/photos/gujarat-women-fetching-drinking-water-2013.jpg" as="image">
+<link rel="preload" href="data/two_records.json" as="fetch" crossorigin>
+<link rel="preload" href="data/summary.json" as="fetch" crossorigin>
+<link rel="preload" href="data/photos.json" as="fetch" crossorigin>
+<style>
+.lp-cover{display:none;position:fixed;inset:0;z-index:1000;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#000;transition:opacity 350ms ease}
+html.lp-js .lp-cover{display:flex}
+html.lp-covered,html.lp-covered body{overflow:hidden}
+.lp-cover.lp-off{opacity:0;pointer-events:none}
+.lp-cover .brand{display:inline-flex;align-items:center;gap:12px;color:#ece6dc;font:italic 400 34px/1 'Instrument Serif',Baskerville,Georgia,serif;letter-spacing:-.012em}
+.lp-cover p{margin:0;font:400 12px/1.4 'Fira Mono',ui-monospace,monospace;letter-spacing:.06em;color:#857d78}
+.lp-cover i{display:block;width:min(240px,60vw);height:1px;background:rgba(236,230,220,.12)}
+.lp-cover b{display:block;height:100%;background:#c1272d;transform:scaleX(0);transform-origin:left;transition:transform 450ms cubic-bezier(.23,1,.32,1)}
+@media (prefers-reduced-motion:reduce){.lp-cover b{transition:none}}
+.lp-cover button.lp-open{margin-top:8px;min-height:44px;padding:0 18px;border:1px solid rgba(236,230,220,.3);border-radius:4px;background:none;color:#ece6dc;font:400 13px/1 'Fira Sans',sans-serif;letter-spacing:.04em;cursor:pointer}
+/* first visit: a sealed sheet of newsprint, torn open along a red strip */
+.lp-tear{display:block!important}
+.lp-half{position:absolute;inset:0;will-change:transform;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .42 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>"),linear-gradient(180deg,#e6dfd0,#d9d1c0);transition:transform 300ms cubic-bezier(.23,1,.32,1)}
+.lp-print{position:absolute;left:0;right:0;top:calc(50% - 150px);display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:0 16px}
+.lp-tear .brand{color:#16130f;font-size:clamp(34px,5vw,56px)}
+.lp-tear p{color:#3b352d;max-width:30rem}
+.lp-strip{position:absolute;left:0;right:0;top:calc(50% - 15px);height:30px;background:rgba(193,39,45,.18);cursor:pointer;touch-action:none}
+.lp-fill{position:absolute;inset:0;background:#c1272d;transform:scaleX(0);transform-origin:left;transition:transform 450ms cubic-bezier(.23,1,.32,1)}
+.lp-pull{position:absolute;left:64px;right:16px;top:0;line-height:30px;font:400 12px/30px 'Fira Mono',ui-monospace,monospace;letter-spacing:.06em;color:#f6f1e9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.lp-tab{position:absolute;top:-9px;left:0;width:48px;height:48px;border:0;border-radius:6px;background:#16130f;color:#f6f1e9;font:400 22px/48px 'Fira Sans',sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.35);cursor:grab;touch-action:none;will-change:transform}
+.lp-tab:active{cursor:grabbing}
+</style>
+<script>document.documentElement.classList.add('lp-js','lp-covered')</script>
+<link rel="stylesheet" href="css/site.css?v=200000">
+<link rel="stylesheet" href="css/map.css?v=161000">
+<link rel="stylesheet" href="css/story.css?v=200500">
+<link rel="stylesheet" href="css/story-motion.css?v=195615">
+<script src="js/site.js?v=161000" defer></script>
+<script src="js/front.js?v=161000" defer></script>
+<script src="js/map.js?v=161000" defer></script>
+<script src="js/story.js?v=194600" defer></script>
+<script src="js/story-motion.js?v=195615" defer></script>
+</head>
+<body class="story">
+<div class="lp-cover" id="lp-cover" aria-hidden="true"><span class="brand">Lag Phase</span><p>Opening the record</p><i><b></b></i></div>
+<script>
+(function () {
+  // The loading cover. First visit in a tab (motion allowed): a sealed sheet the reader tears open
+  // along a red strip; the strip fills as the fonts, photograph and data arrive. Later visits, and
+  // reduced motion, get the plain cover. Never traps: Enter, Space or a tap tears it; it tears itself
+  // 2.5 s after loading, and by 7 s at the latest. Only transform and clip-path move.
+  var c = document.getElementById('lp-cover'), d = document.documentElement;
+  var bar = c.querySelector('b'), n = 0, N = 5, t0 = Date.now(), loaded = 0, opened = 0, p = 0, torn = 0;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches, seen = 0;
+  try { seen = sessionStorage.getItem('lp-opened'); } catch (e) {}
+  var tear = !still && !seen, top, bot, strip, fill, tab, Z = [];
+  if (tear) {
+    c.className = 'lp-cover lp-tear';
+    c.removeAttribute('aria-hidden');   // it now holds a button, so it must not be hidden from assistive tech
+    c.innerHTML = '<div class="lp-half"><div class="lp-print"><span class="brand">Lag Phase</span><p>India’s outbreaks of 2026, in two records</p></div></div><div class="lp-half"></div>' +
+      '<div class="lp-strip"><span class="lp-fill"></span><span class="lp-pull">Pull to open the record</span><button class="lp-tab" type="button" aria-label="Pull to open the record">›</button></div>';
+    top = c.children[0]; bot = c.children[1]; strip = c.children[2]; fill = strip.firstChild; tab = strip.lastChild; bar = fill;
+    for (var i = 0; i <= 28; i++) Z.push((i % 2 ? 1 : -1) * (4 + ((i * 37) % 7)));
+    cut(0);
+  } else if (still) {
+    c.removeAttribute('aria-hidden');
+    var btn = document.createElement('button'); btn.className = 'lp-open'; btn.type = 'button'; btn.textContent = 'Open the record';
+    btn.onclick = function () { open(); }; c.appendChild(btn);
+  }
+  function cut(q) {   // the torn edge: left of q the halves part along a zigzag, right of it the sheet is whole
+    p = q; var a = [], b = [];
+    for (var i = 0; i < Z.length; i++) {
+      var x = (i / (Z.length - 1) * 100).toFixed(2) + '% ', t = i / (Z.length - 1) <= q;
+      a.unshift(x + (t ? 'calc(50% + ' + (Z[i] - 2) + 'px)' : '50%'));
+      b.push(x + (t ? 'calc(50% + ' + (Z[i] + 2) + 'px)' : '50%'));
+    }
+    top.style.clipPath = 'polygon(0 0,100% 0,' + a.join(',') + ')';
+    bot.style.clipPath = 'polygon(' + b.join(',') + ',100% 100%,0 100%)';
+    strip.style.clipPath = 'inset(0 0 0 ' + (q * 100).toFixed(2) + '%)';
+    tab.style.transform = 'translateX(' + (q * (innerWidth - 48)).toFixed(1) + 'px)';
+  }
+  function glide(to, ms, then) {   // the tear runs on, or springs back
+    var from = p, s = performance.now(), end = 0;
+    function fin() { if (end) return; end = 1; cut(to); if (then) then(); }
+    (function f(t) { if (end) return; var k = Math.min(1, (t - s) / ms), e = 1 - Math.pow(1 - k, 3); cut(from + (to - from) * e); if (k < 1) requestAnimationFrame(f); else fin(); })(s);
+    setTimeout(fin, ms + 150);   // frames stop in a background tab: the tear still completes
+  }
+  function rip() { if (torn || opened) return; torn = 1; glide(1, 600, function () { if (loaded) open(); else { top.style.transform = 'translateY(-10px)'; bot.style.transform = 'translateY(10px)'; } }); }
+  function step() { if (loaded) return; n++; bar.style.transform = 'scaleX(' + n / N + ')'; if (n >= N) ready(); }
+  function ready() {
+    if (loaded) return; loaded = 1; bar.style.transform = 'scaleX(1)';
+    if (!tear && !still) setTimeout(open, Math.max(0, 450 - (Date.now() - t0)));
+    else if (torn && p >= 1) open();
+    else setTimeout(tear ? rip : open, 2500);
+  }
+  function open() {
+    if (opened) return; opened = 1;
+    try { sessionStorage.setItem('lp-opened', '1'); } catch (e) {}
+    d.classList.remove('lp-covered');
+    window.LP_COVER_DONE = 1;
+    window.dispatchEvent(new Event('lp-cover-done'));   // js/story-motion.js starts the opening here
+    document.removeEventListener('keydown', key);
+    if (tear) { top.style.transition = bot.style.transition = 'transform 500ms cubic-bezier(.6,0,.8,.3)'; top.style.transform = 'translateY(-100%)'; bot.style.transform = 'translateY(100%)'; strip.style.display = 'none'; setTimeout(function () { c.remove(); }, 550); return; }
+    c.classList.add('lp-off'); setTimeout(function () { c.remove(); }, 400);
+  }
+  function key(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tear ? rip() : open(); } }
+  document.addEventListener('keydown', key);
+  if (tear) {
+    var grab = -1, moved = 0;
+    tab.addEventListener('pointerdown', function (e) { if (torn) return; grab = e.clientX - p * (innerWidth - 48); moved = 0; tab.setPointerCapture(e.pointerId); e.preventDefault(); });
+    tab.addEventListener('pointermove', function (e) { if (grab < 0 || torn) return; var q = Math.max(0, Math.min(1, (e.clientX - grab) / (innerWidth - 48))); if (Math.abs(q - p) > 0.002) moved = 1; cut(q); });
+    tab.addEventListener('pointerup', function () { if (grab < 0) return; grab = -1; if (!moved || p > 0.6) rip(); else glide(0, 350); });
+    strip.addEventListener('click', function (e) { if (e.target !== tab) rip(); });
+  }
+  setTimeout(ready, 5000);                       // loading or not, by 5 s it counts as ready
+  setTimeout(function () { tear ? rip() : open(); }, 7000);   // and by 7 s it opens
+  ['two_records', 'summary', 'photos'].forEach(function (f) {
+    fetch('data/' + f + '.json').then(function (r) { return r.text(); }).then(step, step);
+  });
+  var im = new Image(); im.onload = im.onerror = step; im.src = 'img/photos/gujarat-women-fetching-drinking-water-2013.jpg';
+  var F = document.fonts;
+  (F ? Promise.all([F.load("italic 400 1em 'Instrument Serif'"), F.load('400 1em Anton'), F.load("400 1em 'Fira Sans'")]).then(function () { return F.ready; }) : Promise.resolve()).then(step, step);
+})();
+</script>
+
+<svg class="lp-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="lp-title-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset=".3" style="stop-color: var(--red-hot)"/>
+      <stop offset=".82" style="stop-color: var(--red)"/>
+    </linearGradient>
+
+    <filter id="lp-chip-a" filterUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <feTurbulence type="fractalNoise" baseFrequency=".45 .9" numOctaves="2" seed="3" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -16 0 0 0 11.6" result="chips"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="2" seed="8" result="w"/>
+      <feColorMatrix in="w" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 -4 0 0 3.3" result="worn"/>
+      <feComposite in="chips" in2="worn" operator="in"/>
+    </filter>
+    <filter id="lp-chip-b" filterUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <feTurbulence type="fractalNoise" baseFrequency=".5 .8" numOctaves="2" seed="17" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -16 0 0 0 11.6" result="chips"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".03 .06" numOctaves="2" seed="29" result="w"/>
+      <feColorMatrix in="w" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 -4 0 0 3.3" result="worn"/>
+      <feComposite in="chips" in2="worn" operator="in"/>
+    </filter>
+
+    <g id="lp-crk-a" fill="none" stroke="#000" stroke-linejoin="miter">
+      <path vector-effect="non-scaling-stroke" stroke-width="1.7" d="M34 12L38 27L33 36L41 49L37 58L46 71L43 82L49 97"/>
+      <path vector-effect="non-scaling-stroke" stroke-width="1" d="M41 49L52 53L58 50L69 57L74 55"/>
+      <path vector-effect="non-scaling-stroke" stroke-width="1" d="M37 58L28 66L24 78L26 84"/>
+      <path fill="#000" stroke="none" d="M33 36L41 49L36 45.5zM46 71L43 82L47.4 77z"/>
+    </g>
+    <g id="lp-crk-b" fill="none" stroke="#000" stroke-linejoin="miter">
+      <path vector-effect="non-scaling-stroke" stroke-width="1.7" d="M3 63L17 60L26 65L39 59L51 64L63 58L77 63L97 57"/>
+      <path vector-effect="non-scaling-stroke" stroke-width="1" d="M39 59L44 47L41 38L45 30"/>
+      <path vector-effect="non-scaling-stroke" stroke-width="1" d="M63 58L68 70L66 81L72 93"/>
+      <path fill="#000" stroke="none" d="M26 65L39 59L33 65.5zM63 58L77 63L70 63.6z"/>
+    </g>
+    <g id="lp-crk-c" fill="none" stroke="#000" stroke-linejoin="miter">
+      <path vector-effect="non-scaling-stroke" stroke-width="1.7" d="M93 14L80 28L83 37L70 46L72 55L58 66L60 76L47 92"/>
+      <path vector-effect="non-scaling-stroke" stroke-width="1" d="M70 46L57 41L49 44L38 37L30 39"/>
+      <path vector-effect="non-scaling-stroke" stroke-width=".9" d="M72 55L84 62L88 74"/>
+      <path fill="#000" stroke="none" d="M83 37L70 46L79.5 44zM58 66L60 76L56 70.5z"/>
+    </g>
+    <g id="lp-crk-d" fill="none" stroke="#000" stroke-linejoin="miter">
+      <path vector-effect="non-scaling-stroke" stroke-width="1.3" d="M62 8L60 22L65 33L61 45L66 58L63 70"/>
+      <path vector-effect="non-scaling-stroke" stroke-width="1.7" d="M6 84L21 79L30 84L44 78L55 86L62 84"/>
+      <path vector-effect="non-scaling-stroke" stroke-width=".9" d="M21 79L18 68L23 59"/>
+      <path vector-effect="non-scaling-stroke" stroke-width=".9" d="M61 45L49 50L46 61"/>
+      <path fill="#000" stroke="none" d="M30 84L44 78L38 85.5zM60 22L65 33L60.6 29z"/>
+    </g>
+
+    <mask id="lp-crack-1" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff" filter="url(#lp-chip-a)"/><use href="#lp-crk-a"/></mask>
+    <mask id="lp-crack-2" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff" filter="url(#lp-chip-b)"/><use href="#lp-crk-b"/></mask>
+    <mask id="lp-crack-3" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff" filter="url(#lp-chip-a)"/><use href="#lp-crk-c"/></mask>
+    <mask id="lp-crack-4" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff" filter="url(#lp-chip-b)"/><use href="#lp-crk-d"/></mask>
+    <mask id="lp-crack-5" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff" filter="url(#lp-chip-a)"/><use href="#lp-crk-c" transform="translate(100 0) scale(-1 1)"/></mask>
+    <mask id="lp-crack-6" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff" filter="url(#lp-chip-b)"/><use href="#lp-crk-a" transform="translate(100 0) scale(-1 1)"/></mask>
+    <mask id="lp-crack-7" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff" filter="url(#lp-chip-a)"/><use href="#lp-crk-d" transform="translate(100 0) scale(-1 1)"/></mask>
+    <mask id="lp-crack-8" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff" filter="url(#lp-chip-b)"/><use href="#lp-crk-b" transform="translate(100 0) scale(-1 1)"/></mask>
+  </defs>
+</svg>
+
+<header class="site-head">
+  <a class="brand" href="index.html">Lag Phase</a>
+  <nav aria-label="Pages">
+    <a class="nav-play" href="check.html">Play: check a story</a>
+    <a href="two-records.html">Two records</a>
+    <a href="fix.html">What to fix</a>
+    <a href="ask.html">Ask</a>
+    <a href="index.html" aria-current="page">The story</a>
+    <a href="map.html">The map</a>
+    <a href="table.html">The table</a>
+    <a href="method.html">How we read it</a>
+    <a href="data/lag-phase-outbreaks.csv" download>Download the data</a>
+  </nav>
+</header>
+
+<main>
+
+<div class="tr" id="two" data-loading>
+
+  <section class="tr-screen tr-title" aria-labelledby="front-title">
+    <p class="tr-label">An AI auditor for India's outbreak record</p>
+    <h1 class="tr-claim" id="front-title">India's outbreaks in two records: the government's, and the news.</h1>
+    <p class="tr-body" id="two-sub">…</p>
+    <a class="tr-cue" href="#tr-year">Scroll</a>
+  </section>
+
+  <section class="tr-screen tr-year" id="tr-year" aria-labelledby="tr-year-label">
+    <p class="tr-label" id="tr-year-label"><span class="ic" data-ic="office-stamp-document" aria-hidden="true"></span>The government's weekly record, and the press record, week by week</p>
+    <div class="tr-chart" id="tr-chart">
+      <p class="lane-tag lane-tag-gov">The government's weekly record <span>outbreaks by the week they began</span></p>
+      <div class="lane lane-gov" id="two-gov" role="img" aria-label="Outbreaks in the government record for each week of the year. The record stops in October."></div>
+      <div class="lane-rule"></div>
+      <div class="lane lane-press" id="two-press" role="img" aria-label="Outbreaks in the press record for each week of the year, by whether the government record has them."></div>
+      <p class="lane-tag lane-tag-press">The news <span>one square for each outbreak, by the week it was reported</span></p>
+      <div class="tr-stop" id="tr-stop" hidden><p id="tr-stop-line">…</p></div>
+      <div class="lane-months" id="two-months" aria-hidden="true"></div>
+    </div>
+    <p class="two-key"><span><i class="k-gov"></i>government record, by the week outbreaks began</span><span><b class="both"></b>news, in both records</span><span><b class="missing"></b>news, not in the government record</span><span><b class="open"></b>too recent to judge</span><span><b class="after"></b>news, after the public record ends</span></p>
+  </section>
+
+  <section class="tr-screen tr-case" id="tr-case" hidden>
+    <p class="tr-label"><span class="ic" data-ic="newspaper-fold" aria-hidden="true"></span>One case</p>
+    <p class="tr-line tr-place" id="case-head">…</p>
+    <div class="case-pair">
+      <div class="case-side">
+        <a class="case-cut case-cut-news" id="case-clip" target="_blank" rel="noopener" hidden>
+          <span class="case-paper">
+            <span class="case-mast" id="case-mast">…</span>
+            <span class="case-dateline"><span id="case-dateline-place">…</span><span id="case-dateline-day">…</span></span>
+            <span class="case-headline" id="case-headline">…</span>
+          </span>
+        </a>
+        <p class="tr-line"><span class="tr-huge" id="case-news">…</span> deaths in the news.</p>
+        <p class="tr-line"><span class="tr-huge" id="case-official">…</span> confirmed by officials.</p>
+      </div>
+      <div class="case-side">
+        <a class="case-cut case-cut-gov" id="case-doc" target="_blank" rel="noopener" hidden>
+          <span class="case-paper">
+            <span class="case-slip" id="case-slip">…</span>
+            <span class="case-row"><img id="case-doc-img" alt=""><span class="case-ring" aria-hidden="true"></span></span>
+          </span>
+        </a>
+        <p class="tr-line"><span class="tr-huge red" id="case-record">…</span> in the government's record.</p>
+        <p class="tr-cap" id="case-doc-cap"></p>
+      </div>
+    </div>
+    <p class="tr-small" id="case-small">…</p>
+    <p class="tr-links"><a id="case-news-link" target="_blank" rel="noopener">Open the news report</a><a id="case-gov-link" target="_blank" rel="noopener">Open the government page</a></p>
+    <p class="tr-links"><a href="check.html#deal=MP/IND/2026/01/16">Think you can tell which stories the record lists? Check seven yourself.</a></p>
+  </section>
+
+  <section class="tr-screen tr-one">
+    <p class="tr-label"><span class="ic" data-ic="time-hourglass-triangle" aria-hidden="true"></span>The news, against the government's weekly report</p>
+    <p class="tr-huge tr-mega" id="ahead-n">…</p>
+    <p class="tr-body">For half of the outbreaks in both records, the news had reported it at least this long before the government's weekly report was even made.</p>
+    <p class="tr-small" id="ahead-small">…</p>
+  </section>
+
+  <section class="tr-screen tr-deaths">
+    <p class="tr-label"><span class="ic" data-ic="notes-paper" aria-hidden="true"></span>Deaths</p>
+    <div class="tr-pair">
+      <p><span class="tr-huge" id="d-press">…</span><span class="tr-cap">deaths in the news</span></p>
+      <p><span class="tr-huge red" id="d-record">…</span><span class="tr-cap">in the government's rows</span></p>
+    </div>
+    <p class="tr-small" id="d-small">…</p>
+  </section>
+
+  <section class="tr-screen tr-after">
+    <p class="tr-label"><span class="ic" data-ic="calendar-date" aria-hidden="true"></span>After the record ends</p>
+    <p class="tr-huge tr-mega light" id="after-n">…</p>
+    <p class="tr-body" id="after-line">…</p>
+    <div class="wall" id="after-wall" role="group" aria-label="Headlines of news reports of outbreaks since the government's public record ends" hidden></div>
+    <p class="tr-links"><a href="map.html?view=two-records">Watch it on the map</a></p>
+  </section>
+
+  <section class="tr-screen tr-count">
+    <p class="tr-label"><span class="ic" data-ic="archive-drawer-1" aria-hidden="true"></span>Held against each other</p>
+    <p class="tr-body" id="two-held">…</p>
+    <div class="two-counts">
+      <p><span class="two-n" id="n-both">…</span>in both records</p>
+      <p><span class="two-n" id="n-other">…</span>in the record under another disease</p>
+      <p class="red"><span class="two-n" id="n-missing">…</span>not in the government record</p>
+      <p><span class="two-n" id="n-after">…</span>after the public record ends</p>
+    </div>
+    <p class="tr-small" id="two-limits">…</p>
+    <p class="tr-links"><a href="two-records.html">See every outbreak in both records</a></p>
+  </section>
+
+  <section class="tr-screen tr-fix" id="tr-fix" hidden>
+    <p class="tr-label"><span class="ic" data-ic="notes-paper" aria-hidden="true"></span>What to fix</p>
+    <p class="tr-claim tr-fix-line">So here is the list.</p>
+    <div class="tr-triple">
+      <p><span class="tr-huge red" id="fix-add">…</span><span class="tr-cap">outbreaks to check and add</span></p>
+      <p><span class="tr-huge" id="fix-deaths">…</span><span class="tr-cap">death counts to check</span></p>
+      <p><span class="tr-huge" id="fix-since">…</span><span class="tr-cap">reported since the public record ends</span></p>
+    </div>
+    <p class="tr-body">Each State gets its own sheet, with the news page and the government page for every item.</p>
+    <p class="tr-links"><a href="fix.html">Open your State's list</a><a href="ask.html">Or ask it in your own words</a></p>
+  </section>
+
+  <section class="tr-screen tr-photos" id="tr-photos" hidden>
+    <p class="tr-label"><span class="ic" data-ic="view-eye-1" aria-hidden="true"></span>Where they start</p>
+    <h2 class="tr-claim starts-claim">What the news outbreaks of 2026 were.</h2>
+    <div class="frames" id="frames"></div>
+    <p class="starts-note"><span id="starts-share">These three kinds make up <span id="starts-part">…</span> of the <span id="starts-all">…</span> outbreaks in the news. </span>The photographs show the kind of place, not an outbreak: none is a picture of an outbreak of 2026, and no outbreak is linked to the places shown.</p>
+  </section>
+</div>
+
+<section class="front" id="front" aria-label="The auditor's instruments">
+
+    <article class="panel dark tr-screen" id="dark" hidden aria-labelledby="dark-title">
+      <h2 class="tr-label" id="dark-title"><span class="ic" data-ic="view-eye-off" aria-hidden="true"></span>In the dark right now</h2>
+      <p class="dark-n"><span class="dark-num" id="dark-num">…</span></p>
+      <p class="tr-body dark-line">outbreaks have probably begun in India that are not in the public record yet.</p>
+      <figure class="dark-strip">
+        <div class="dark-bars" id="dark-bars" aria-hidden="true"></div>
+        <div class="dark-axis" aria-hidden="true"><span id="dark-from">…</span><span id="dark-to">…</span></div>
+        <figcaption class="dark-key"><span class="dk dk-in">In the record, by week</span><span class="dk dk-out">Expected, not yet listed</span></figcaption>
+      </figure>
+      <p class="tr-small">The public record ends on <span class="n" id="dark-ends">…</span>. Estimate: about <span class="n" id="dark-about">…</span>, likely between <span class="n" data-k="likely_range.0">…</span> and <span class="n" data-k="likely_range.1">…</span>. Tested by hiding past reports: off by <span class="n" data-k="test.headline.median_error_pct">…</span>% in the middle case.</p>
+      <p class="tr-links"><a href="method.html#dark-count">How it is made and tested</a></p>
+    </article>
+
+    <article class="panel press" id="press" hidden aria-labelledby="press-title">
+      <div class="tr-screen pc-case">
+        <h2 class="tr-label" id="press-title"><span class="ic" data-ic="newspaper-fold" aria-hidden="true"></span>Press against record</h2>
+        <p class="tr-body press-head">We checked <span class="n" data-k="outbreaks_checked">…</span> outbreaks the press reported with deaths. <span class="n" data-k="not_found">…</span> are not in the national weekly record. <span class="n" data-k="under_another_name">…</span> are there under another name.</p>
+        <div class="vs" id="press-lead" hidden>
+          <p class="tr-line tr-place vs-place" id="lead-place">…</p>
+          <div class="vs-side vs-press">
+            <p class="tr-cap">The press, <span id="lead-when">…</span></p>
+            <p class="vs-big"><span class="tr-huge" data-l="deaths_reported">…</span><span class="tr-line">deaths reported</span></p>
+            <p class="tr-small">cholera, <span class="n" data-l="deaths_reported">…</span> deaths reported (official count <span class="n" data-l="deaths_official">…</span>), <span class="n" data-l="cases_reported">…</span> ill.</p>
+            <p class="tr-links"><a id="lead-press-link" target="_blank" rel="noopener">The press report</a></p>
+          </div>
+          <div class="vs-side vs-record">
+            <p class="tr-cap">The national weekly record</p>
+            <p class="vs-big"><span class="tr-huge red" data-l="record_deaths_any_kind">…</span><span class="tr-line">deaths</span></p>
+            <p class="tr-small"><span data-l="record_disease">…</span>. <span class="n" data-l="cases_on_record">…</span> cases. <span class="n" data-l="record_deaths_any_kind">…</span> deaths.</p>
+            <p class="tr-links"><a id="lead-record-link" target="_blank" rel="noopener">The weekly report page</a></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tr-screen pc-rows">
+        <h3 class="tr-label press-sub">Not in the national weekly record</h3>
+        <ul class="press-list" id="press-missing"></ul>
+        <template id="press-item">
+          <li>
+            <span class="miss-place"><span data-m="district"></span>, <span data-m="state"></span></span>
+            <span class="miss-what"><span data-m="disease"></span>, <span class="m" data-m="year"></span></span>
+            <span class="miss-deaths"><span class="m" data-m="deaths"></span> <span data-m="deaths-w">deaths</span> reported</span>
+            <a class="miss-link" data-m="link" target="_blank" rel="noopener">Press report</a>
+          </li>
+        </template>
+        <p class="tr-small">A chosen list of well-documented outbreaks, not a random sample. A press count can be wrong. The claim is only that the public weekly record does not show it.</p>
+        <p class="tr-links"><a href="method.html#press">How the press was checked</a></p>
+      </div>
+    </article>
+
+    <article class="panel look tr-screen" id="look" aria-labelledby="look-title">
+      <h2 class="tr-label" id="look-title"><span class="ic" data-ic="search-magnifier" aria-hidden="true"></span>Look up a district</h2>
+      <form class="look-form" id="look-form" action="app.html" autocomplete="off">
+        <label class="vh" for="look-q">District</label>
+        <input type="search" id="look-q" list="look-list" placeholder="Type a district" spellcheck="false" enterkeyhint="go">
+        <datalist id="look-list"></datalist>
+        <button type="submit" class="look-go">Look up</button>
+      </form>
+      <p class="look-said" id="look-said" role="status" aria-live="polite"></p>
+    </article>
+</section>
+
+<section class="screen title" id="title" data-no-reveal>
+  <div class="title-photo" aria-hidden="true"></div>
+  <div class="title-wall" id="title-wall" aria-hidden="true"></div>
+  <p class="title-kicker">Here begins the whole record: every weekly report, <span data-n="first_week.0" data-f="raw">…</span> to <span data-n="last_week.0" data-f="raw">…</span></p>
+  <div class="title-word" role="heading" aria-level="2" aria-label="Lag Phase">
+    <span class="word" aria-hidden="true">
+      <svg class="glyph" style="--w: 69" viewBox="15.5 16 69 66" preserveAspectRatio="none" focusable="false"><text x="17.5" y="80" textLength="65" lengthAdjust="spacingAndGlyphs" fill="url(#lp-title-red) #c1272d" mask="url(#lp-crack-1)">L</text></svg>
+      <svg class="glyph" style="--w: 84" viewBox="8 16 84 66" preserveAspectRatio="none" focusable="false"><text x="10" y="80" textLength="80" lengthAdjust="spacingAndGlyphs" fill="url(#lp-title-red) #c1272d" mask="url(#lp-crack-2)">A</text></svg>
+      <svg class="glyph" style="--w: 84" viewBox="8 16 84 66" preserveAspectRatio="none" focusable="false"><text x="10" y="80" textLength="80" lengthAdjust="spacingAndGlyphs" fill="url(#lp-title-red) #c1272d" mask="url(#lp-crack-3)">G</text></svg>
+    </span>
+    <span class="word" aria-hidden="true">
+      <svg class="glyph" style="--w: 82" viewBox="9 16 82 66" preserveAspectRatio="none" focusable="false"><text x="11" y="80" textLength="78" lengthAdjust="spacingAndGlyphs" fill="url(#lp-title-red) #c1272d" mask="url(#lp-crack-4)">P</text></svg>
+      <svg class="glyph" style="--w: 86" viewBox="7 16 86 66" preserveAspectRatio="none" focusable="false"><text x="9" y="80" textLength="82" lengthAdjust="spacingAndGlyphs" fill="url(#lp-title-red) #c1272d" mask="url(#lp-crack-5)">H</text></svg>
+      <svg class="glyph" style="--w: 84" viewBox="8 16 84 66" preserveAspectRatio="none" focusable="false"><text x="10" y="80" textLength="80" lengthAdjust="spacingAndGlyphs" fill="url(#lp-title-red) #c1272d" mask="url(#lp-crack-6)">A</text></svg>
+      <svg class="glyph" style="--w: 80" viewBox="10 16 80 66" preserveAspectRatio="none" focusable="false"><text x="12" y="80" textLength="76" lengthAdjust="spacingAndGlyphs" fill="url(#lp-title-red) #c1272d" mask="url(#lp-crack-7)">S</text></svg>
+      <svg class="glyph" style="--w: 72" viewBox="14 16 72 66" preserveAspectRatio="none" focusable="false"><text x="16" y="80" textLength="68" lengthAdjust="spacingAndGlyphs" fill="url(#lp-title-red) #c1272d" mask="url(#lp-crack-8)">E</text></svg>
+    </span>
+  </div>
+  <div class="stats">
+    <p class="stat"><span class="stat-n" data-n="all.outbreaks" data-count>…</span><span class="stat-l">Outbreaks on record</span></p>
+    <p class="stat"><span class="stat-n" data-n="all.late" data-count>…</span><span class="stat-l">Listed as reported late</span></p>
+  </div>
+  <a class="cue" href="#one-case">Scroll</a>
+  <p class="title-photo-cap" id="title-photo-cap">Behind the title: three wall telephones. Photograph by Pavan Trikutam, 2014, Wikimedia Commons, public domain (CC0).</p>
+</section>
+
+<section class="screen one-case" id="one-case" hidden data-needs="featured_cases.0">
+  <h2>One case</h2>
+  <div class="file" id="case-one">
+    <article class="card case-card">
+      <header class="card-head">
+        <span class="card-kind">Case file</span>
+        <span class="ref" data-c="ref">…</span>
+      </header>
+      <dl class="fields">
+        <div><dt>District</dt><dd data-c="district">…</dd></div>
+        <div><dt>State</dt><dd data-c="state">…</dd></div>
+        <div class="wide"><dt>Disease</dt><dd data-c="disease">…</dd></div>
+        <div><dt>Began</dt><dd class="m" data-c="start">…</dd></div>
+        <div><dt>Date reported</dt><dd class="m blank" data-c="reported">not printed</dd></div>
+        <div><dt>Cases</dt><dd class="m" data-c="cases">…</dd></div>
+        <div><dt>Deaths</dt><dd class="m" data-c="deaths">…</dd></div>
+        <div class="wide"><dt>Report</dt><dd class="m" data-c="week">…</dd></div>
+      </dl>
+      <div class="card-foot">
+        <a data-c="link" target="_blank" rel="noopener">Open the report</a>
+        <p class="stamp" data-only="late">Reported late</p>
+      </div>
+    </article>
+
+    <div class="wait-one">
+      <p class="clock">
+        <span class="vh"><span data-only="late">at least </span><span data-c="delay">…</span></span>
+        <span class="clock-face" aria-hidden="true">
+          <span class="clock-pre" data-only="late">at least</span>
+          <span class="clock-n" data-c="clock">…</span>
+          <span class="clock-unit" data-c="unit"></span>
+        </span>
+      </p>
+      <div class="tl" aria-hidden="true">
+        <div class="tl-track"><span class="tl-bar"><span class="tl-fill"></span></span><span class="tl-open" data-only="late"></span></div>
+        <div class="tl-ends">
+          <span>Began <b data-c="start">…</b></span>
+          <span data-only="late">Report for <b data-c="week">…</b></span>
+          <span data-only="on_time">Reported <b data-c="reported-date">…</b></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen lancet" id="lancet">
+  <div class="cite" data-slot="main-chat:lancet-line">
+    <p>In 2025 a study of the zoonotic outbreaks in these same reports, in <a href="https://doi.org/10.1016/j.lansea.2025.100601" target="_blank" rel="noopener">The Lancet Regional Health – Southeast Asia</a>, could not work out the delay. The weekly reports, its authors wrote, "lack key information, including the date of outbreak onset and the date of reporting for delayed outbreaks, which prevented us from calculating the median reporting delay."</p>
+  </div>
+</section>
+
+<section class="screen" id="question">
+  <p class="q" role="heading" aria-level="2">How long does a country take to notice an outbreak?</p>
+</section>
+
+<section class="screen" id="record">
+  <p class="say">The answer has been written down every week since <span class="n" data-n="first_week.0" data-f="raw">…</span>.</p>
+  <div class="tally">
+    <div><span class="big" data-n="reports_read">…</span><span class="label">Weekly government reports</span></div>
+    <div><span class="big" data-n="all.outbreaks">…</span><span class="label">Outbreaks</span></div>
+  </div>
+  <div class="row-sketch" aria-hidden="true"><span>Began</span><i></i><span>Reported</span></div>
+  <p class="say">Nobody had added them up.</p>
+</section>
+
+<section class="screen" id="split">
+  <div class="split">
+    <div class="on-time">
+      <span class="tag">On time</span>
+      <span class="big" data-n="all.on_time">…</span>
+      <p>outbreaks carry both dates.</p>
+    </div>
+    <div class="late">
+      <span class="tag">Listed late</span>
+      <span class="big" data-n="all.late">…</span>
+      <p>more are listed as “reported late”. For these the report prints no reporting date.</p>
+    </div>
+  </div>
+  <div class="split-bar" id="split-bar" aria-hidden="true"><span class="seg-on"></span><span class="seg-late"></span></div>
+  <p class="say">That is <span class="n" data-n="all.late_share_pct">…</span>% of all outbreaks on record.</p>
+</section>
+
+<section class="screen delays" id="delay">
+  <h2>Days of delay</h2>
+  <div class="delay-row" data-bar-group>
+    <div class="delay-fig">
+      <span class="who">On time: carry both dates</span>
+      <p class="lead">Half were reported within</p>
+      <span class="delay-n"><span data-days="all.on_time_median_days">…</span></span>
+      <span class="wait" aria-hidden="true"><i data-bar="all.on_time_median_days"></i></span>
+    </div>
+    <div class="delay-fig late">
+      <span class="who">Listed as “reported late”</span>
+      <p class="lead">Half took</p>
+      <span class="delay-n"><small>at least</small><span data-days="all.late_median_at_least_days">…</span></span>
+      <span class="wait open" aria-hidden="true"><i data-bar="all.late_median_at_least_days"></i></span>
+    </div>
+    <div class="delay-fig late">
+      <span class="who">Listed as “reported late”</span>
+      <p class="lead">One in ten took</p>
+      <span class="delay-n"><small>at least</small><span data-days="all.late_p90_at_least_days">…</span></span>
+      <span class="wait open" aria-hidden="true"><i data-bar="all.late_p90_at_least_days"></i></span>
+    </div>
+  </div>
+  <p class="aside" data-slot="main-chat:comparison-line" data-needs="all.late_median_at_least_days,all.late_p90_at_least_days">The global 7-1-7 target allows seven days to detect an outbreak. Half of the outbreaks on the late list took at least <span class="n" data-n="all.late_median_at_least_days" data-unit="day">…</span> to reach the national record. One in ten took at least <span class="n" data-n="all.late_p90_at_least_days" data-unit="day">…</span>.</p>
+</section>
+
+<section class="screen map-screen" id="map" data-no-reveal>
+  <p class="say">Each outbreak is a pale mark until the day it was reported, then it turns red and fades.</p>
+  <div class="map-frame" id="map-mount"></div>
+  <p class="map-note" id="map-missing" hidden>The map will appear here.</p>
+  <p class="map-play"><a class="play" href="map.html?game=1">Play: beat the record</a></p>
+</section>
+
+<section class="screen" id="years">
+  <h2>Year by year</h2>
+  <figure class="years">
+    <div class="years-head" id="years-head">
+      <span>Year</span>
+      <span>Listed as reported late, % of outbreaks</span>
+      <span>Typical delay when reported on time</span>
+    </div>
+    <div class="years-chart" id="years-chart"></div>
+    <figcaption class="source">Source: IDSP weekly outbreak reports, Government of India</figcaption>
+  </figure>
+</section>
+
+<section class="screen fix" id="fix" hidden data-needs="reporting_system_change_year,before_change.late_share_pct,since_change.late_share_pct,before_change.on_time_same_day_pct,since_change.on_time_same_day_pct">
+  <h2>Did the new system fix it?</h2>
+  <figure class="ba" id="fix-chart">
+    <p class="ba-label">Listed as reported late, % of outbreaks</p>
+    <div class="ba-plot" data-series="late_share_pct"></div>
+    <p class="ba-label">On-time outbreaks with no gap between start and report, %</p>
+    <div class="ba-plot" data-series="on_time_same_day_pct"></div>
+    <figcaption class="source">Source: IDSP weekly outbreak reports, Government of India</figcaption>
+  </figure>
+  <p class="aside" data-slot="main-chat:2021-line">Before <span class="n" data-n="reporting_system_change_year" data-f="raw">…</span>, <span class="n" data-n="before_change.late_share_pct">…</span>% of outbreaks were on the late list. Since the new real-time system came in that year, <span class="n" data-n="since_change.late_share_pct">…</span>%. Same-day reports rose from <span class="n" data-n="before_change.on_time_same_day_pct">…</span>% to <span class="n" data-n="since_change.on_time_same_day_pct">…</span>%, but within a few months of 2023, in every disease at once, as the weekly lists changed: more likely how start dates are written than outbreaks caught faster.</p>
+</section>
+
+<section class="screen" id="slowest">
+  <h2>Where most outbreaks took over a week</h2>
+  <p class="caption">Share of outbreaks that took more than 7 days</p>
+  <ol class="slow" id="slow-list"></ol>
+  <template id="slow-item">
+    <li>
+      <span class="rank" aria-hidden="true"></span>
+      <a class="name" data-k="name" href="table.html#states"></a>
+      <span class="pct"><small>at least</small><span class="v"><span data-k="pct"></span>%</span></span>
+      <span class="track" aria-hidden="true"><span data-k="bar"></span></span>
+      <span class="what"><span data-k="outbreaks"></span> <span data-k="outbreaks-w" data-one="outbreak">outbreaks</span></span>
+    </li>
+  </template>
+  <p class="source">Source: IDSP weekly outbreak reports, Government of India</p>
+  <a class="more" href="table.html#states">Every state, district and disease →</a>
+</section>
+
+<section class="screen" id="cases" hidden data-needs="featured_cases.0">
+  <h2>Case files</h2>
+  <p class="caption" data-slot="main-chat:case-files-line">Examples, each checked by eye against the page of the government report it was read from. They are examples, not the longest delays on record.</p>
+  <ol class="case-grid" id="case-list"></ol>
+  <template id="case-item">
+    <li class="case">
+      <span class="ref" data-k="ref"></span>
+      <span class="place" data-k="place"></span>
+      <span class="disease" data-k="disease"></span>
+      <span class="meta">Began <span class="m" data-k="start"></span></span>
+      <span class="meta"><span class="m" data-k="cases"></span> <span data-k="cases-w" data-one="case">cases</span> · <span class="m" data-k="deaths"></span> <span data-k="deaths-w" data-one="death">deaths</span></span>
+      <span class="delay"><small data-k="floor">at least</small><b data-k="delay"></b></span>
+      <a data-k="link" target="_blank" rel="noopener">Open the report</a>
+    </li>
+  </template>
+</section>
+
+<section class="screen deaths" id="deaths" hidden data-needs="deaths_checked.deaths,deaths_checked.deaths_in_late,deaths_checked.late_share_of_deaths_pct,late_deaths_like_with_like.times">
+  <div class="toll-text" data-slot="main-chat:deaths-line">
+    <p class="say">These reports count <span class="n" data-n="deaths_checked.deaths">…</span> deaths.</p>
+    <p class="say toll-line"><span class="toll" data-n="deaths_checked.deaths_in_late">…</span> of them were in outbreaks that reached the record late.</p>
+    <p class="say">That is <span class="n" data-n="deaths_checked.late_share_of_deaths_pct">…</span>% of the deaths, in <span class="n" data-n="all.late_share_pct">…</span>% of the outbreaks.</p>
+    <p class="aside">Part of that gap is that late listing was commoner in earlier years and for deadlier diseases. Compared with on-time outbreaks of the same year and disease, late-listed ones recorded <span class="n" data-n="late_deaths_like_with_like.times">…</span> times the deaths.</p>
+    <p class="say">The record does not show whether the delay cost lives; it shows where they were lost while nobody above the district knew.</p>
+  </div>
+</section>
+
+<section class="screen waited" id="waited" hidden aria-labelledby="waited-title" data-needs="deaths_by_delay.all.0.with_a_death_pct,deaths_by_delay.all.3.with_a_death_pct,deaths_by_delay.only_outbreaks_with_both_dates_printed.0.with_a_death_pct,deaths_by_delay.only_outbreaks_with_both_dates_printed.3.with_a_death_pct,deaths_by_delay.all_without_encephalitis.6.with_a_death_pct">
+  <h2 id="waited-title">The longer it waited</h2>
+  <figure class="steps" id="waited-chart" data-n-word="n =" data-suffix="%" aria-labelledby="waited-title"></figure>
+  <p class="source">Source: IDSP weekly outbreak reports, Government of India</p>
+  <div class="waited-text" data-slot="main-chat:deaths-by-delay">
+    <p class="say">Of the outbreaks reported within a day, <span class="n" data-n="deaths_by_delay.all.0.with_a_death_pct">…</span>% had at least one death. Of those that took one to two weeks to reach the record, <span class="n" data-n="deaths_by_delay.all.3.with_a_death_pct">…</span>%. After that the share stays about level.</p>
+    <p class="aside">It holds when only outbreaks with both dates printed are counted (<span class="n" data-n="deaths_by_delay.only_outbreaks_with_both_dates_printed.0.with_a_death_pct">…</span>% within a day, <span class="n" data-n="deaths_by_delay.only_outbreaks_with_both_dates_printed.3.with_a_death_pct">…</span>% at 8 to 14 days), and inside single diseases.</p>
+    <p class="aside">The last bar stands higher mostly because of encephalitis outbreaks, which nearly always record a death. Without them it is <span class="n" data-n="deaths_by_delay.all_without_encephalitis.6.with_a_death_pct">…</span>%.</p>
+    <p class="aside">This shows what goes together, not what caused what. Deaths are counted up to the day an outbreak is written down, so a later report has had more days to record one, and a place far from a hospital is also far from a reporting desk. Late-listed outbreaks are placed by their floor, so some belong further right.</p>
+  </div>
+</section>
+
+<section class="screen" id="check" hidden data-needs="check.rows_checked,check.rows_matched,check.match_pct,check.start_dates_checked,check.start_dates_matched">
+  <h2>How we checked it</h2>
+  <p class="say long" data-slot="main-chat:accuracy">A second reader checked <span class="n" data-n="check.rows_checked">…</span> rows blind against pictures of the original pages, without seeing what the reader had got. <span class="n" data-n="check.rows_matched">…</span> matched the page in every field (<span class="n" data-n="check.match_pct">…</span>%). Across all rounds of the check, the start date matched in <span class="n" data-n="check.start_dates_matched">…</span> of <span class="n" data-n="check.start_dates_checked">…</span> rows. Every row that did not match is listed on the How we read it page.</p>
+  <a class="more" href="method.html#check">How we read it →</a>
+</section>
+
+<section class="screen" id="limits">
+  <h2>What this cannot tell you</h2>
+  <ul class="limits">
+    <li>It is not an early warning. The reports come out weeks after the events.</li>
+    <li>Late delays are floors: at least that long, perhaps far longer.</li>
+    <li>Outbreaks nobody reported are not here.</li>
+  </ul>
+  <a class="more" href="method.html">How we read it →</a>
+</section>
+
+<section class="screen" id="line">
+  <p class="last">Every outbreak map shows where the disease is. <em>This one shows how long it took anyone to notice.</em></p>
+  <p class="cta"><a class="open-data" href="app.html" data-fallback="table.html">Open the map</a></p>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <nav aria-label="Site">
+    <a class="nav-play" href="check.html">Play: check a story</a>
+    <a href="two-records.html">Two records</a>
+    <a href="fix.html">What to fix</a>
+    <a href="ask.html">Ask</a>
+    <a href="index.html">The story</a>
+    <a href="map.html">The map</a>
+    <a href="table.html">The table</a>
+    <a href="method.html">How we read it</a>
+    <a href="data/lag-phase-outbreaks.csv" download>Download the data</a>
+    <a href="https://idsp.mohfw.gov.in/index4.php?lang=1&amp;level=0&amp;linkid=406&amp;lid=3689">Source: IDSP weekly outbreak reports, Government of India</a>
+    <a href="https://github.com/Aksharaditya/lag-phase">Code and data</a>
+    <a href="https://www.streamlinehq.com">Icons: Freehand by Streamline, CC BY 4.0</a>
+  </nav>
+</footer>
+
+<p class="load-error" id="load-error" hidden>The numbers did not load. This page reads them from <code>data/</code>, so open it through a web server, not as a file.</p>
+
+</body>
+</html>

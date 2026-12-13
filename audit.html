@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The audit | Lag Phase</title>
+<meta name="description" content="India's outbreaks of 2026 in two records: the government's weekly reports and the news.">
+<link rel="canonical" href="https://lag-phase.onrender.com/audit.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lag Phase">
+<meta property="og:title" content="The audit | Lag Phase">
+<meta property="og:description" content="India's outbreaks of 2026 in two records: the government's weekly reports and the news.">
+<meta property="og:url" content="https://lag-phase.onrender.com/audit.html">
+<meta property="og:image" content="https://lag-phase.onrender.com/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/site.css?v=200000">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0808">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0808'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23c1272d'/%3E%3C/svg%3E">
+<style>
+/* This page is Main Chat's plain version of the two new instruments. The Better UI chat owns the look
+   and may restyle or lift any of it; the numbers and sentences are read from data/ and stay as written. */
+.audit { max-width: 62rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+.audit h1 { color: var(--white); font-size: clamp(1.7rem, 4vw, 2.6rem); line-height: 1.1; margin: 0 0 .5rem; }
+.audit .sub { max-width: 44rem; margin: 0 0 2.5rem; }
+.panel { border-top: 1px solid var(--line); padding: 2rem 0; }
+.panel h2 { font-size: .95rem; font-weight: 600; color: var(--ink); margin: 0 0 1rem; }
+.big { font-family: var(--mono); font-size: clamp(3.5rem, 13vw, 8rem); line-height: 1; color: var(--white); font-variant-numeric: tabular-nums; }
+.after-big { color: var(--white); font-size: 1.15rem; max-width: 34rem; margin: .5rem 0 1rem; }
+.small { font-size: .9rem; max-width: 46rem; }
+.bars { display: flex; align-items: flex-end; gap: 2px; height: 90px; margin: 1.5rem 0 .4rem; max-width: 46rem; }
+.bars span { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; min-width: 2px; }
+.bars i { display: block; background: var(--ink); }
+.bars b { display: block; border: 1px solid var(--red-hot); border-bottom: 0; box-sizing: border-box; }
+.key { font-size: .8rem; display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.key i { display: inline-block; width: .8em; height: .8em; background: var(--ink); margin-right: .4em; vertical-align: -1px; }
+.key b { display: inline-block; width: .8em; height: .8em; border: 1px solid var(--red-hot); box-sizing: border-box; margin-right: .4em; vertical-align: -1px; }
+.counts { display: flex; gap: 2.5rem; flex-wrap: wrap; margin: 0 0 1.5rem; }
+.counts div span { display: block; font-family: var(--mono); font-size: 2.6rem; line-height: 1; color: var(--white); }
+.counts div.red span { color: var(--red-hot); }
+.versus { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--line); margin: 0 0 1.5rem; }
+.versus > div { padding: 1.1rem 1.2rem; }
+.versus > div + div { border-left: 1px solid var(--line); }
+.versus h3 { font-size: .8rem; font-weight: 600; margin: 0 0 .6rem; color: var(--ink); }
+.versus p { margin: 0 0 .4rem; }
+.versus .fig { font-family: var(--mono); color: var(--white); font-size: 1.35rem; line-height: 1.25; }
+@media (max-width: 640px) { .versus { grid-template-columns: 1fr; } .versus > div + div { border-left: 0; border-top: 1px solid var(--line); } }
+.missing { list-style: none; padding: 0; margin: 0 0 1.25rem; max-width: 46rem; }
+.missing li { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+.missing .n { font-family: var(--mono); color: var(--white); white-space: nowrap; }
+.audit a { color: var(--white); }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <a class="brand" href="index.html">Lag Phase</a>
+  <nav aria-label="Pages">
+    <a class="nav-play" href="check.html">Play: check a story</a>
+    <a href="two-records.html">Two records</a>
+    <a href="audit.html" aria-current="page">The audit</a>
+    <a href="index.html">The story</a>
+    <a href="map.html">The map</a>
+    <a href="table.html">The table</a>
+    <a href="method.html">How we read it</a>
+    <a href="data/lag-phase-outbreaks.csv" download>Download the data</a>
+  </nav>
+</header>
+<main class="audit">
+
+<h1>An AI auditor for India's outbreak record</h1>
+<p class="sub">Every outbreak map shows where the disease is. This one shows how long it took anyone to notice, and what never reached the record at all.</p>
+
+<section class="panel" aria-labelledby="dark-h">
+  <h2 id="dark-h">In the dark right now</h2>
+  <div class="big" id="dark-n">…</div>
+  <p class="after-big">outbreaks have probably begun in India that are not in the public record yet.</p>
+  <p class="small" id="dark-line">…</p>
+  <div class="bars" id="dark-bars" role="img" aria-label="Outbreaks by the week they began: those already in the record, and those expected but not yet listed"></div>
+  <p class="key"><span><i></i>in the record</span><span><b></b>expected, not yet listed</span><span id="dark-span"></span></p>
+  <p class="small" id="dark-test">…</p>
+  <p class="small">It counts gaps in the public record. It does not say where an outbreak is, and it is not an early warning. <a href="method.html#dark-count">How it is made and tested</a></p>
+</section>
+
+<section class="panel" aria-labelledby="press-h">
+  <h2 id="press-h">Press against record</h2>
+  <p class="after-big" id="press-lead">…</p>
+  <div class="counts">
+    <div><span id="pc-found">…</span>in the record</div>
+    <div class="red"><span id="pc-other">…</span>under another name</div>
+    <div class="red"><span id="pc-missing">…</span>not in the record</div>
+  </div>
+  <div class="versus" id="jajpur" hidden>
+    <div>
+      <h3>The press and the state, June 2025</h3>
+      <p class="fig" id="j-press">…</p>
+      <p class="small" id="j-press-note">…</p>
+    </div>
+    <div>
+      <h3>The national weekly outbreak record, the same week</h3>
+      <p class="fig" id="j-record">…</p>
+      <p class="small" id="j-record-note">…</p>
+    </div>
+  </div>
+  <h2>Reported with deaths. Not in the national weekly record.</h2>
+  <ul class="missing" id="press-missing"></ul>
+  <p class="small" id="press-deaths">…</p>
+  <p class="small">An AI model read the news for outbreaks reported with deaths and was told not to open the weekly reports. Plain code then looked each one up, and every "not in the record" was read by eye on the government pages. A chosen list of well-documented outbreaks, not a random sample. A press count can be wrong. The claim is only that the public weekly record does not show it. <a href="method.html#press">The full table and how it was checked</a></p>
+</section>
+
+<section class="panel" aria-labelledby="silent-h">
+  <h2 id="silent-h">Who reported at all</h2>
+  <div class="big" id="silent-n">…</div>
+  <p class="after-big" id="silent-after">…</p>
+  <svg id="silent-chart" viewBox="0 0 720 220" role="img" aria-label="States and Union Territories that sent a weekly report, by year: all that reported, and those with an outbreak to report" style="width:100%;max-width:46rem;height:auto;display:block;margin:1rem 0 .4rem"></svg>
+  <p class="key"><span><i style="background:var(--white)"></i>sent a report, typical week</span><span><i></i>had an outbreak to report</span><span>the gap between them: "nothing to report" returns</span></p>
+  <p class="small" id="silent-line">…</p>
+  <p class="small">Printed on the first page of every weekly report. The reports do not say why the "nothing to report" returns stopped; it may be a change in what is counted. Either way the record can no longer tell a State where nothing happened from a State that did not report. <a href="method.html#silence">How it was read</a></p>
+</section>
+
+<section class="panel" aria-labelledby="look-h">
+  <h2 id="look-h">Look up a district</h2>
+  <p class="small">Every outbreak on record for one district, how long each took to be reported, and a link from each to the page of the government report it was read from. <a href="app.html">Open the look-up</a> · <a href="map.html">Watch the map</a></p>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <nav aria-label="Site">
+    <a class="nav-play" href="check.html">Play: check a story</a>
+    <a href="two-records.html">Two records</a>
+    <a href="index.html">The story</a>
+    <a href="map.html">The map</a>
+    <a href="table.html">The table</a>
+    <a href="method.html">How we read it</a>
+    <a href="data/lag-phase-outbreaks.csv" download>Download the data</a>
+    <a href="https://idsp.mohfw.gov.in/index4.php?lang=1&amp;level=0&amp;linkid=406&amp;lid=3689">Source: IDSP weekly outbreak reports, Government of India</a>
+    <a href="https://github.com/Aksharaditya/lag-phase">Code and data</a>
+  </nav>
+</footer>
+<script>
+const num = x => Math.round(x).toLocaleString('en-IN');
+const day = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const set = (id, text) => { document.getElementById(id).textContent = text; };
+
+fetch('data/nowcast.json').then(r => r.json()).then(n => {
+  // Count on from the day the estimate was made to the viewer's today, a day at a time, using the weeks ahead.
+  const made = new Date(n.made_on + 'T00:00:00'), today = new Date(); today.setHours(0, 0, 0, 0);
+  let shown = n.estimate;
+  const ahead = [n.weeks[n.weeks.length - 1], ...n.weeks_ahead];
+  for (let d = new Date(made); d < today; d.setDate(d.getDate() + 1)) {
+    const wk = ahead.filter(w => new Date(w.week_start + 'T00:00:00') <= d).pop();
+    if (!wk || (d - new Date(wk.week_start + 'T00:00:00')) / 864e5 >= 7) break;   // past the last week we have
+    shown += wk.expected_in_all / 7;
+  }
+  const grow = shown / n.estimate;
+  set('dark-n', num(shown));
+  set('dark-line', 'The public record ends on ' + day(n.record_ends) + '. Estimate: about ' + num(shown) + ', likely between ' + num(Math.round(n.likely_range[0] * grow / 10) * 10) + ' and ' + num(Math.round(n.likely_range[1] * grow / 10) * 10) + '. It rises by about ' + n.per_day_now + ' a day until the next report is published.');
+  set('dark-test', 'Tested by hiding the record after each of ' + n.test.headline.estimates_tested + ' past weeks and counting what later reports revealed: off by ' + n.test.headline.median_error_pct + '% in the middle case.');
+  const weeks = n.weeks.slice(-26), top = Math.max(...weeks.map(w => Math.max(w.in_the_record + w.expected_not_yet_listed, w.expected_in_all)));
+  const bars = document.getElementById('dark-bars');
+  weeks.forEach(w => {
+    const s = document.createElement('span');
+    const hollow = document.createElement('b'); hollow.style.height = (88 * w.expected_not_yet_listed / top) + 'px';
+    const solid = document.createElement('i'); solid.style.height = (88 * w.in_the_record / top) + 'px';
+    if (w.expected_not_yet_listed >= 0.5) s.append(hollow);
+    s.append(solid); s.title = 'Week of ' + day(w.week_start); bars.append(s);
+  });
+  set('dark-span', 'Weeks of ' + day(weeks[0].week_start) + ' to ' + day(weeks[weeks.length - 1].week_start));
+}).catch(() => set('dark-n', '(data not loaded)'));
+
+Promise.all([fetch('data/summary.json').then(r => r.json()), fetch('data/reporting_status.json').then(r => r.json())]).then(([s, rs]) => {
+  const years = s.reporting_status.by_year.filter(y => y.median_reported != null);
+  const last = rs.weeks.filter(w => w.reported != null).pop();
+  const peak = years.reduce((a, y) => (y.median_reported > a.median_reported ? y : a));
+  const now = years[years.length - 1];
+  set('silent-n', last.reported + ' of 36');
+  set('silent-after', 'States and Union Territories sent in an outbreak report for week ' + last.week + ' of ' + last.year + ', the newest on record.');
+  set('silent-line', 'In ' + peak.year + ' a typical week had ' + peak.median_reported + ' reporting in, ' + peak.median_nil + ' of them to say "nothing to report". In ' + now.year + ' a typical week has ' + now.median_reported + ', with ' + now.median_nil + ' saying "nothing to report".');
+  const W = 720, H = 220, L = 34, R = 26, T = 10, B = 26, top = 36;
+  const x = i => L + (W - L - R) * i / (years.length - 1), y = v => T + (H - T - B) * (1 - v / top);
+  const svg = document.getElementById('silent-chart'), NS = 'http://www.w3.org/2000/svg';
+  const add = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; svg.append(e); return e; };
+  [0, 12, 24, 36].forEach(v => { add('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: 'var(--line)' }); add('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end', fill: 'var(--ink)', 'font-size': 11, 'font-family': 'var(--mono)' }, v); });
+  years.forEach((yr, i) => { if (i % 3 === 0 || i === years.length - 1) add('text', { x: x(i), y: H - 6, 'text-anchor': 'middle', fill: 'var(--ink)', 'font-size': 11, 'font-family': 'var(--mono)' }, yr.year); });
+  const path = f => years.map((yr, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(f(yr)).toFixed(1)).join(' ');
+  add('path', { d: path(yr => yr.median_reported) + ' ' + years.map((yr, i) => 'L' + x(years.length - 1 - i).toFixed(1) + ' ' + y(years[years.length - 1 - i].median_with_an_outbreak).toFixed(1)).join(' ') + ' Z', fill: 'var(--red)', opacity: .35 });
+  add('path', { d: path(yr => yr.median_with_an_outbreak), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2 });
+  add('path', { d: path(yr => yr.median_reported), fill: 'none', stroke: 'var(--white)', 'stroke-width': 2 });
+}).catch(() => set('silent-n', '(data not loaded)'));
+
+fetch('data/press_check.json').then(r => r.json()).then(p => {
+  set('press-lead', 'We checked ' + p.outbreaks_checked + ' outbreaks that the press, journals or officials reported with deaths.');
+  set('pc-found', p.found_same_kind); set('pc-other', p.under_another_name); set('pc-missing', p.not_found);
+  const link = (href, text) => { const a = document.createElement('a'); a.href = href; a.rel = 'noopener'; a.textContent = text; return a; };
+  const j = p.outbreaks.find(o => o.district === 'Jajpur' && o.verdict === 'under another name');
+  if (j) {
+    document.getElementById('jajpur').hidden = false;
+    set('j-press', 'Cholera. ' + j.deaths_reported + ' deaths reported. About ' + num(j.cases_reported) + ' ill.');
+    const pn = document.getElementById('j-press-note');
+    pn.textContent = 'Jajpur, Odisha. The official count was ' + j.deaths_official + ' deaths. ';
+    pn.append(link(j.first_press_url, 'First report'), ' · ', link(j.peak_url, 'Later report'));
+    const rows = j.record_rows_related_kind_same_weeks;
+    set('j-record', [...new Set(rows.map(r => r.disease))].join(', ') + '. ' + num(j.cases_on_record) + ' cases. ' + j.deaths_on_record_vs_reported[0] + ' deaths.');
+    set('j-record-note', rows.length + ' rows, in the report for week ' + rows[0].week + ' of ' + rows[0].year + ', page ' + rows[0].page + '. No later report lists it again.');
+  }
+  const ul = document.getElementById('press-missing');
+  p.outbreaks.filter(o => o.verdict === 'not found').forEach(o => {
+    const li = document.createElement('li'), left = document.createElement('span'), right = document.createElement('span');
+    left.append(o.district + ', ' + o.state + ', ' + (o.first_press_date || o.began || '').slice(0, 4) + '. ' + o.disease.split('(')[0].trim() + '. ');
+    if (o.peak_url || o.first_press_url) left.append(link(o.peak_url || o.first_press_url, 'source'));
+    right.className = 'n'; right.textContent = o.deaths_reported + ' deaths reported';
+    li.append(left, right); ul.append(li);
+  });
+  set('press-deaths', 'Across all ' + p.outbreaks_checked + ', the reports count ' + num(p.deaths_reported_in_all) + ' deaths. The weekly record holds ' + num(p.deaths_on_record_in_all) + ' for them. One reason: a row is written when an outbreak is first reported and is seldom updated.');
+}).catch(() => set('press-lead', '(data not loaded)'));
+</script>
+</body>
+</html>

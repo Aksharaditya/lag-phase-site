@@ -1,0 +1,373 @@
+/* Check a story (check.html, js/check.js). One screen on black: a torn newsprint clipping on the left
+   (the Indore papers' look, story.css .case-pair), the government's paper on the right once the stamp
+   is down. Red on this page means only "not in the government's public weekly record"; the other
+   stamps are in black ink or grey. */
+.chk {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  min-height: calc(100svh - 64px);
+  padding: clamp(32px, 5vh, 72px) var(--edge) 56px;
+  text-align: center;
+  overflow-x: clip;   /* the tilted papers and the stamp never push the page sideways */
+}
+.chk .lp-label { margin: 0; }
+.chk-claim { margin: 0; font-size: clamp(2.5rem, .8rem + 3.8vw, 6.5rem); }
+.chk-find { width: min(34rem, 100%); }
+.chk-find .combo { margin-top: 0; width: 100%; }
+.lp-black .chk-find .combo-input { font-size: clamp(1.25rem, 1rem + 1vw, 2rem); }
+.chk-find .combo-list .o-name { display: block; line-height: 24px; padding-top: 6px; }
+.chk-find .combo-list .o-state { display: block; line-height: 18px; padding-bottom: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chk-find .combo-list li { display: block; }
+
+.chk-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 32px clamp(32px, 4vw, 96px);
+  width: min(100%, 92rem);
+  margin-top: 12px;
+}
+.chk-desk[hidden] { display: none; }
+.chk-left, .chk-right { display: flex; flex-direction: column; align-items: center; gap: 20px; min-width: 0; }
+
+/* the clipping */
+.chk-clip { position: relative; width: 100%; max-width: 40rem; rotate: -1.2deg; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .75)); }
+.chk-paper {
+  padding: clamp(20px, 2vw, 36px) clamp(20px, 2.2vw, 40px) clamp(96px, 8vw, 150px);
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .42 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>"), linear-gradient(180deg, #e6dfd0, #d9d1c0);
+  color: #16130f;
+  text-align: left;
+  clip-path: polygon(0.0% 0.5%, 3.8% 0.2%, 7.7% 1.0%, 11.5% 0.1%, 15.4% 0.9%, 19.2% 0.6%, 23.1% 0.1%, 26.9% 0.8%, 30.8% 0.1%, 34.6% 0.7%, 38.5% 0.1%, 42.3% 0.1%, 46.2% 0.7%, 50.0% 1.3%, 53.8% 0.2%, 57.7% 0.4%, 61.5% 1.0%, 65.4% 1.5%, 69.2% 0.9%, 73.1% 0.6%, 76.9% 1.6%, 80.8% 0.1%, 84.6% 1.4%, 88.5% 0.5%, 92.3% 0.2%, 96.2% 0.2%, 100.0% 0.5%, 99.6% 12.5%, 99.9% 25.0%, 99.7% 37.5%, 99.7% 50.0%, 99.8% 62.5%, 99.7% 75.0%, 100.0% 87.5%, 100.0% 99.9%, 96.2% 99.7%, 92.3% 98.9%, 88.5% 99.3%, 84.6% 99.5%, 80.8% 99.1%, 76.9% 99.3%, 73.1% 99.5%, 69.2% 98.7%, 65.4% 98.9%, 61.5% 99.6%, 57.7% 99.1%, 53.8% 99.2%, 50.0% 98.6%, 46.2% 98.8%, 42.3% 99.5%, 38.5% 98.4%, 34.6% 99.8%, 30.8% 99.3%, 26.9% 98.8%, 23.1% 99.8%, 19.2% 99.2%, 15.4% 99.9%, 11.5% 98.9%, 7.7% 98.8%, 3.8% 99.1%, 0.0% 98.6%, 0.2% 87.5%, 0.3% 75.0%, 0.3% 62.5%, 0.3% 50.0%, 0.2% 37.5%, 0.4% 25.0%, 0.5% 12.5%);
+}
+.chk-paper-top { display: flex; justify-content: space-between; gap: 16px; margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(22, 19, 15, .3); font: 400 clamp(11px, .55rem + .3vw, 15px)/1.4 var(--mono); letter-spacing: .04em; color: #4a433b; }
+.chk-head { margin: 0 0 14px; font: 400 clamp(1.75rem, 1rem + 1.9vw, 3.5rem)/1.04 var(--serif-display); color: #16130f; text-wrap: balance; }
+.chk-facts { margin: 0 0 14px; font: 400 clamp(14px, .7rem + .35vw, 19px)/1.5 var(--sans); color: #2e2822; text-wrap: pretty; }
+.chk-open { font: 400 clamp(12px, .6rem + .25vw, 15px)/1.4 var(--mono); color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.chk-open[hidden] { display: none; }
+
+/* the stamp: a rubber stamp in ink, pressed onto the clipping */
+.chk-stamp {
+  position: absolute;
+  right: 5%;
+  bottom: 4%;
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  max-width: 78%;
+  padding: .45em .7em;
+  border: 4px solid currentColor;
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 6px;
+  font: 400 clamp(1.25rem, .8rem + 1.3vw, 2.6rem)/1 var(--display);
+  letter-spacing: .02em;
+  text-align: left;
+  rotate: -8deg;
+  mix-blend-mode: multiply;
+  opacity: .9;
+  pointer-events: none;
+}
+.chk-stamp[hidden] { display: none; }
+.chk-stamp .ic { flex: none; width: 1.3em; height: 1.3em; background: currentColor; }
+.chk-stamp.is-red { color: var(--red-hot); }
+.chk-stamp.is-ink { color: #1b1916; }
+.chk-stamp.is-grey { color: #5d5750; }
+
+/* the guess and what follows it */
+.chk-guess, .chk-after { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 16px; }
+.chk-guess[hidden], .chk-after[hidden] { display: none; }
+.chk-btn {
+  min-height: 56px;
+  padding: 12px clamp(20px, 2vw, 36px);
+  border: 1px solid #ece6dc;
+  border-radius: 0;
+  background: transparent;
+  color: #ece6dc;
+  font: 400 clamp(1.05rem, .8rem + .6vw, 1.6rem)/1 var(--display);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 150ms ease-out, color 150ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) { .chk-btn:hover { background: #ece6dc; color: #000; } }
+.chk-btn:focus-visible { outline: 2px solid var(--red-hot); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) { .chk-btn:active { scale: .96; } }
+.chk-deal { background: #ece6dc; color: #000; }
+.chk-said { margin: 0; max-width: 32rem; font: italic 400 clamp(1.25rem, .9rem + .9vw, 2rem)/1.2 var(--serif-display); color: var(--white); }
+.chk-tally { margin: 0; font: 400 13px/1.4 var(--mono); letter-spacing: .06em; color: var(--quiet); font-variant-numeric: tabular-nums; }
+.chk-tally[hidden] { display: none; }
+
+/* the government's paper */
+.chk-slot {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 36rem;
+  min-height: clamp(220px, 22vw, 420px);
+  border: 1px dashed rgba(236, 230, 220, .22);
+  font: 400 13px/1.4 var(--mono);
+  letter-spacing: .04em;
+  color: var(--quiet);
+}
+.chk-slot[hidden] { display: none; }
+.chk-gov { width: 100%; max-width: 36rem; rotate: 1deg; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .75)); }
+.chk-gov[hidden] { display: none; }
+.chk-gov-paper {
+  padding: clamp(18px, 1.8vw, 32px) clamp(18px, 1.8vw, 32px) clamp(22px, 2vw, 36px);
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .42 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>"), linear-gradient(180deg, #ecebe6, #dddbd3);
+  color: #1b1a17;
+  text-align: left;
+  clip-path: polygon(0.0% 1.0%, 4.5% 1.5%, 9.1% 0.1%, 13.6% 1.5%, 18.2% 1.4%, 22.7% 2.2%, 27.3% 1.8%, 31.8% 0.6%, 36.4% 0.8%, 40.9% 1.5%, 45.5% 0.0%, 50.0% 1.0%, 54.5% 0.4%, 59.1% 0.3%, 63.6% 0.1%, 68.2% 1.7%, 72.7% 0.3%, 77.3% 0.5%, 81.8% 0.9%, 86.4% 1.9%, 90.9% 0.2%, 95.5% 1.0%, 100.0% 1.2%, 99.6% 12.5%, 99.6% 25.0%, 99.6% 37.5%, 99.9% 50.0%, 99.8% 62.5%, 99.8% 75.0%, 99.6% 87.5%, 100.0% 97.9%, 95.5% 99.7%, 90.9% 99.6%, 86.4% 99.5%, 81.8% 99.5%, 77.3% 98.9%, 72.7% 98.7%, 68.2% 99.4%, 63.6% 100.0%, 59.1% 99.1%, 54.5% 99.2%, 50.0% 98.8%, 45.5% 97.9%, 40.9% 98.5%, 36.4% 98.9%, 31.8% 98.6%, 27.3% 98.5%, 22.7% 99.9%, 18.2% 98.0%, 13.6% 98.3%, 9.1% 98.1%, 4.5% 98.2%, 0.0% 99.1%, 0.2% 87.5%, 0.1% 75.0%, 0.3% 62.5%, 0.0% 50.0%, 0.0% 37.5%, 0.1% 25.0%, 0.1% 12.5%);
+}
+.chk-gov-label { margin: 0 0 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(27, 26, 23, .3); font: 400 clamp(11px, .55rem + .3vw, 15px)/1.4 var(--mono); letter-spacing: .04em; color: #4a4843; }
+.chk-uid { margin: 0 0 10px; font: 400 clamp(1rem, .7rem + .8vw, 1.75rem)/1.2 var(--mono); letter-spacing: .02em; color: #1b1a17; overflow-wrap: anywhere; }
+.chk-gov-line { margin: 0 0 6px; font: 400 clamp(15px, .75rem + .4vw, 21px)/1.45 var(--sans); color: #2c2a26; }
+.chk-gov-line[hidden], .chk-gov-ahead[hidden], .chk-gov-none[hidden] { display: none; }
+.chk-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.chk-gov-ahead { margin: 14px 0 12px; font: italic 400 clamp(1.25rem, .9rem + .9vw, 2rem)/1.15 var(--serif-display); color: #1b1a17; }
+.chk-gov-none { margin: 0; font: italic 400 clamp(1.35rem, .9rem + 1vw, 2.25rem)/1.2 var(--serif-display); color: #1b1a17; }
+#gov-row[hidden] { display: none; }
+
+/* the foot */
+.chk-foot { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: auto; padding-top: 24px; }
+.chk-foot p { margin: 0; max-width: 40rem; font: 400 13px/1.6 var(--sans); color: var(--quiet); }
+.chk-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; }
+.chk-links a { color: var(--ink); text-underline-offset: 3px; }
+
+/* motion: the clipping deals in from the side; the stamp slams down and settles; the government's
+   paper slides in after it. Still for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .chk-clip.is-dealt { animation: chk-deal 420ms cubic-bezier(0.2, 0, 0, 1) both; }
+  .chk-stamp.is-down { animation: chk-slam 340ms cubic-bezier(0.2, 0, 0, 1) both; }
+  .chk-gov.is-in { animation: chk-gov 380ms cubic-bezier(0.2, 0, 0, 1) 160ms both; }
+}
+@keyframes chk-deal { from { opacity: 0; translate: -64px 0; rotate: -6deg; } }
+@keyframes chk-slam {
+  0% { opacity: 0; scale: 1.6; rotate: -16deg; }
+  64% { opacity: .9; scale: 1; rotate: -8deg; }
+  82% { scale: 1.03; }
+  100% { opacity: .9; scale: 1; rotate: -8deg; }
+}
+@keyframes chk-gov { from { opacity: 0; translate: 48px 0; } }
+
+@media (max-width: 899px) {
+  .chk-desk { grid-template-columns: minmax(0, 1fr); }
+  .chk-slot { display: none; }
+}
+/* very wide screens (the video is recorded at 2560 x 1440): everything a size up */
+@media (min-width: 2000px) {
+  .chk { gap: 28px; }
+  .chk-claim { font-size: 8rem; }
+  .chk-desk { width: min(100%, 136rem); }
+  .chk-clip { max-width: 60rem; }
+  .chk-paper { padding: 44px 52px 170px; }
+  .chk-paper-top, .chk-gov-label { font-size: 18px; }
+  .chk-head { font-size: 4.75rem; }
+  .chk-facts { font-size: 25px; }
+  .chk-open { font-size: 18px; }
+  .chk-stamp { font-size: 3.4rem; border-width: 6px; outline-width: 3px; outline-offset: 4px; }
+  .chk-btn { min-height: 80px; padding: 16px 48px; font-size: 2.1rem; }
+  .chk-said { max-width: 44rem; font-size: 2.75rem; }
+  .chk-tally, .chk-slot { font-size: 20px; }
+  .chk-slot, .chk-gov { max-width: 54rem; }
+  .chk-slot { min-height: 520px; }
+  .chk-gov-paper { padding: 40px 44px 48px; }
+  .chk-uid { font-size: 2.4rem; }
+  .chk-gov-line { font-size: 28px; }
+  .chk-gov-ahead { font-size: 2.75rem; }
+  .chk-gov-none { font-size: 3rem; }
+  .chk-foot p { font-size: 18px; }
+}
+.ic[data-ic="office-stamp-document"] { --ic: url('../icons/office-stamp-document.svg'); }
+
+/* ---- batch 2 (13 Dec, 19:00): deaths line, the district since 2009, Deal from, swipe; several rows; loose matches ---- */
+.chk-gov-deaths { margin: 14px 0 12px; font: 400 clamp(13px, .65rem + .35vw, 18px)/1.5 var(--mono); color: var(--red); }
+.chk-gov-deaths[hidden] { display: none; }
+.chk-hint { flex-basis: 100%; margin: 4px 0 0; font: 400 12px/1.4 var(--mono); letter-spacing: .04em; color: var(--quiet); }
+.chk-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 24px; }
+.chk-from { display: inline-flex; align-items: center; gap: 8px; font: 400 13px/1.4 var(--mono); letter-spacing: .04em; color: var(--quiet); }
+.chk-from select {
+  max-width: 15rem;
+  padding: 6px 4px;
+  border: 0;
+  border-bottom: 1px solid rgba(236, 230, 220, .3);
+  border-radius: 0;
+  background: #000;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.chk-from select:focus-visible { outline: 2px solid var(--red-hot); outline-offset: 2px; }
+.chk-clip { touch-action: pan-y; }
+.chk-clip.is-back { transition: translate 300ms cubic-bezier(0.2, 0, 0, 1), rotate 300ms cubic-bezier(0.2, 0, 0, 1); }
+.chk-since { display: flex; flex-direction: column; align-items: center; gap: 8px; width: min(100%, 60rem); margin-top: 8px; }
+.chk-since[hidden] { display: none; }
+.chk-since p { margin: 0; font: italic 400 clamp(1.15rem, .85rem + .8vw, 1.9rem)/1.3 var(--serif-display); color: var(--white); text-wrap: balance; }
+.chk-since a { font: 400 13px/1.4 var(--mono); color: var(--ink); text-underline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .chk-since.is-in { animation: chk-up 360ms cubic-bezier(0.2, 0, 0, 1) 300ms both; }
+}
+@media (prefers-reduced-motion: reduce) { .chk-clip.is-back { transition: none; } }
+@keyframes chk-up { from { opacity: 0; translate: 0 12px; } }
+@media (min-width: 2000px) {
+  .chk-gov-deaths { font-size: 22px; }
+  .chk-hint, .chk-from, .chk-since a { font-size: 18px; }
+  .chk-since { width: min(100%, 90rem); }
+  .chk-since p { font-size: 2.6rem; }
+}
+
+.chk-rows .chk-gov-line { margin-bottom: 12px; }
+.chk-rows .chk-gov-line:last-child { margin-bottom: 6px; }
+.chk-uid { margin-bottom: 4px; }
+.chk-gov-loose { margin: 12px 0; font: 400 clamp(12px, .6rem + .3vw, 16px)/1.5 var(--mono); color: #4a4843; }
+.chk-gov-loose[hidden] { display: none; }
+@media (min-width: 2000px) { .chk-gov-loose { font-size: 19px; } }
+
+/* ---- batch 3 (13 Dec, 19:15): the premise, the search below the desk, the jolt, the round tally ---- */
+.chk-premise { margin: -4px 0 4px; max-width: 36rem; font: 400 clamp(15px, .8rem + .35vw, 20px)/1.5 var(--sans); color: var(--quiet); text-wrap: balance; }
+.chk-find { display: flex; flex-direction: column; align-items: center; gap: 6px; width: min(26rem, 100%); margin-top: 24px; }
+.chk-find-label { font: 400 13px/1.4 var(--mono); letter-spacing: .04em; color: var(--quiet); }
+.lp-black .chk-find .combo-input { font: 400 16px/1.4 var(--sans); padding-top: 8px; padding-bottom: 8px; text-align: center; }
+.chk-find .combo-list { text-align: left; }
+.chk-said.is-wrong { color: #de3b41; }   /* small text on black: 4.5:1 */
+@media (prefers-reduced-motion: no-preference) {
+  .chk-desk.is-jolt { animation: chk-jolt 140ms ease-out 210ms 1; }
+}
+@keyframes chk-jolt { 50% { translate: 0 3px; } }
+@media (min-width: 2000px) {
+  .chk-premise { font-size: 24px; max-width: 48rem; }
+  .chk-find { width: min(34rem, 100%); }
+  .chk-find-label { font-size: 18px; }
+  .lp-black .chk-find .combo-input { font-size: 22px; }
+}
+
+/* ---- batch 4 (13 Dec, 19:20): the lag clock on the desk, and the streak ---- */
+.chk-desk { grid-template-areas: "left clock" "left right"; grid-template-rows: auto 1fr; }
+.chk-left { grid-area: left; }
+.chk-right { grid-area: right; }
+.chk-clock { grid-area: clock; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; transition: opacity 300ms ease-out, color 300ms ease-out; }
+.chk-clock[hidden] { display: none; }
+.chk-clock-n { margin: 0; font: 400 clamp(3rem, 1.6rem + 3.6vw, 6.5rem)/.92 var(--display); color: var(--white); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chk-clock-plus { margin-left: .06em; }
+.chk-clock-plus[hidden] { display: none; }
+.chk-clock-label { margin: 0; max-width: 34rem; font: 400 clamp(12px, .6rem + .3vw, 16px)/1.5 var(--mono); letter-spacing: .03em; color: var(--quiet); text-wrap: balance; }
+.chk-clock.is-red .chk-clock-n { color: var(--red-hot); }
+.chk-clock.is-grey { opacity: .5; }
+.chk-clock.is-grey .chk-clock-n { color: var(--quiet); }
+.chk-streak { margin: 0; padding: 2px 8px; border: 1px solid #de3b41; font: 400 13px/1.4 var(--mono); letter-spacing: .04em; color: #de3b41; font-variant-numeric: tabular-nums; }
+.chk-streak[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .chk-clock.is-red .chk-clock-plus { animation: chk-blink 1.4s steps(1, end) infinite; }
+  .chk-streak.is-in { animation: chk-up 240ms cubic-bezier(0.2, 0, 0, 1) both; }
+}
+@keyframes chk-blink { 50% { opacity: 0; } }
+@media (max-width: 899px) {
+  .chk-desk { grid-template-areas: "clock" "left" "right"; grid-template-rows: auto; }
+  .chk-clock-n { font-size: clamp(2.5rem, 1.6rem + 3vw, 4rem); }
+}
+@media (min-width: 2000px) {
+  .chk-clock-n { font-size: 8rem; }
+  .chk-clock-label { font-size: 19px; max-width: 48rem; }
+  .chk-streak { font-size: 18px; }
+}
+
+/* ---- batch 4b (13 Dec, 19:25): the two piles at the desk's bottom corners ---- */
+.chk-desk { grid-template-areas: "left clock" "left right" "piles piles"; grid-template-rows: auto 1fr auto; }
+.chk-piles { grid-area: piles; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; width: 100%; }
+.chk-piles[hidden] { display: none; }
+.chk-pile { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 9rem; }
+.chk-pile-n { margin: 0; font: 400 15px/1 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+.chk-pile-stack { position: relative; width: 64px; height: 56px; }
+.chk-pile-label { margin: 0; font: 400 11px/1.35 var(--mono); letter-spacing: .03em; color: var(--quiet); text-align: center; }
+.chk-slip {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  width: 56px;
+  height: 40px;
+  background: linear-gradient(180deg, #e6dfd0, #d9d1c0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .6);
+  rotate: var(--r, 0deg);
+  translate: 0 var(--y, 0);
+}
+/* a thin ink line where the stamp sat: red on the slips no row lists */
+.chk-slip::after { content: ''; position: absolute; right: 6px; bottom: 7px; width: 22px; height: 9px; border: 2px solid #1b1916; border-radius: 2px; rotate: -8deg; }
+.chk-slip.is-out::after { border-color: var(--red-hot); }
+.chk-ghost { position: fixed; z-index: 50; pointer-events: none; background: linear-gradient(180deg, #e6dfd0, #d9d1c0); box-shadow: 0 16px 24px rgba(0, 0, 0, .6); transform-origin: 50% 50%; }
+@media (max-width: 899px) {
+  .chk-desk { grid-template-areas: "clock" "left" "right" "piles"; grid-template-rows: auto; }
+  .chk-pile { width: 8rem; }
+}
+@media (min-width: 2000px) {
+  .chk-pile { width: 13rem; }
+  .chk-pile-n { font-size: 20px; }
+  .chk-pile-label { font-size: 15px; }
+  .chk-pile-stack { width: 88px; height: 76px; }
+  .chk-slip { width: 78px; height: 56px; }
+}
+/* the video's 2560 screen: the piles sit in the empty margins beside the desk, so they add no height */
+@media (min-width: 2400px) {
+  .chk-desk { position: relative; grid-template-areas: "left clock" "left right"; grid-template-rows: auto 1fr; }
+  .chk-piles { position: absolute; left: -10.5rem; right: -10.5rem; bottom: 0; width: auto; }
+  .chk-pile { width: 8.5rem; }
+}
+
+/* ---- laptops (13 Dec, 19:25): at 900 px tall or less, everything after a stamp fits one screen.
+   The top is tighter, the day clock sits on one line, the papers' padding and line heights come in a
+   little. The stamp and the red deaths line keep their sizes; nothing goes under 12 px. ---- */
+@media (max-height: 900px) and (min-width: 900px) {
+  .chk { gap: 12px; padding-top: 16px; padding-bottom: 40px; }
+  .chk-claim { font-size: clamp(2.5rem, 1rem + 2.6vw, 3.5rem); }
+  .chk-premise { margin: 0; font-size: 15px; }
+  .chk-desk { margin-top: 4px; row-gap: 12px; }
+  .chk-left, .chk-right { gap: 10px; }
+  .chk-clock { flex-direction: row; align-items: center; justify-content: center; gap: 14px; }
+  .chk-clock-n { font-size: clamp(2.25rem, 1rem + 2.2vw, 3rem); }
+  .chk-clock-label { max-width: 20rem; text-align: left; font-size: 12px; line-height: 1.4; }
+  .chk-paper { padding: 16px 24px 84px; }
+  .chk-paper-top { margin-bottom: 8px; padding-bottom: 6px; }
+  .chk-head { margin-bottom: 8px; font-size: clamp(1.6rem, .8rem + 1.5vw, 2.5rem); }
+  .chk-facts { margin-bottom: 8px; font-size: 15px; line-height: 1.4; }
+  .chk-slot { min-height: 180px; }
+  .chk-gov-paper { padding: 14px 22px 16px; }
+  .chk-gov-label { margin-bottom: 8px; padding-bottom: 6px; }
+  .chk-uid { margin-bottom: 0; font-size: 1.2rem; }
+  .chk-gov-line { margin-bottom: 2px; font-size: 16px; line-height: 1.35; }
+  .chk-rows .chk-gov-line { margin-bottom: 6px; }
+  .chk-gov-ahead { margin: 6px 0; font-size: 1.375rem; line-height: 1.1; }
+  .chk-gov-deaths, .chk-gov-loose { margin: 6px 0 8px; }
+  .chk-btn { min-height: 48px; padding-top: 10px; padding-bottom: 10px; }
+  .chk-said { font-size: 1.45rem; }
+  .chk-hint { margin-top: 0; }
+  .chk-since { margin-top: 0; gap: 2px; }
+  .chk-since p { font-size: 1.2rem; }
+  /* the piles lie flat: count, stack and name in one short row */
+  .chk-pile { flex-direction: row; align-items: center; gap: 10px; width: auto; }
+  .chk-pile-stack { width: 48px; height: 36px; }
+  .chk-slip { width: 40px; height: 28px; left: 4px; bottom: 4px; }
+  .chk-slip::after { width: 16px; height: 7px; right: 4px; bottom: 5px; }
+  .chk-pile-label { max-width: 10rem; text-align: left; font-size: 12px; }
+  #pile-in { flex-direction: row-reverse; }
+  #pile-in .chk-pile-label { text-align: right; }
+}
+
+/* Phones (13 Dec, 20:00): the clipping and the two buttons on the first screen, without scrolling */
+@media (max-width: 559px) {
+  .chk { gap: 10px; padding-top: 12px; }
+  .chk .lp-label { font-size: 12px; }
+  .chk-claim { font-size: 2.25rem; }
+  .chk-premise { margin: 0; font-size: 14px; }
+  .chk-desk { margin-top: 2px; row-gap: 14px; }
+  .chk-clock { flex-direction: row; align-items: center; justify-content: center; gap: 12px; }
+  .chk-clock-n { font-size: 2.25rem; }
+  .chk-clock-label { max-width: 11rem; text-align: left; font-size: 12px; line-height: 1.35; }
+  .chk-paper { padding: 14px 18px 84px; }
+  .chk-paper-top { margin-bottom: 8px; padding-bottom: 6px; }
+  .chk-head { margin-bottom: 8px; font-size: 1.5rem; }
+  .chk-facts { margin-bottom: 8px; font-size: 14px; line-height: 1.4; }
+  .chk-left { gap: 12px; }
+  .chk-btn { min-height: 48px; padding-left: 16px; padding-right: 16px; }
+}
